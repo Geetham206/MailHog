@@ -144,6 +144,8 @@ class UsageByPurpose(BaseModel):
     cache_read_tokens: int
     cache_write_tokens: int
     cost_usd: Decimal
+    p50_latency_ms: float | None = None   # S4 (additive)
+    p95_latency_ms: float | None = None   # S4 (additive)
 
 
 class UsageOut(BaseModel):

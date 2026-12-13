@@ -79,6 +79,10 @@ def create_app() -> FastAPI:
     app.include_router(notifications.router, prefix=API_PREFIX)
     app.include_router(feedback.router, prefix=API_PREFIX)
     app.include_router(followups.router, prefix=API_PREFIX)
+    # Session 4
+    from resolve.api.routers import metrics
+
+    app.include_router(metrics.router, prefix=API_PREFIX)
     return app
 
 

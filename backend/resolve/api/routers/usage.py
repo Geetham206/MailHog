@@ -34,11 +34,16 @@ def get_usage(case_id: UUID, db: Session = Depends(get_db), user: User = Depends
     rows = db.execute(
         select(LlmCall.purpose, func.count(), func.coalesce(func.sum(LlmCall.input_tokens), 0),
                func.coalesce(func.sum(LlmCall.output_tokens), 0), func.coalesce(func.sum(LlmCall.cache_read_tokens), 0),
-               func.coalesce(func.sum(LlmCall.cache_write_tokens), 0), func.coalesce(func.sum(LlmCall.cost_usd), 0))
+               func.coalesce(func.sum(LlmCall.cache_write_tokens), 0), func.coalesce(func.sum(LlmCall.cost_usd), 0),
+               func.percentile_cont(0.5).within_group(LlmCall.latency_ms),
+               func.percentile_cont(0.95).within_group(LlmCall.latency_ms))
         .where(LlmCall.case_id == case.id).group_by(LlmCall.purpose).order_by(LlmCall.purpose)
     ).all()
     by_purpose = [UsageByPurpose(purpose=p, calls=n, input_tokens=i, output_tokens=o, cache_read_tokens=cr,
-                                 cache_write_tokens=cw, cost_usd=Decimal(c)) for p, n, i, o, cr, cw, c in rows]
+                                 cache_write_tokens=cw, cost_usd=Decimal(c),
+                                 p50_latency_ms=float(l50) if l50 is not None else None,
+                                 p95_latency_ms=float(l95) if l95 is not None else None)
+                  for p, n, i, o, cr, cw, c, l50, l95 in rows]
     errors = db.execute(select(func.count()).select_from(LlmCall)
                         .where(LlmCall.case_id == case.id, LlmCall.status == "error")).scalar() or 0
     tc = dict(db.execute(select(ToolCall.status, func.count()).where(ToolCall.case_id == case.id)
