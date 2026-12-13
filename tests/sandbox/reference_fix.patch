@@ -1,0 +1,24 @@
+diff --git a/collectpro/services/dashboard.py b/collectpro/services/dashboard.py
+index 465eddf..6cfec23 100644
+--- a/collectpro/services/dashboard.py
++++ b/collectpro/services/dashboard.py
+@@ -9,6 +9,7 @@ from sqlalchemy import func
+ from sqlalchemy.orm import Session
+ 
+ from collectpro.models import Account, Agent, AgentActivity, Customer, Payment, Team
++from collectpro.timeutil import ist_day
+ 
+ 
+ def _team_id(session: Session, team: str | None) -> int | None:
+@@ -36,9 +37,9 @@ def collected_for_day(session: Session, day: date, team: str | None = None) -> t
+     total = Decimal("0")
+     count = 0
+     for amount, status, created_at in q:
+-        if status == "PENDING":  # not settled yet
++        if status != "SUCCESS":  # BR-FIN-002: SUCCESS only (PENDING unsettled, REVERSED refunded)
+             continue
+-        if created_at.date() != day:
++        if ist_day(created_at) != day:  # business day is IST, not the UTC date
+             continue
+         total += Decimal(str(amount))
+         count += 1
