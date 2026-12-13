@@ -188,6 +188,9 @@ def _run_locked(job_ctx: JobContext, case_id: UUID) -> None:
             case = db.get(Case, case_id)
             cost = float(case.cost_usd or 0)
             status = case.status
+            # Live progress for the UI ("agent is working…"); delivered on commit (S4).
+            events.publish(db, case_id, "agent.progress",
+                           {"text": f"Thinking (step {step + 1})…", "phase": "thinking", "step": step + 1})
         turn.steps_used = step
         turn.cost_used_usd = cost
 
@@ -290,7 +293,7 @@ def _finish(job_ctx: JobContext, case_id: UUID, trigger: dict, *, final_text: st
         audit.record(db, actor_type=AuthorType.agent.value, actor_id=None, action="agent.turn_finished",
                      case_id=case_id, payload={"job_id": str(job_id), "steps": step, "stop_reason": stop_reason,
                                                "trigger": trigger.get("trigger")})
-        events.publish(db, case_id, "agent.progress", {"text": f"turn finished ({stop_reason})"})
+        events.publish(db, case_id, "agent.progress", {"text": f"turn finished ({stop_reason})", "phase": "finished"})
 
         # Rolling summary at milestones: classification/status change, or every 10 messages.
         msg_count = db.execute(select(func.count()).select_from(Message).where(Message.case_id == case_id)).scalar()

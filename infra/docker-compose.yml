@@ -165,6 +165,20 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  # Session 4: React app served by nginx; proxies /api (incl. SSE) to the api service.
+  web:
+    build:
+      context: ../web
+      additional_contexts:
+        infra: .
+    image: resolve-web:latest
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   pgdata:
   gitea_data:
