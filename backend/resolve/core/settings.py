@@ -56,6 +56,12 @@ class Settings(BaseSettings):
     # --- S2 operational extras (additive) ---
     public_web_url: str = "http://localhost:8080"  # used for case links in PR bodies / reports
 
+    # --- S4 operational extras (additive) ---
+    # JSON object purpose → effort, e.g. {"investigation": "medium", "conversation": "low"}; overrides EFFORT_ROUTES.
+    llm_effort_overrides: str = ""
+    # Fraction of CASE_COST_BUDGET_USD at which a cost alert notification goes to eng leads (once per case).
+    case_cost_alert_fraction: float = 0.8
+
     @field_validator("*", mode="before")
     @classmethod
     def _strip_inline_comment(cls, v):

@@ -17,6 +17,7 @@ from resolve.core.enums import AuthorType, CaseStatus, EvidenceKind, FixResult, 
 from resolve.core.models import FixAttempt, Hypothesis
 from resolve.core.settings import get_settings
 from resolve.integrations.code_repo import PathOutsideRepo
+from resolve.integrations.gitutil import GitError
 
 TEST_OUTPUT_CHARS = 8000
 STALE_MARK = "[stale: files changed after this run]"
@@ -91,7 +92,23 @@ def start_fix_attempt(ctx: ToolContext, inp: StartFixIn) -> ToolResult:
     if ctx.adapters.workspace is None:
         raise ToolError("workspace adapter is not configured")
     attempt_no = len(_attempts(ctx)) + 1
-    ws = ctx.adapters.workspace.create(ctx.case_id, attempt_no)
+    try:
+        ws = ctx.adapters.workspace.create(ctx.case_id, attempt_no)
+    except (GitError, OSError) as exc:
+        # Graceful degradation (S4, T-8): the git host / workspace is unavailable. Record the attempt as an
+        # infrastructure error (committed, visible in the UI) and give the model a clear escalation path.
+        fa = FixAttempt(case_id=ctx.case_id, attempt_no=attempt_no, branch=f"(not created) attempt {attempt_no}",
+                        hypothesis_ids=inp.hypothesis_ids, result=FixResult.error.value,
+                        test_output=f"Plan: {inp.plan}",
+                        failure_analysis=f"infrastructure: could not create the worktree — {str(exc)[:500]}")
+        ctx.db.add(fa)
+        ctx.db.flush()
+        ctx.emit("investigation.updated", {"fix_attempt_id": str(fa.id), "attempt_no": attempt_no, "error": True})
+        return ToolResult(is_error=True, content={
+            "attempt_id": str(fa.id), "error": "git_host_unavailable", "detail": str(exc)[:500],
+            "next": "This is an infrastructure failure, not evidence about the bug. Do not retry in a loop: tell "
+                    "the requester the fix is delayed and escalate to eng_lead with the investigation so far "
+                    "(escalate), or retry once later if the error looks transient."})
     fa = FixAttempt(case_id=ctx.case_id, attempt_no=attempt_no, branch=ws.branch, hypothesis_ids=inp.hypothesis_ids,
                     result=FixResult.error.value, test_output=f"Plan: {inp.plan}")
     ctx.db.add(fa)

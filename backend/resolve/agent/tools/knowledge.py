@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from resolve.agent.common import add_evidence
 from resolve.agent.registry import ToolContext, ToolError, ToolResult, tool
 from resolve.core.enums import EvidenceKind, KnowledgeKind, ToolTier
+from resolve.core.logging import get_logger
 from resolve.knowledge import business_rules as br
 from resolve.knowledge.search import KnowledgeHit
 from resolve.knowledge.search import search as kb_search
@@ -42,6 +43,8 @@ def conflict_note(hits: list[KnowledgeHit]) -> str | None:
             "effective date; flag stale items to their owner (add_open_question with ask_to_role). Ranked: "
             + " | ".join(lines))
 
+log = get_logger(__name__)
+
 
 class SearchKnowledgeIn(BaseModel):
     query: str
@@ -54,7 +57,16 @@ class SearchKnowledgeIn(BaseModel):
       description="Search the knowledge base (business rules, PRDs, docs, runbooks, resolved bugs). Each hit "
                   "carries authority and stale flags; mixed-authority results include a conflict_note.")
 def search_knowledge(ctx: ToolContext, inp: SearchKnowledgeIn) -> ToolResult:
-    hits = kb_search(ctx.db, inp.query, kinds=inp.kinds, as_of=inp.as_of, k=8)
+    try:
+        with ctx.db.begin_nested():  # savepoint: a failed search must not poison the tool's transaction
+            hits = kb_search(ctx.db, inp.query, kinds=inp.kinds, as_of=inp.as_of, k=8)
+    except Exception as exc:  # noqa: BLE001 - graceful degradation (S4 hardening, T-8)
+        log.exception("knowledge search unavailable")
+        return ToolResult(content={
+            "hits": [], "knowledge_unavailable": True,
+            "note": f"knowledge_unavailable: the knowledge base could not be searched ({exc.__class__.__name__}). "
+                    "Continue with other evidence, say in your reply that knowledge was unavailable, and do not "
+                    "assume a business rule or runbook does not exist."})
     note = conflict_note(hits)
     out = {"hits": [h.model_dump(mode="json") for h in hits], "conflict_note": note}
     ev = add_evidence(ctx.db, ctx.case_id, kind=EvidenceKind.knowledge,

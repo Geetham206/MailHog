@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 from uuid import UUID
 
+import httpx
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
@@ -24,6 +25,8 @@ from resolve.core.enums import (
     ToolTier,
 )
 from resolve.core.models import Evidence, Fact, Hypothesis
+from resolve.integrations.git_host import GitHostError
+from resolve.integrations.gitutil import GitError
 
 
 class OpenPrIn(BaseModel):
@@ -109,8 +112,19 @@ def open_pull_request(ctx: ToolContext, inp: OpenPrIn) -> ToolResult:
         raise ToolError("the attempt has no changes to propose")
     body = build_pr_body(ctx, attempt, inp, diff_stat)
     sha = ws.commit(f"{inp.title}\n\nCASE-{case.number}: {case_url(case)}\nAttempt {attempt.attempt_no}.")
-    ws.push()
-    pr = ctx.adapters.git_host.open_pull_request(branch=ws.branch, title=inp.title, body=body)
+    try:
+        ws.push()
+        pr = ctx.adapters.git_host.open_pull_request(branch=ws.branch, title=inp.title, body=body)
+    except (GitError, GitHostError, httpx.HTTPError) as exc:
+        # Graceful degradation (S4, T-8): keep the passing attempt, record why no PR exists, escalation path.
+        attempt.failure_analysis = ((attempt.failure_analysis or "") +
+                                    f"\ninfrastructure: the fix passed but the PR could not be opened — {str(exc)[:400]}"
+                                    ).strip()
+        ctx.db.flush()
+        return ToolResult(is_error=True, content={
+            "error": "git_host_unavailable", "detail": str(exc)[:500], "commit": sha,
+            "next": "The fix itself passed. Retry open_pull_request once later; if it fails again, escalate to "
+                    "eng_lead with the attempt id so an engineer can push the branch, and tell the requester."})
     attempt.pr_url = pr["url"]
     attempt.diff = ws.diff()
     ctx.db.flush()

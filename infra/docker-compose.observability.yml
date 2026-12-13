@@ -1,0 +1,29 @@
+# Optional tracing override (Session 4): Jaeger all-in-one + OTLP/HTTP export from api and worker.
+#   docker compose -f infra/docker-compose.yml -f infra/docker-compose.observability.yml up -d
+#   Jaeger UI: http://localhost:16686  (services resolve-api, resolve-worker)
+# Spans: agent turn → llm.call (model, effort, tokens, cost, latency) → tool calls. Logs carry the same trace_id.
+services:
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "16686:16686"   # UI
+      - "4318:4318"     # OTLP/HTTP
+    restart: unless-stopped
+
+  api:
+    environment:
+      OTEL_EXPORTER: otlp
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+    depends_on:
+      jaeger:
+        condition: service_started
+
+  worker:
+    environment:
+      OTEL_EXPORTER: otlp
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+    depends_on:
+      jaeger:
+        condition: service_started

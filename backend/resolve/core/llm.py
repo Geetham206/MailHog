@@ -17,6 +17,7 @@
 
 from __future__ import annotations
 
+import json
 import threading
 import time
 from decimal import Decimal
@@ -87,8 +88,35 @@ def model_name() -> str:
     return get_settings().llm_model or "claude-opus-5-5"
 
 
+_overrides_cache: tuple[str, dict[str, str]] | None = None
+
+
+def effort_overrides() -> dict[str, str]:
+    """`LLM_EFFORT_OVERRIDES` (JSON purpose → effort). Invalid JSON or values are logged and ignored."""
+    global _overrides_cache
+    raw = (get_settings().llm_effort_overrides or "").strip()
+    if _overrides_cache is not None and _overrides_cache[0] == raw:
+        return _overrides_cache[1]
+    parsed: dict[str, str] = {}
+    if raw:
+        try:
+            data = json.loads(raw)
+            if not isinstance(data, dict):
+                raise ValueError("expected a JSON object")
+            for k, v in data.items():
+                if str(v) in VALID_EFFORTS:
+                    parsed[str(k)] = str(v)
+                else:
+                    log.warning("ignoring invalid LLM_EFFORT_OVERRIDES entry", extra={"purpose": k, "effort": v})
+        except ValueError as exc:
+            log.warning("LLM_EFFORT_OVERRIDES is not valid JSON; ignored", extra={"error": str(exc)})
+    _overrides_cache = (raw, parsed)
+    return parsed
+
+
 def effort_for(purpose: str, effort: str | None = None) -> str:
-    eff = effort or EFFORT_ROUTES.get(purpose, "medium")
+    """Explicit argument > LLM_EFFORT_OVERRIDES > EFFORT_ROUTES > "medium"."""
+    eff = effort or effort_overrides().get(purpose) or EFFORT_ROUTES.get(purpose, "medium")
     if eff not in VALID_EFFORTS:
         raise ValueError(f"invalid effort {eff!r}")
     return eff

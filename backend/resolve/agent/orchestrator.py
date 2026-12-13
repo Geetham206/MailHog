@@ -132,6 +132,26 @@ def run_agent_turn(job_ctx: JobContext) -> None:
         lock.release()
 
 
+def _cost_alert_once(db, case: Case, cost: float, budget: float) -> None:
+    """S4 hardening (T-10): notify engineering leads once per case when spend crosses the alert fraction."""
+    from sqlalchemy import exists, select
+
+    from resolve.agent.common import notify_role
+    from resolve.core.models import AuditEvent
+
+    done = db.execute(select(exists().where(AuditEvent.case_id == case.id,
+                                            AuditEvent.action == "case.cost_alert"))).scalar()
+    if done:
+        return
+    audit.record(db, actor_type=AuthorType.system.value, actor_id=None, action="case.cost_alert", case_id=case.id,
+                 payload={"cost_usd": round(cost, 4), "budget_usd": budget})
+    notify_role(db, Role.eng_lead, title=f"CASE-{case.number} has used {cost / budget:.0%} of its LLM budget",
+                body=(f"CASE-{case.number} “{case.title}” has spent ${cost:.2f} of its ${budget:.2f} budget. "
+                      "The agent has been told to wrap up or escalate; at 100 % only escalation, questions and "
+                      "messages are allowed. Raise CASE_COST_BUDGET_USD if this case needs more."),
+                case_id=case.id, email=False)
+
+
 def _run_locked(job_ctx: JobContext, case_id: UUID) -> None:
     s = get_settings()
     job_id = job_ctx.job.id
@@ -188,6 +208,8 @@ def _run_locked(job_ctx: JobContext, case_id: UUID) -> None:
             case = db.get(Case, case_id)
             cost = float(case.cost_usd or 0)
             status = case.status
+            if budget > 0 and cost >= float(s.case_cost_alert_fraction) * budget:
+                _cost_alert_once(db, case, cost, budget)
             # Live progress for the UI ("agent is working…"); delivered on commit (S4).
             events.publish(db, case_id, "agent.progress",
                            {"text": f"Thinking (step {step + 1})…", "phase": "thinking", "step": step + 1})
