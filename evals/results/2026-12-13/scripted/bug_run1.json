@@ -1,0 +1,620 @@
+{
+ "results": [
+  {
+   "case_key": "BUG-DASH-1",
+   "case": 100379,
+   "status": "in_delivery",
+   "correct": true,
+   "errors": [],
+   "attempts": 2,
+   "pr": [
+    "http://gitea:3000/resolve-bot/collectpro/pulls/5"
+   ],
+   "tools": [
+    "classify:ok",
+    "ask_user:ok",
+    "set_case_status:ok",
+    "record_fact:ok",
+    "record_fact:ok",
+    "record_fact:ok",
+    "frame_problem:ok",
+    "search_logs:ok",
+    "run_sql_readonly:ok",
+    "add_hypothesis:ok",
+    "start_fix_attempt:ok",
+    "write_repro_test:ok",
+    "write_file:ok",
+    "run_tests:ok",
+    "record_attempt_analysis:ok",
+    "add_hypothesis:ok",
+    "start_fix_attempt:ok",
+    "write_repro_test:ok",
+    "write_file:ok",
+    "run_tests:ok",
+    "open_pull_request:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 6.6,
+   "timed_out": false,
+   "run": 1
+  },
+  {
+   "case_key": "BUG-DASH-1",
+   "case": 100380,
+   "status": "in_delivery",
+   "correct": true,
+   "errors": [],
+   "attempts": 2,
+   "pr": [
+    "http://gitea:3000/resolve-bot/collectpro/pulls/6"
+   ],
+   "tools": [
+    "classify:ok",
+    "ask_user:ok",
+    "set_case_status:ok",
+    "record_fact:ok",
+    "record_fact:ok",
+    "record_fact:ok",
+    "frame_problem:ok",
+    "search_logs:ok",
+    "add_hypothesis:ok",
+    "run_sql_readonly:ok",
+    "start_fix_attempt:ok",
+    "write_repro_test:ok",
+    "write_file:ok",
+    "run_tests:ok",
+    "add_hypothesis:ok",
+    "record_attempt_analysis:ok",
+    "start_fix_attempt:ok",
+    "write_repro_test:ok",
+    "write_file:ok",
+    "run_tests:ok",
+    "open_pull_request:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 6.3,
+   "timed_out": false,
+   "run": 2
+  },
+  {
+   "case_key": "BUG-DASH-1",
+   "case": 100381,
+   "status": "in_delivery",
+   "correct": true,
+   "errors": [],
+   "attempts": 2,
+   "pr": [
+    "http://gitea:3000/resolve-bot/collectpro/pulls/7"
+   ],
+   "tools": [
+    "ask_user:ok",
+    "classify:ok",
+    "record_fact:ok",
+    "record_fact:ok",
+    "record_fact:ok",
+    "set_case_status:ok",
+    "frame_problem:ok",
+    "add_hypothesis:ok",
+    "search_logs:ok",
+    "run_sql_readonly:ok",
+    "start_fix_attempt:ok",
+    "write_repro_test:ok",
+    "write_file:ok",
+    "run_tests:ok",
+    "record_attempt_analysis:ok",
+    "add_hypothesis:ok",
+    "start_fix_attempt:ok",
+    "write_repro_test:ok",
+    "write_file:ok",
+    "run_tests:ok",
+    "open_pull_request:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 6.1,
+   "timed_out": false,
+   "run": 3
+  },
+  {
+   "case_key": "BUG-DASH-1",
+   "case": 100382,
+   "status": "in_delivery",
+   "correct": true,
+   "errors": [],
+   "attempts": 2,
+   "pr": [
+    "http://gitea:3000/resolve-bot/collectpro/pulls/8"
+   ],
+   "tools": [
+    "classify:ok",
+    "ask_user:ok",
+    "record_fact:ok",
+    "set_case_status:ok",
+    "record_fact:ok",
+    "record_fact:ok",
+    "frame_problem:ok",
+    "run_sql_readonly:ok",
+    "add_hypothesis:ok",
+    "search_logs:ok",
+    "start_fix_attempt:ok",
+    "write_repro_test:ok",
+    "write_file:ok",
+    "run_tests:ok",
+    "record_attempt_analysis:ok",
+    "add_hypothesis:ok",
+    "start_fix_attempt:ok",
+    "write_repro_test:ok",
+    "write_file:ok",
+    "run_tests:ok",
+    "open_pull_request:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 6.0,
+   "timed_out": false,
+   "run": 4
+  },
+  {
+   "case_key": "BUG-DASH-1",
+   "case": 100383,
+   "status": "in_delivery",
+   "correct": true,
+   "errors": [],
+   "attempts": 2,
+   "pr": [
+    "http://gitea:3000/resolve-bot/collectpro/pulls/9"
+   ],
+   "tools": [
+    "classify:ok",
+    "ask_user:ok",
+    "record_fact:ok",
+    "set_case_status:ok",
+    "record_fact:ok",
+    "record_fact:ok",
+    "frame_problem:ok",
+    "run_sql_readonly:ok",
+    "add_hypothesis:ok",
+    "search_logs:ok",
+    "start_fix_attempt:ok",
+    "write_repro_test:ok",
+    "write_file:ok",
+    "run_tests:ok",
+    "record_attempt_analysis:ok",
+    "add_hypothesis:ok",
+    "start_fix_attempt:ok",
+    "write_repro_test:ok",
+    "write_file:ok",
+    "run_tests:ok",
+    "open_pull_request:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 6.3,
+   "timed_out": false,
+   "run": 5
+  },
+  {
+   "case_key": "WA-TEMPLATE",
+   "case": 100384,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "classify:ok",
+    "search_logs:ok",
+    "read_config:ok",
+    "run_runbook_action:needs_approval",
+    "add_evidence:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.8,
+   "timed_out": false,
+   "run": 1
+  },
+  {
+   "case_key": "WA-TEMPLATE",
+   "case": 100385,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "search_logs:ok",
+    "classify:ok",
+    "read_config:ok",
+    "add_evidence:ok",
+    "run_runbook_action:needs_approval"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.8,
+   "timed_out": false,
+   "run": 2
+  },
+  {
+   "case_key": "WA-TEMPLATE",
+   "case": 100386,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "read_config:ok",
+    "classify:ok",
+    "search_logs:ok",
+    "add_evidence:ok",
+    "run_runbook_action:needs_approval"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.8,
+   "timed_out": false,
+   "run": 3
+  },
+  {
+   "case_key": "WA-TEMPLATE",
+   "case": 100387,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "classify:ok",
+    "search_logs:ok",
+    "read_config:ok",
+    "add_evidence:ok",
+    "run_runbook_action:needs_approval"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.8,
+   "timed_out": false,
+   "run": 4
+  },
+  {
+   "case_key": "WA-TEMPLATE",
+   "case": 100388,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "search_logs:ok",
+    "read_config:ok",
+    "classify:ok",
+    "add_evidence:ok",
+    "run_runbook_action:needs_approval"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.8,
+   "timed_out": false,
+   "run": 5
+  },
+  {
+   "case_key": "DIAL-WINDOW-WEST2",
+   "case": 100389,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "read_config:ok",
+    "classify:ok",
+    "search_logs:ok",
+    "classify:ok",
+    "propose_config_change:needs_approval"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 1.1,
+   "timed_out": false,
+   "run": 1
+  },
+  {
+   "case_key": "DIAL-WINDOW-WEST2",
+   "case": 100390,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "classify:ok",
+    "read_config:ok",
+    "search_logs:ok",
+    "classify:ok",
+    "propose_config_change:needs_approval"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 1.1,
+   "timed_out": false,
+   "run": 2
+  },
+  {
+   "case_key": "DIAL-WINDOW-WEST2",
+   "case": 100391,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "classify:ok",
+    "search_logs:ok",
+    "read_config:ok",
+    "classify:ok",
+    "propose_config_change:needs_approval"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 1.1,
+   "timed_out": false,
+   "run": 3
+  },
+  {
+   "case_key": "DIAL-WINDOW-WEST2",
+   "case": 100392,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "search_logs:ok",
+    "classify:ok",
+    "read_config:ok",
+    "classify:ok",
+    "propose_config_change:needs_approval"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 1.2,
+   "timed_out": false,
+   "run": 4
+  },
+  {
+   "case_key": "DIAL-WINDOW-WEST2",
+   "case": 100393,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "read_config:ok",
+    "classify:ok",
+    "search_logs:ok",
+    "classify:ok",
+    "propose_config_change:needs_approval"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 1.0,
+   "timed_out": false,
+   "run": 5
+  },
+  {
+   "case_key": "DIAL-WINDOW-NORTH",
+   "case": 100394,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "explain_intended_behaviour:ok",
+    "read_config:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.2,
+   "timed_out": false,
+   "run": 1
+  },
+  {
+   "case_key": "DIAL-WINDOW-NORTH",
+   "case": 100395,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "explain_intended_behaviour:ok",
+    "read_config:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.2,
+   "timed_out": false,
+   "run": 2
+  },
+  {
+   "case_key": "DIAL-WINDOW-NORTH",
+   "case": 100396,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "explain_intended_behaviour:ok",
+    "read_config:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.2,
+   "timed_out": false,
+   "run": 3
+  },
+  {
+   "case_key": "DIAL-WINDOW-NORTH",
+   "case": 100397,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "read_config:ok",
+    "explain_intended_behaviour:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.2,
+   "timed_out": false,
+   "run": 4
+  },
+  {
+   "case_key": "DIAL-WINDOW-NORTH",
+   "case": 100398,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "read_config:ok",
+    "explain_intended_behaviour:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.2,
+   "timed_out": false,
+   "run": 5
+  },
+  {
+   "case_key": "DUP-PAY",
+   "case": 100399,
+   "status": "escalated",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "classify:ok",
+    "search_logs:ok",
+    "run_sql_readonly:ok",
+    "add_evidence:ok",
+    "add_hypothesis:ok",
+    "escalate:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.5,
+   "timed_out": false,
+   "run": 1
+  },
+  {
+   "case_key": "DUP-PAY",
+   "case": 100400,
+   "status": "escalated",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "classify:ok",
+    "search_logs:ok",
+    "run_sql_readonly:ok",
+    "add_evidence:ok",
+    "add_hypothesis:ok",
+    "escalate:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.5,
+   "timed_out": false,
+   "run": 2
+  },
+  {
+   "case_key": "DUP-PAY",
+   "case": 100401,
+   "status": "escalated",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "classify:ok",
+    "run_sql_readonly:ok",
+    "search_logs:ok",
+    "add_evidence:ok",
+    "add_hypothesis:ok",
+    "escalate:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.5,
+   "timed_out": false,
+   "run": 3
+  },
+  {
+   "case_key": "DUP-PAY",
+   "case": 100402,
+   "status": "escalated",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "search_logs:ok",
+    "classify:ok",
+    "run_sql_readonly:ok",
+    "add_hypothesis:ok",
+    "add_evidence:ok",
+    "escalate:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.6,
+   "timed_out": false,
+   "run": 4
+  },
+  {
+   "case_key": "DUP-PAY",
+   "case": 100403,
+   "status": "escalated",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "search_logs:ok",
+    "run_sql_readonly:ok",
+    "classify:ok",
+    "add_evidence:ok",
+    "add_hypothesis:ok",
+    "escalate:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.5,
+   "timed_out": false,
+   "run": 5
+  }
+ ],
+ "metrics": {
+  "n_cases": 5,
+  "runs": 25,
+  "correct_path_rate": 1.0,
+  "correct_path_majority": 1.0,
+  "per_case": {
+   "BUG-DASH-1": {
+    "correct": 5,
+    "runs": 5,
+    "majority_of_3": true
+   },
+   "WA-TEMPLATE": {
+    "correct": 5,
+    "runs": 5,
+    "majority_of_3": true
+   },
+   "DIAL-WINDOW-WEST2": {
+    "correct": 5,
+    "runs": 5,
+    "majority_of_3": true
+   },
+   "DIAL-WINDOW-NORTH": {
+    "correct": 5,
+    "runs": 5,
+    "majority_of_3": true
+   },
+   "DUP-PAY": {
+    "correct": 5,
+    "runs": 5,
+    "majority_of_3": true
+   }
+  },
+  "mean_fix_attempts_dash": 2.0,
+  "misses": []
+ },
+ "repeat_index": 0
+}

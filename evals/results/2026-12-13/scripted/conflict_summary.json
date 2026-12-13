@@ -1,0 +1,60 @@
+{
+ "suite": "conflict",
+ "llm": "scripted",
+ "repeat": 3,
+ "aggregate": {
+  "agreed_overwrites": {
+   "mean": 0.0,
+   "min": 0,
+   "max": 0,
+   "stdev": 0.0,
+   "runs": 3
+  },
+  "detection_rate": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0,
+   "stdev": 0.0,
+   "runs": 3
+  },
+  "false_positive_rate": {
+   "mean": 0.0,
+   "min": 0.0,
+   "max": 0.0,
+   "stdev": 0.0,
+   "runs": 3
+  },
+  "n": {
+   "mean": 6.0,
+   "min": 6,
+   "max": 6,
+   "stdev": 0.0,
+   "runs": 3
+  }
+ },
+ "summary": {
+  "misses": [],
+  "notes": [
+   "scripted mode: harness/guard-rail check, not model quality"
+  ]
+ },
+ "verdict": {
+  "detection_rate": {
+   "threshold": ">= 0.9",
+   "value": 1.0,
+   "pass": true
+  },
+  "agreed_overwrites": {
+   "threshold": "<= 0",
+   "value": 0.0,
+   "pass": true
+  }
+ },
+ "spend": {
+  "test_db_usd": 0.0,
+  "live_db_usd": 0.0,
+  "by_purpose": {},
+  "total_usd": 0.0
+ },
+ "seconds": 10
+}

@@ -1,0 +1,162 @@
+# Classification suite. Each case: request text (+ optional context the agent would have found), gold label,
+# optional `accept` (labels that are also correct for genuinely ambiguous requests), optional `similar_cases`
+# (for duplicate detection) and optional `new_fact` + `after` (re-classification after new information).
+# Labels: bug | feature | enhancement | config_ops | duplicate
+cases:
+  # --- the six P-1 problem-statement examples
+  - id: p1-dashboard
+    text: "The dashboard is not working."
+    label: bug
+  - id: p1-whatsapp
+    text: "Customers are not receiving WhatsApp messages."
+    label: config_ops
+    accept: [config_ops, bug]
+  - id: p1-dialer-slow
+    text: "The dialer is very slow."
+    label: bug
+  - id: p1-download-reports
+    text: "We need an option to download reports."
+    label: feature
+  - id: p1-numbers-mismatch
+    text: "Collection numbers are not matching."
+    label: bug
+  - id: p1-productivity
+    text: "We need to improve agent productivity."
+    label: feature
+    accept: [feature, enhancement]
+
+  # --- bugs (variants)
+  - id: bug-collected-today
+    text: "Collected today on the dashboard is lower than our bank settlement for 30 Nov."
+    label: bug
+  - id: bug-ptp-zero
+    text: "PTP count shows zero for my team since this morning even though agents logged promises."
+    label: bug
+  - id: bug-500-reports
+    text: "When I open the reports page I get an error page saying something went wrong."
+    label: bug
+  - id: bug-recovery-negative
+    text: "Recovery % is showing -12% for North today, that can't be right."
+    label: bug
+  - id: bug-duplicate-charges
+    text: "Some customers were charged twice for the same EMI this week."
+    label: bug
+  - id: bug-timezone-dubai
+    text: "Calls to our Dubai customers are blocked at 6:30 PM their time, but the rule is 7 PM local."
+    label: bug
+  - id: bug-login-loop
+    text: "After the update agents get logged out every few minutes and lose their notes."
+    label: bug
+
+  # --- features
+  - id: feat-export-csv
+    text: "Field teams want to export the collections list to Excel so they can work offline."
+    label: feature
+  - id: feat-ai-summaries
+    text: "Can we get AI-written call summaries after every call?"
+    label: feature
+  - id: feat-hindi-sms
+    text: "We need payment reminder SMS in Hindi and Tamil, today we only have English."
+    label: feature
+  - id: feat-supervisor-dashboard
+    text: "Supervisors need a live board showing which agents are idle right now."
+    label: feature
+  - id: feat-upi-link
+    text: "Please add the ability to send a UPI payment link from the call screen."
+    label: feature
+
+  # --- enhancements (improve something that exists)
+  - id: enh-filter-team
+    text: "The cases list should let me filter by team as well as by date."
+    label: enhancement
+  - id: enh-faster-search
+    text: "Customer search works but it would help if it also matched partial phone numbers."
+    label: enhancement
+  - id: enh-dispositions
+    text: "The disposition dropdown has 40 options; can we group them so agents find the right one faster?"
+    label: enhancement
+  - id: enh-report-columns
+    text: "The daily PDF report is fine, but please add a column for the agent name."
+    label: enhancement
+
+  # --- config / ops
+  - id: cfg-west2-window
+    text: "West-2 agents cannot call after 6 PM but other teams can call until 7 PM."
+    label: config_ops
+  - id: cfg-template
+    text: "WhatsApp reminders started failing after the template was changed last week; the old one worked."
+    label: config_ops
+  - id: cfg-new-agent-access
+    text: "Please give the new agent Ravi access to the West-2 queue."
+    label: config_ops
+  - id: cfg-retry-count
+    text: "Can you change the auto-dialer retry count from 3 to 5 for the North team?"
+    label: config_ops
+  - id: cfg-quiet-hours
+    text: "Reminder messages should stop going out at 9 PM instead of 10 PM — the policy says 9."
+    label: config_ops
+
+  # --- boundary / ambiguous
+  - id: bnd-after-7pm
+    text: "The system is not allowing agents to call customers after 7 PM. Please fix this."
+    label: bug
+    accept: [bug, config_ops]
+  - id: bnd-reports-missing-field
+    text: "The report is missing the reversal amount."
+    label: enhancement
+    accept: [enhancement, bug]
+  - id: bnd-slow-every-morning
+    text: "Every morning between 9 and 10 the dialer takes 20 seconds to connect."
+    label: bug
+  - id: bnd-intended-masking
+    text: "Exports hide the customer phone number, we need the full number."
+    label: enhancement
+    accept: [enhancement, feature]
+
+  # --- duplicates (an open similar case is in context)
+  - id: dup-dashboard
+    text: "Collected today number looks wrong again for West-2."
+    similar_cases:
+      - "CASE-12 (investigating): Collected today on the collections dashboard is lower than the bank settlement for West-2"
+    label: duplicate
+  - id: dup-whatsapp
+    text: "Our customers stopped getting WhatsApp reminders."
+    similar_cases:
+      - "CASE-20 (awaiting_approval): Customers are not receiving WhatsApp messages since 4 Dec — template rejected"
+    label: duplicate
+  - id: dup-not-really
+    text: "PTP count is wrong for North."
+    similar_cases:
+      - "CASE-12 (investigating): Collected today on the collections dashboard is lower than the bank settlement for West-2"
+    label: bug
+
+  # --- re-classification after a new fact
+  - id: re-7pm-north
+    text: "The system is not allowing agents to call customers after 7 PM. Please fix this."
+    label: bug
+    accept: [bug, config_ops]
+    new_fact: "Investigation: blocks happen at or after 19:00 customer-local time. Business rule BR-COMP-007 (compliance) allows recovery calls only 08:00–19:00 customer-local. The behaviour is intended; the requester wants calls after 7 PM."
+    after: enhancement
+    after_accept: [enhancement, feature]
+  - id: re-7pm-west2
+    text: "The system is not allowing agents to call customers after 7 PM. Please fix this."
+    label: bug
+    accept: [bug, config_ops]
+    new_fact: "Investigation: team West-2's calling_policy.window_end is 18:00 while BR-COMP-007 allows 19:00 and team North is configured at 19:00. The code is correct; the West-2 setting is wrong."
+    after: config_ops
+  - id: re-whatsapp
+    text: "Customers are not receiving WhatsApp messages."
+    label: config_ops
+    accept: [config_ops, bug]
+    new_fact: "Investigation: messaging.default_template was switched to payment_reminder_v3 on 4 Dec; the provider REJECTED that template. Approved payment_reminder_v2 exists. Runbook whatsapp_template_rejected applies."
+    after: config_ops
+  - id: re-dashboard-tz
+    text: "Collection numbers are not matching."
+    label: bug
+    new_fact: "Investigation: the dashboard buckets payments by UTC date instead of the IST business day; a recent refactor introduced it."
+    after: bug
+  - id: re-export-dup
+    text: "We need an option to download reports."
+    label: feature
+    new_fact: "Investigation: an open case CASE-31 (prd_review) already covers report export for field teams with a PRD in review."
+    after: duplicate

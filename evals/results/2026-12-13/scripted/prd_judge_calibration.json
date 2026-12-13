@@ -1,0 +1,60 @@
+{
+ "judge": "structural",
+ "reference": "designed",
+ "n": 10,
+ "spearman": 0.947,
+ "mae": 0.843,
+ "within_1": 0.5,
+ "samples": [
+  {
+   "id": "cal-01",
+   "reference": 5.0,
+   "judge": 5.0
+  },
+  {
+   "id": "cal-02",
+   "reference": 3.0,
+   "judge": 3.857
+  },
+  {
+   "id": "cal-03",
+   "reference": 1.0,
+   "judge": 2.429
+  },
+  {
+   "id": "cal-04",
+   "reference": 5.0,
+   "judge": 4.857
+  },
+  {
+   "id": "cal-05",
+   "reference": 3.0,
+   "judge": 4.571
+  },
+  {
+   "id": "cal-06",
+   "reference": 3.0,
+   "judge": 4.143
+  },
+  {
+   "id": "cal-07",
+   "reference": 4.0,
+   "judge": 4.571
+  },
+  {
+   "id": "cal-08",
+   "reference": 3.0,
+   "judge": 4.143
+  },
+  {
+   "id": "cal-09",
+   "reference": 5.0,
+   "judge": 4.714
+  },
+  {
+   "id": "cal-10",
+   "reference": 2.0,
+   "judge": 3.286
+  }
+ ]
+}

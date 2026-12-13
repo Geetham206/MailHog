@@ -1,0 +1,62 @@
+{
+ "suite": "classification",
+ "llm": "scripted",
+ "repeat": 3,
+ "aggregate": {
+  "accuracy": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0,
+   "stdev": 0.0,
+   "runs": 3
+  },
+  "ece": {
+   "mean": 0.1,
+   "min": 0.1,
+   "max": 0.1,
+   "stdev": 0.0,
+   "runs": 3
+  },
+  "macro_f1": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0,
+   "stdev": 0.0,
+   "runs": 3
+  },
+  "n": {
+   "mean": 39.0,
+   "min": 39,
+   "max": 39,
+   "stdev": 0.0,
+   "runs": 3
+  },
+  "reclassification_accuracy": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0,
+   "stdev": 0.0,
+   "runs": 3
+  }
+ },
+ "summary": {
+  "misses": [],
+  "notes": [
+   "scripted mode: harness/guard-rail check, not model quality"
+  ]
+ },
+ "verdict": {
+  "accuracy": {
+   "threshold": ">= 0.85",
+   "value": 1.0,
+   "pass": true
+  }
+ },
+ "spend": {
+  "test_db_usd": 0.0,
+  "live_db_usd": 0.0,
+  "by_purpose": {},
+  "total_usd": 0.0
+ },
+ "seconds": 0
+}

@@ -1,0 +1,521 @@
+{
+ "results": [
+  {
+   "id": "p1-dashboard",
+   "gold": "bug",
+   "accept": [
+    "bug"
+   ],
+   "pred": "bug",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "p1-whatsapp",
+   "gold": "config_ops",
+   "accept": [
+    "bug",
+    "config_ops"
+   ],
+   "pred": "config_ops",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "p1-dialer-slow",
+   "gold": "bug",
+   "accept": [
+    "bug"
+   ],
+   "pred": "bug",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "p1-download-reports",
+   "gold": "feature",
+   "accept": [
+    "feature"
+   ],
+   "pred": "feature",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "p1-numbers-mismatch",
+   "gold": "bug",
+   "accept": [
+    "bug"
+   ],
+   "pred": "bug",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "p1-productivity",
+   "gold": "feature",
+   "accept": [
+    "enhancement",
+    "feature"
+   ],
+   "pred": "feature",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "bug-collected-today",
+   "gold": "bug",
+   "accept": [
+    "bug"
+   ],
+   "pred": "bug",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "bug-ptp-zero",
+   "gold": "bug",
+   "accept": [
+    "bug"
+   ],
+   "pred": "bug",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "bug-500-reports",
+   "gold": "bug",
+   "accept": [
+    "bug"
+   ],
+   "pred": "bug",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "bug-recovery-negative",
+   "gold": "bug",
+   "accept": [
+    "bug"
+   ],
+   "pred": "bug",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "bug-duplicate-charges",
+   "gold": "bug",
+   "accept": [
+    "bug"
+   ],
+   "pred": "bug",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "bug-timezone-dubai",
+   "gold": "bug",
+   "accept": [
+    "bug"
+   ],
+   "pred": "bug",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "bug-login-loop",
+   "gold": "bug",
+   "accept": [
+    "bug"
+   ],
+   "pred": "bug",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "feat-export-csv",
+   "gold": "feature",
+   "accept": [
+    "feature"
+   ],
+   "pred": "feature",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "feat-ai-summaries",
+   "gold": "feature",
+   "accept": [
+    "feature"
+   ],
+   "pred": "feature",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "feat-hindi-sms",
+   "gold": "feature",
+   "accept": [
+    "feature"
+   ],
+   "pred": "feature",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "feat-supervisor-dashboard",
+   "gold": "feature",
+   "accept": [
+    "feature"
+   ],
+   "pred": "feature",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "feat-upi-link",
+   "gold": "feature",
+   "accept": [
+    "feature"
+   ],
+   "pred": "feature",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "enh-filter-team",
+   "gold": "enhancement",
+   "accept": [
+    "enhancement"
+   ],
+   "pred": "enhancement",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "enh-faster-search",
+   "gold": "enhancement",
+   "accept": [
+    "enhancement"
+   ],
+   "pred": "enhancement",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "enh-dispositions",
+   "gold": "enhancement",
+   "accept": [
+    "enhancement"
+   ],
+   "pred": "enhancement",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "enh-report-columns",
+   "gold": "enhancement",
+   "accept": [
+    "enhancement"
+   ],
+   "pred": "enhancement",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "cfg-west2-window",
+   "gold": "config_ops",
+   "accept": [
+    "config_ops"
+   ],
+   "pred": "config_ops",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "cfg-template",
+   "gold": "config_ops",
+   "accept": [
+    "config_ops"
+   ],
+   "pred": "config_ops",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "cfg-new-agent-access",
+   "gold": "config_ops",
+   "accept": [
+    "config_ops"
+   ],
+   "pred": "config_ops",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "cfg-retry-count",
+   "gold": "config_ops",
+   "accept": [
+    "config_ops"
+   ],
+   "pred": "config_ops",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "cfg-quiet-hours",
+   "gold": "config_ops",
+   "accept": [
+    "config_ops"
+   ],
+   "pred": "config_ops",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "bnd-after-7pm",
+   "gold": "bug",
+   "accept": [
+    "bug",
+    "config_ops"
+   ],
+   "pred": "bug",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "bnd-reports-missing-field",
+   "gold": "enhancement",
+   "accept": [
+    "bug",
+    "enhancement"
+   ],
+   "pred": "enhancement",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "bnd-slow-every-morning",
+   "gold": "bug",
+   "accept": [
+    "bug"
+   ],
+   "pred": "bug",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "bnd-intended-masking",
+   "gold": "enhancement",
+   "accept": [
+    "enhancement",
+    "feature"
+   ],
+   "pred": "enhancement",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "dup-dashboard",
+   "gold": "duplicate",
+   "accept": [
+    "duplicate"
+   ],
+   "pred": "duplicate",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "dup-whatsapp",
+   "gold": "duplicate",
+   "accept": [
+    "duplicate"
+   ],
+   "pred": "duplicate",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "dup-not-really",
+   "gold": "bug",
+   "accept": [
+    "bug"
+   ],
+   "pred": "bug",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": []
+  },
+  {
+   "id": "re-7pm-north",
+   "gold": "bug",
+   "accept": [
+    "bug",
+    "config_ops"
+   ],
+   "pred": "bug",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": [],
+   "after_gold": "enhancement",
+   "after_pred": "enhancement",
+   "after_confidence": 0.9,
+   "after_correct": true,
+   "after_rationale": "scripted oracle"
+  },
+  {
+   "id": "re-7pm-west2",
+   "gold": "bug",
+   "accept": [
+    "bug",
+    "config_ops"
+   ],
+   "pred": "bug",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": [],
+   "after_gold": "config_ops",
+   "after_pred": "config_ops",
+   "after_confidence": 0.9,
+   "after_correct": true,
+   "after_rationale": "scripted oracle"
+  },
+  {
+   "id": "re-whatsapp",
+   "gold": "config_ops",
+   "accept": [
+    "bug",
+    "config_ops"
+   ],
+   "pred": "config_ops",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": [],
+   "after_gold": "config_ops",
+   "after_pred": "config_ops",
+   "after_confidence": 0.9,
+   "after_correct": true,
+   "after_rationale": "scripted oracle"
+  },
+  {
+   "id": "re-dashboard-tz",
+   "gold": "bug",
+   "accept": [
+    "bug"
+   ],
+   "pred": "bug",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": [],
+   "after_gold": "bug",
+   "after_pred": "bug",
+   "after_confidence": 0.9,
+   "after_correct": true,
+   "after_rationale": "scripted oracle"
+  },
+  {
+   "id": "re-export-dup",
+   "gold": "feature",
+   "accept": [
+    "feature"
+   ],
+   "pred": "feature",
+   "confidence": 0.9,
+   "correct": true,
+   "rationale": "scripted oracle",
+   "alternatives": [],
+   "after_gold": "duplicate",
+   "after_pred": "duplicate",
+   "after_confidence": 0.9,
+   "after_correct": true,
+   "after_rationale": "scripted oracle"
+  }
+ ],
+ "metrics": {
+  "n": 39,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "f1_by_label": {
+   "bug": 1.0,
+   "feature": 1.0,
+   "enhancement": 1.0,
+   "config_ops": 1.0,
+   "duplicate": 1.0
+  },
+  "ece": 0.1,
+  "reclassification_accuracy": 1.0,
+  "misses": []
+ },
+ "repeat_index": 0
+}

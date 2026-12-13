@@ -1,0 +1,21 @@
+{
+ "since": "2026-12-13T10:49:30.932520+00:00",
+ "metrics": {
+  "cases": 195,
+  "agent_turns": 369,
+  "llm_calls": 0,
+  "turn_latency_p50_s": 0.164,
+  "turn_latency_p95_s": 0.36,
+  "llm_latency_p50_s": null,
+  "llm_latency_p95_s": null,
+  "tokens_per_case": 0.0,
+  "cost_per_case_usd": 0.0,
+  "cache_hit_rate": null,
+  "autonomy_rate": 0.4769,
+  "escalation_rate": 0.0769,
+  "mean_turns_per_case": 1.89,
+  "cost_by_purpose_usd": {},
+  "turn_latency_stdev_s": 1.033
+ },
+ "repeat_index": 0
+}
