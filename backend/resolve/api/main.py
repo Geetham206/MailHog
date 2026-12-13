@@ -71,6 +71,10 @@ def create_app() -> FastAPI:
     app.include_router(classification.router, prefix=API_PREFIX)
     app.include_router(investigation.router, prefix=API_PREFIX)
     app.include_router(usage.router, prefix=API_PREFIX)
+    # Session 3
+    from resolve.api.routers import prd
+
+    app.include_router(prd.router, prefix=API_PREFIX)
     return app
 
 
