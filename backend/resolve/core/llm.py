@@ -204,6 +204,12 @@ def _map_error(exc: Exception) -> LLMError:
     return LLMRetryableError(f"{exc.__class__.__name__}: {exc}")
 
 
+# Raised by the SDK before any request is sent when no credentials are configured (TypeError
+# "Could not resolve authentication method") or the client is otherwise unusable (AnthropicError that is not
+# an APIError). Mapped to LLMFatalError so callers degrade instead of crashing with a 500 (TF-3).
+_CLIENT_CONFIG_ERRORS = (TypeError, anthropic.AnthropicError)
+
+
 # ---------------------------------------------------------------- response helpers
 def is_refusal(message: Any) -> bool:
     return getattr(message, "stop_reason", None) == "refusal"
@@ -318,6 +324,11 @@ def complete(
                              error=str(exc), trace_id=trace_id)
                 span.set_attribute("llm.error", str(exc)[:200])
                 raise mapped from exc
+            except _CLIENT_CONFIG_ERRORS as exc:
+                _record_call(case_id=case_id, job_id=job_id, purpose=purpose, model=model, effort=eff, usage=None,
+                             latency_ms=int((time.monotonic() - started) * 1000), stop_reason=None, status="error",
+                             error=str(exc), trace_id=trace_id)
+                raise LLMFatalError(f"LLM client is not configured: {exc}") from exc
 
         latency = int((time.monotonic() - started) * 1000)
         served_model = getattr(message, "model", None) or model
@@ -373,6 +384,11 @@ def parse[T: BaseModel](
                          latency_ms=int((time.monotonic() - started) * 1000), stop_reason=None, status="error",
                          error=str(exc), trace_id=trace_id)
             raise mapped from exc
+        except _CLIENT_CONFIG_ERRORS as exc:
+            _record_call(case_id=case_id, job_id=job_id, purpose=purpose, model=model, effort=eff, usage=None,
+                         latency_ms=int((time.monotonic() - started) * 1000), stop_reason=None, status="error",
+                         error=str(exc), trace_id=trace_id)
+            raise LLMFatalError(f"LLM client is not configured: {exc}") from exc
         latency = int((time.monotonic() - started) * 1000)
         served_model = getattr(response, "model", None) or model
         cost = _record_call(case_id=case_id, job_id=job_id, purpose=purpose, model=served_model, effort=eff,
