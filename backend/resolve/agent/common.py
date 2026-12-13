@@ -92,3 +92,21 @@ def transition_if_allowed(db: Session, case: Case, to: CaseStatus, *, actor_type
                      case_id=case.id, payload={"from": case.status, "to": to.value, "reason": reason,
                                                "error": str(exc)})
         return False
+
+
+def upsert_fact(db: Session, case_id: UUID, *, key: str, value: str, source: str, confidence: float,
+                evidence_id: UUID | None = None):
+    """Record a fact, superseding (not overwriting) an active fact with the same key and a different value."""
+    from resolve.core.models import Fact
+
+    prev = db.execute(select(Fact).where(Fact.case_id == case_id, Fact.key == key, Fact.superseded_by_id.is_(None))
+                      .order_by(Fact.created_at.desc()).limit(1)).scalar_one_or_none()
+    if prev is not None and prev.value.strip() == value.strip():
+        return prev
+    fact = Fact(case_id=case_id, key=key, value=value, source=source, confidence=confidence, evidence_id=evidence_id)
+    db.add(fact)
+    db.flush()
+    if prev is not None:
+        prev.superseded_by_id = fact.id
+        db.flush()
+    return fact

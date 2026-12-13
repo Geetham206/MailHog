@@ -50,3 +50,18 @@ tools:      # tool_name: {tier: ...} — every session registers its tools here
   search_knowledge: {tier: read}
   get_business_rule: {tier: read}
   rules_for_domain: {tier: read}
+  # --- Session 2: investigation (staging/sandbox reads; evidence + hypotheses are case records)
+  search_logs: {tier: read}
+  call_api: {tier: read}
+  run_sql_readonly: {tier: read}
+  read_config: {tier: read}
+  add_hypothesis: {tier: case_write}
+  update_hypothesis: {tier: case_write}
+  add_evidence: {tier: case_write}
+  frame_problem: {tier: case_write}
+  search_code: {tier: read}
+  read_file: {tier: read}
+  list_files: {tier: read}
+  git_log: {tier: read}
+  git_blame: {tier: read}
+  git_show: {tier: read}
