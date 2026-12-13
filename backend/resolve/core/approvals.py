@@ -61,7 +61,7 @@ def _notify_role(db: Session, role: Role, *, case_id: UUID, title: str, body: st
         notifier = None
     for u in users:
         if notifier is not None:
-            notifier.notify(u.id, title, body, case_id=case_id, email=True)
+            notifier.notify(u.id, title, body, case_id=case_id, email=True, db=db)
         else:
             n = Notification(user_id=u.id, case_id=case_id, title=title, body=body, channel="in_app")
             db.add(n)

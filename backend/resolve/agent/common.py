@@ -37,7 +37,7 @@ def notify_users(db: Session, user_ids: list[UUID], *, title: str, body: str, ca
     sent = 0
     for uid in dict.fromkeys(user_ids):
         if notifier is not None:
-            notifier.notify(uid, title, body, case_id=case_id, email=email)
+            notifier.notify(uid, title, body, case_id=case_id, email=email, db=db)
         else:
             n = Notification(user_id=uid, case_id=case_id, title=title[:300], body=body[:4000],
                              channel="email" if email else "in_app")

@@ -41,7 +41,9 @@ def get_adapters() -> Adapters:
     from resolve.integrations.collectpro_logs import CollectProLogsAdapter
     from resolve.integrations.collectpro_sql import CollectProSqlAdapter
     from resolve.integrations.git_host import GiteaGitHost
+    from resolve.integrations.notifier import BuiltinNotifier
     from resolve.integrations.test_runner import DockerTestRunner
+    from resolve.integrations.tracker import BuiltinTracker
     from resolve.integrations.workspace import GitWorkspaceAdapter
 
     return Adapters(
@@ -53,5 +55,6 @@ def get_adapters() -> Adapters:
         workspace=GitWorkspaceAdapter(),  # S2
         test_runner=DockerTestRunner(),  # S2
         git_host=GiteaGitHost(),  # S2
-        # S3: tracker=..., notifier=...
+        tracker=BuiltinTracker(),  # S3
+        notifier=BuiltinNotifier(),  # S3
     )

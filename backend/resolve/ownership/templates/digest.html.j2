@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><body style="font-family: Arial, sans-serif; color: #1f2933; max-width: 680px;">
+<p>Hi {{ user.name }},</p>
+<p>Here is where your open cases stand today:</p>
+<table style="border-collapse: collapse; width: 100%;">
+<tr style="text-align: left; border-bottom: 1px solid #cbd2d9;"><th>Case</th><th>Status</th><th>Next</th></tr>
+{% for c in cases %}
+<tr style="border-bottom: 1px solid #e4e7eb; vertical-align: top;">
+<td style="padding: 6px 8px 6px 0;"><strong>{{ c.label }}</strong><br>{{ c.title }}</td>
+<td style="padding: 6px 8px;">{{ c.status_text }}{% if c.waiting_on %}<br><em>waiting on {{ c.waiting_on }}</em>{% endif %}</td>
+<td style="padding: 6px 0 6px 8px;">{{ c.next_step or "" }}</td>
+</tr>
+{% endfor %}
+</table>
+<p style="color: #7b8794; font-size: 12px;">Resolve daily digest.</p>
+</body></html>

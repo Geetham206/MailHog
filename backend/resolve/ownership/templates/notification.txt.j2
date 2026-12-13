@@ -1,0 +1,9 @@
+Hi {{ user.name }},
+
+{{ body }}
+
+{% if case_label %}Case: {{ case_label }}{% if case %} — {{ case.title }}{% endif %}
+{% if case_url %}Open it: {{ case_url }}
+{% endif %}{% endif %}
+— Resolve
+(You get this because you are involved in this case. Emails are not sent between 21:00 and 08:00 IST.)

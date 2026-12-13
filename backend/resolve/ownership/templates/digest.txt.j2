@@ -1,0 +1,12 @@
+Hi {{ user.name }},
+
+Here is where your open cases stand today:
+
+{% for c in cases %}
+* {{ c.label }} — {{ c.title }}
+  Status: {{ c.status_text }}{% if c.next_step %}
+  Next: {{ c.next_step }}{% endif %}{% if c.waiting_on %}
+  Waiting on: {{ c.waiting_on }}{% endif %}
+
+{% endfor %}
+— Resolve daily digest

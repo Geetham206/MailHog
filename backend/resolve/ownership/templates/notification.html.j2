@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html><body style="font-family: Arial, sans-serif; color: #1f2933; max-width: 640px;">
+<p>Hi {{ user.name }},</p>
+<h3 style="margin: 0 0 8px 0;">{{ title }}</h3>
+<div style="white-space: pre-wrap; line-height: 1.45;">{{ body }}</div>
+{% if case_label %}
+<p style="margin-top: 16px;">Case: <strong>{{ case_label }}</strong>{% if case %} — {{ case.title }}{% endif %}
+{% if case_url %}<br><a href="{{ case_url }}">Open the case</a>{% endif %}</p>
+{% endif %}
+<p style="color: #7b8794; font-size: 12px;">Resolve · emails are not sent between 21:00 and 08:00 IST.</p>
+</body></html>

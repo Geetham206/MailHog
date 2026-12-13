@@ -85,6 +85,7 @@ class GitHostAdapter(Protocol):  # S2
 
 @runtime_checkable
 class TrackerAdapter(Protocol):  # S3
+    # Implementations also accept an optional keyword `db` (the caller's Session) — S3 additive.
     def create(self, ticket: dict) -> str: ...
 
     def update(self, key: str, **fields) -> None: ...
@@ -94,6 +95,7 @@ class TrackerAdapter(Protocol):  # S3
 
 @runtime_checkable
 class Notifier(Protocol):  # S3
+    # Implementations also accept an optional keyword `db` (the caller's Session) — S3 additive.
     def notify(self, user_id: UUID, title: str, body: str, *, case_id=None, email: bool = False) -> None: ...
 
 
