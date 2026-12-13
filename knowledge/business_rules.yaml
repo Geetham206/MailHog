@@ -1,0 +1,101 @@
+# Business rules registry (authority 100). Loaded into `business_rules` and mirrored as knowledge items.
+# Fictional rules for the CollectPro demo organisation.
+rules:
+  - code: BR-COMP-007
+    title: Recovery calling window
+    statement: >-
+      Collection agents may place recovery calls to a customer only between 08:00 and 19:00 in the
+      customer's local time. Calls outside this window must be blocked by the dialer and logged. The
+      window is modelled on regulator guidance for recovery calls and applies to every team; a team may
+      configure a narrower window only with written Compliance sign-off.
+    domain: dialer
+    params:
+      window_start: "08:00"
+      window_end: "19:00"
+      basis: customer_local
+      applies_to: all_teams
+    tags: [compliance]
+    owner_role: compliance_officer
+    version: 1
+    effective_from: 2024-01-01
+
+  - code: BR-FIN-002
+    title: Collected amount definition
+    statement: >-
+      Collected amount = sum of SUCCESS payments net of REVERSED, bucketed by IST business day
+      (Asia/Kolkata, 00:00-23:59 IST). PENDING payments are excluded. A reversal is netted on the
+      business day of the original payment. Dashboards, reports and finance reconciliation must all
+      use this definition.
+    domain: payments
+    params:
+      include_statuses: [SUCCESS]
+      exclude_statuses: [REVERSED, PENDING]
+      timezone: Asia/Kolkata
+      bucket: business_day
+    tags: [finance]
+    owner_role: product_manager
+    version: 2
+    effective_from: 2025-04-01
+
+  - code: BR-PII-001
+    title: Phone number masking in exports
+    statement: >-
+      Any export, report or screen that leaves the core collections workspace must mask customer phone
+      numbers (show only the last 4 digits, e.g. XXXXXX1234) unless a role-restricted, audited exception
+      exists for that export. Unmasked access is limited to engineering roles for incident work and is
+      always audited.
+    domain: data
+    params:
+      mask_format: "XXXXXX{last4}"
+      unmasked_roles: [engineer, eng_lead, admin]
+      audit_required: true
+    tags: [compliance, pii]
+    owner_role: compliance_officer
+    version: 1
+    effective_from: 2024-06-01
+
+  - code: BR-MSG-004
+    title: WhatsApp template usage
+    statement: >-
+      Outbound WhatsApp payment reminders must use a provider-APPROVED template. If the default template
+      is rejected or paused, Operations switches `messaging.default_template` to the latest approved
+      version of the same template family; sending free-form text to customers is not allowed.
+    domain: messaging
+    params:
+      config_key: messaging.default_template
+      allowed_statuses: [APPROVED]
+      free_form_allowed: false
+    tags: [compliance]
+    owner_role: ops_manager
+    version: 1
+    effective_from: 2024-09-15
+
+  - code: BR-DATA-003
+    title: Collection data retention
+    statement: >-
+      Call recordings are retained for 180 days and call attempt metadata for 3 years. Payment records
+      are retained for 8 years for audit. Deletion requests for closed accounts are processed within 30
+      days except where retention is required by this rule.
+    domain: data
+    params:
+      call_recordings_days: 180
+      call_metadata_years: 3
+      payments_years: 8
+    tags: [compliance]
+    owner_role: compliance_officer
+    version: 1
+    effective_from: 2024-01-01
+
+  - code: BR-OPS-010
+    title: Promise-to-pay follow-up
+    statement: >-
+      A promise-to-pay (PTP) recorded by an agent must be followed up within 1 business day after the
+      promised date if no payment has arrived. PTP counts on dashboards include only PTPs recorded on
+      that IST business day.
+    domain: dialer
+    params:
+      follow_up_business_days: 1
+    tags: [operations]
+    owner_role: ops_manager
+    version: 1
+    effective_from: 2025-01-10
