@@ -37,6 +37,8 @@ def _pairs(db: Session, since: datetime) -> tuple[dict, list[tuple]]:
         WHERE c.status IN ('resolved', 'closed') AND c.type IN ('bug', 'config_ops')
           AND c.duplicate_of_id IS NULL AND c.title NOT LIKE 'Recurring: %'
           AND coalesce(c.closed_at, c.updated_at) >= :since
+          -- a case closed by a demo reset belongs to an ended demo epoch, not to real history (TF-10)
+          AND NOT EXISTS (SELECT 1 FROM audit_events a WHERE a.case_id = c.id AND a.action = 'demo.reset')
         """), {"since": since}).mappings().all()
     meta = {r["id"]: dict(r) for r in rows}
     if len(meta) < MIN_CLUSTER:

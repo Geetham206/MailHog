@@ -16,13 +16,14 @@ import json
 from datetime import UTC, date, datetime, timedelta
 
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import exists as sql_exists, select
 from sqlalchemy.orm import Session
 
 from resolve.core import audit, llm
 from resolve.core.enums import AuthorType, CaseStatus, CaseType, KnowledgeKind
 from resolve.core.logging import get_logger
 from resolve.core.models import (
+    AuditEvent,
     Case,
     Escalation,
     Evidence,
@@ -147,7 +148,11 @@ def learning_sweep(db: Session) -> dict:
     cases = db.execute(select(Case).where(
         Case.status.in_([CaseStatus.resolved.value, CaseStatus.closed.value]),
         Case.type.in_([CaseType.bug.value, CaseType.config_ops.value]), Case.duplicate_of_id.is_(None),
-        Case.updated_at >= since).order_by(Case.updated_at.desc()).limit(50)).scalars().all()
+        Case.updated_at >= since,
+        # closed by a demo reset = abandoned demo epoch, not a resolution to learn from (TF-10); otherwise the
+        # sweep rewrites the records reset just removed on every tick
+        ~sql_exists().where(AuditEvent.case_id == Case.id, AuditEvent.action == "demo.reset"),
+    ).order_by(Case.updated_at.desc()).limit(50)).scalars().all()
     done = 0
     for case in cases:
         if done >= SWEEP_LIMIT:

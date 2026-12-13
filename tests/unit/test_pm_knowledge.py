@@ -301,3 +301,23 @@ def test_demo_reset_forgets_scenario_knowledge_and_duplicates(db, make_case, use
     found = str(out.model_text)
     assert f"CASE-{real.number}" in found
     assert f"CASE-{old_demo.number}" not in found
+
+
+def test_sweeps_ignore_cases_closed_by_demo_reset(db, make_case, monkeypatch):
+    """Regression (TF-10): the learning sweep re-wrote resolution records for cases a demo reset had closed
+    (undoing the reset's cleanup on every tick), and recurrence clustering turned repeated demo runs into
+    "Recurring: …" problem cases."""
+    from resolve.core import audit
+    from resolve.knowledge import recurrence, resolution_records
+    from resolve.core.models import Case
+    tag = uuid.uuid4().hex[:8]
+    c = make_case(status="closed", type="bug", title=f"Demo-only gizmo {tag} total wrong")
+    db.get(Case, c.id).closed_at = datetime.now(UTC)
+    audit.record(db, actor_type="system", actor_id=None, action="demo.reset", case_id=c.id, payload={"epoch": 1})
+    db.commit()
+    called = []
+    monkeypatch.setattr(resolution_records, "on_case_resolved", lambda db, case, **kw: called.append(case.id))
+    resolution_records.learning_sweep(db)
+    assert c.id not in called
+    meta, _pairs = recurrence._pairs(db, datetime.now(UTC) - timedelta(days=1))
+    assert c.id not in meta

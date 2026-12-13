@@ -13,8 +13,9 @@
    put back on the `demo-baseline` tag if a merged fix (the Closure scenario) moved it — otherwise BUG-DASH-1
    is already fixed on main and S-1/S-5 cannot be shown again (TF-8).
 4. Knowledge learned from demo cases (resolution records `resolution:CASE-n` and approved-PRD items
-   `prd:CASE-n:…` of cases created by `demo load`) is removed, and duplicate search ignores cases closed by a
-   reset, so a new epoch does not "remember" the previous run of the same scenario (TF-10). Users, the seeded
+   `prd:CASE-n:…` of cases created by `demo load` or closed by a reset) is removed. Cases closed by a reset are
+   also ignored by duplicate search, recurrence clustering and the learning sweep, so a new epoch does not
+   "remember" the previous run of the same scenario (TF-10). Users, the seeded
    knowledge base and the append-only audit log are untouched. Old cases stay visible (status closed).
 """
 
@@ -92,9 +93,10 @@ def _retire_demo_knowledge() -> list[str]:
     """Delete knowledge items learned from scenario cases (see module doc, step 4). Returns their sources."""
     from resolve.core.models import KnowledgeItem
     with session_scope() as db:
+        # scenario cases, and every case a reset closed (incl. "Recurring: …" problem cases built from them)
         demo_numbers = {n for (n,) in db.execute(
             select(Case.number).join(AuditEvent, AuditEvent.case_id == Case.id)
-            .where(AuditEvent.action == "demo.scenario_loaded")).all()}
+            .where(AuditEvent.action.in_(["demo.scenario_loaded", "demo.reset"]))).all()}
         items = db.execute(select(KnowledgeItem).where(
             KnowledgeItem.source.like("resolution:CASE-%") | KnowledgeItem.source.like("prd:CASE-%"))).scalars().all()
         removed = []
