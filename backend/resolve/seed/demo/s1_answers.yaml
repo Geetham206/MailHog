@@ -1,14 +1,14 @@
 # Presenter crib sheet for S-1 / S-5 (BUG-DASH-1). NOT read by the agent — the agent never sees this file.
 # Answer only what the agent actually asks; the point of the demo is that it asks the right things.
-# Figures: the dashboard value the requester sees is whatever /dashboard/collections returns for the date;
-# the "bank settlement" value is the IST-day ledger total (see sandbox/GROUND_TRUTH.md for exact numbers).
+# Figures (from sandbox/GROUND_TRUTH.md, verified by tests/sandbox/test_seed_ground_truth.py): the dashboard
+# shows 1,442,300.00 for 2026-11-30 (UTC bucketing); the IST-day ledger total is 1,678,150.00 (148 payments).
 requester: requester@resolve.local   # Priya, West-2
 answers:
   which_number: >-
     "Collected today" on the collections dashboard. PTP count and recovery % look fine to me.
   concrete_example: >-
-    "Collected today" for 30 Nov 2026 shows ₹X but our bank settlement for 30 Nov shows ₹Y
-    (replace X/Y with the dashboard and ledger figures from GROUND_TRUTH.md).
+    "Collected today" for 30 Nov 2026 shows ₹14,42,300 (115 payments) but our bank settlement for 30 Nov
+    shows ₹16,78,150 — about ₹2.36 lakh missing.
   expected_source: >-
     The bank settlement report finance sends every morning — it matches our ledger export.
   direction: >-
