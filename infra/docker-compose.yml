@@ -1,0 +1,174 @@
+# Resolve platform — local stack.
+#   copy infra\.env.example infra\.env
+#   docker compose -f infra/docker-compose.yml up --build
+name: resolve
+
+x-backend: &backend
+  build:
+    context: ..
+    dockerfile: backend/Dockerfile
+  image: resolve-backend:latest
+  env_file: .env
+  environment:
+    POLICY_FILE: /app/infra/policy.yaml
+    KNOWLEDGE_DIR: /app/knowledge
+    COLLECTPRO_SOURCE_DIR: /app/sandbox/collectpro
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d resolve && pg_isready -U postgres -d collectpro"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  gitea:
+    image: gitea/gitea:1.22
+    environment:
+      USER_UID: "1000"
+      USER_GID: "1000"
+      GITEA__database__DB_TYPE: sqlite3
+      GITEA__security__INSTALL_LOCK: "true"
+      GITEA__server__HTTP_PORT: "3000"
+      GITEA__server__ROOT_URL: http://gitea:3000/
+      GITEA__server__DOMAIN: gitea
+      GITEA__server__DISABLE_SSH: "true"
+      GITEA__service__DISABLE_REGISTRATION: "true"
+      GITEA__repository__DEFAULT_BRANCH: main
+      GITEA__log__LEVEL: Warn
+    ports:
+      - "3000:3000"
+    volumes:
+      - gitea_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:3000/api/healthz || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  # One-shot: creates the Gitea admin user with the Gitea CLI (the API cannot create the
+  # first admin). Idempotent. Everything else in Gitea is done by `bootstrap` via the API.
+  gitea-init:
+    image: gitea/gitea:1.22
+    user: git
+    env_file: .env
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        gitea admin user list --admin | grep -qw -- "$${GITEA_ADMIN_USER}" ||
+        gitea admin user create --admin --username "$${GITEA_ADMIN_USER}"
+        --password "$${GITEA_ADMIN_PASSWORD}" --email "$${GITEA_ADMIN_USER}@resolve.local"
+        --must-change-password=false
+    volumes:
+      - gitea_data:/data
+    depends_on:
+      gitea:
+        condition: service_healthy
+    restart: "no"
+
+  mailhog:
+    image: mailhog/mailhog
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+  collectpro:
+    build:
+      context: ..
+      dockerfile: sandbox/collectpro/Dockerfile
+    image: collectpro:latest
+    env_file: .env
+    ports:
+      - "8100:8100"
+    volumes:
+      - collectpro_logs:/data/collectpro/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8100/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+
+  # Build-only image used by the worker to run CollectPro's tests per fix attempt.
+  # `up` starts it once as a no-op so that `up --build` also builds and tags it.
+  collectpro-test:
+    build:
+      context: ..
+      dockerfile: sandbox/collectpro/Dockerfile.test
+    image: collectpro-test:latest
+    entrypoint: ["/bin/true"]
+    restart: "no"
+
+  bootstrap:
+    <<: *backend
+    command: ["python", "-m", "resolve.seed.run_bootstrap"]
+    volumes:
+      - secrets:/data/secrets
+    depends_on:
+      postgres:
+        condition: service_healthy
+      gitea:
+        condition: service_healthy
+      gitea-init:
+        condition: service_completed_successfully
+    restart: "no"
+
+  api:
+    <<: *backend
+    command: ["uvicorn", "resolve.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - collectpro_logs:/data/collectpro/logs:ro
+      - secrets:/data/secrets:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      bootstrap:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "resolve.worker.main"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - workspaces:/workspaces
+      - collectpro_logs:/data/collectpro/logs:ro
+      - secrets:/data/secrets
+    depends_on:
+      postgres:
+        condition: service_healthy
+      bootstrap:
+        condition: service_completed_successfully
+      collectpro:
+        condition: service_healthy
+      gitea:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  gitea_data:
+  collectpro_logs:
+  secrets:
+  workspaces:
+    name: resolve_workspaces

@@ -1,0 +1,14 @@
+.git
+**/__pycache__
+**/*.pyc
+**/.venv
+**/node_modules
+**/.results
+**/.pytest_cache
+**/.ruff_cache
+infra/.env
+web
+docs
+ps.pdf
+# Ground truth must never reach any image (agent tools must not be able to read it).
+sandbox/GROUND_TRUTH.md
