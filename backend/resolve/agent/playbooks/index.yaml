@@ -1,0 +1,21 @@
+# Playbook index (CONTRACTS §9.4; extension point). Maps case type / status → markdown playbooks that
+# are appended (in this order, de-duplicated) to the agent's cached system prompt.
+#   always:    every case
+#   by_type:   CaseType value → playbooks
+#   by_status: CaseStatus value → playbooks
+always:
+  - gathering.md
+  - classification.md
+by_type:
+  undetermined: []
+  bug: [bug.md, escalation.md]
+  config_ops: [config_ops.md, bug.md]
+  duplicate: [duplicate.md]
+  feature: []        # Session 3 adds product.md
+  enhancement: []    # Session 3 adds product.md
+by_status:
+  investigating: [bug.md]
+  fixing: [bug.md]
+  awaiting_approval: [config_ops.md]
+  escalated: [escalation.md]
+  # Session 3 adds ownership.md for in_delivery / validating / resolved / reopened
