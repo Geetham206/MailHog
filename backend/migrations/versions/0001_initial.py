@@ -19,7 +19,7 @@ depends_on: str | Sequence[str] | None = None
 
 STATEMENTS = [
     """
-﻿CREATE SEQUENCE cases_number_seq
+CREATE SEQUENCE cases_number_seq
     """,
     """
 CREATE TABLE audit_events (

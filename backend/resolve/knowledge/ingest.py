@@ -51,7 +51,7 @@ def _date(v) -> date | None:
 
 
 def parse_markdown(markdown: str, *, default_source: str) -> dict:
-    text = markdown.lstrip("﻿")
+    text = markdown.lstrip("\ufeff")
     if not text.startswith("---"):
         raise ValueError("markdown must start with YAML front-matter (---)")
     try:
