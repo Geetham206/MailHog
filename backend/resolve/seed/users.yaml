@@ -1,0 +1,10 @@
+# Demo users (CONTRACTS §8.1). Password for all = SEED_USER_PASSWORD.
+users:
+  - {email: requester@resolve.local, name: "Priya (Ops Executive)", role: requester, team: West-2}
+  - {email: requester2@resolve.local, name: "Kabir (Collections Supervisor)", role: requester, team: North}
+  - {email: opshead@resolve.local, name: "Ops Head", role: ops_manager, team: Operations}
+  - {email: pm@resolve.local, name: "Product Manager", role: product_manager, team: Product}
+  - {email: engineer@resolve.local, name: "Engineer", role: engineer, team: Engineering}
+  - {email: englead@resolve.local, name: "Engineering Lead", role: eng_lead, team: Engineering}
+  - {email: compliance@resolve.local, name: "Compliance Lead", role: compliance_officer, team: Compliance}
+  - {email: admin@resolve.local, name: "Admin", role: admin, team: Platform}
