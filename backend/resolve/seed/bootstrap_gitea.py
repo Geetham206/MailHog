@@ -242,6 +242,12 @@ def bootstrap_gitea() -> dict:
             _git(work, "push", "-q", remote, "main:main")
         pushed = True
         log.info("collectpro pushed to gitea", extra={"repo": s.gitea_repo})
+    try:  # tag the seeded tip so `demo reset` can restore main after a merged fix (TF-8); idempotent
+        from resolve.seed.demo.reset import restore_main_to_baseline
+        if pushed:
+            restore_main_to_baseline()
+    except Exception:  # noqa: BLE001 - the tag is a demo convenience; never fail bootstrap over it
+        log.exception("could not create the demo-baseline tag")
     return {"repo": s.gitea_repo, "pushed": pushed, "token_file": s.gitea_token_file}
 
 

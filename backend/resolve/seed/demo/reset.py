@@ -9,7 +9,9 @@
    messaging.default_template = payment_reminder_v3) through CollectPro's admin API. This is the seed
    state, not an agent change, so it does not go through the approval flow; it is audited as
    `demo.config_reset`.
-3. In Gitea, open PRs from `resolve/case-*` branches are closed and those branches are deleted.
+3. In Gitea, open PRs from `resolve/case-*` branches are closed and those branches are deleted, and `main` is
+   put back on the `demo-baseline` tag if a merged fix (the Closure scenario) moved it — otherwise BUG-DASH-1
+   is already fixed on main and S-1/S-5 cannot be shown again (TF-8).
 4. Users, knowledge and the append-only audit log are untouched. Old cases stay visible (status closed).
 """
 
@@ -134,7 +136,72 @@ def _reset_gitea() -> dict:
         for name in names:
             rr = client.delete(f"/branches/{quote(name, safe='/')}")
             (deleted.append(name) if rr.status_code < 400 else errors.append(f"branch {name}: {rr.status_code}"))
-    return {"prs_closed": closed_prs, "branches_deleted": deleted, "errors": errors}
+    try:
+        main = restore_main_to_baseline()
+    except Exception as exc:  # noqa: BLE001
+        log.exception("restoring gitea main failed")
+        main = {"error": str(exc)}
+    return {"prs_closed": closed_prs, "branches_deleted": deleted, "main": main, "errors": errors}
+
+
+# ---------------------------------------------------------------- main ← demo-baseline (TF-8)
+BASELINE_TAG = "demo-baseline"
+
+
+def _api(client: httpx.Client, path: str) -> dict | list | None:
+    r = client.get(path)
+    if r.status_code == 404:
+        return None
+    r.raise_for_status()
+    return r.json()
+
+
+def _infer_baseline(client: httpx.Client, main_sha: str) -> str:
+    """For repos seeded before the tag existed: follow main's first parents back past merge commits of
+    resolve/* pull requests; the first non-merge commit is the seeded tip."""
+    sha = main_sha
+    for _ in range(200):
+        c = _api(client, f"/git/commits/{sha}")
+        parents = (c or {}).get("parents") or []
+        msg = ((c or {}).get("commit") or {}).get("message", "")
+        if len(parents) > 1 and "resolve/" in msg:
+            sha = parents[0]["sha"]
+            continue
+        return sha
+    raise RuntimeError("could not find the demo baseline in main's history")
+
+
+def restore_main_to_baseline() -> dict:
+    """Ensure the demo-baseline tag exists (create it from the seeded tip if missing), then force main back
+    to it if anything was merged since. Returns {"baseline", "main_before", "restored"}."""
+    import tempfile
+    from pathlib import Path
+
+    from resolve.integrations.gitutil import git, read_token, repo_url
+
+    s = get_settings()
+    owner, repo = s.gitea_repo.split("/", 1)
+    base = s.gitea_url.rstrip("/") + f"/api/v1/repos/{owner}/{repo}"
+    with httpx.Client(base_url=base, timeout=20.0,
+                      headers={"Authorization": f"token {read_token()}", "Accept": "application/json"}) as client:
+        main_sha = _api(client, "/branches/main")["commit"]["id"]
+        tag = _api(client, f"/tags/{BASELINE_TAG}")
+        if tag:
+            baseline = tag["commit"]["sha"]
+        else:
+            baseline = _infer_baseline(client, main_sha)
+            r = client.post("/tags", json={"tag_name": BASELINE_TAG, "target": baseline,
+                                           "message": "Seeded CollectPro state for demos (demo reset restores main)"})
+            r.raise_for_status()
+    if main_sha == baseline:
+        return {"baseline": baseline, "main_before": main_sha, "restored": False}
+    with tempfile.TemporaryDirectory(prefix="demo-reset-") as tmp:
+        work = Path(tmp)
+        git(work, "init", "-q")
+        git(work, "fetch", "-q", repo_url(), f"refs/tags/{BASELINE_TAG}", auth=True)
+        git(work, "push", "-q", "--force", repo_url(), f"{baseline}:refs/heads/main", auth=True)
+    log.info("gitea main restored to the demo baseline", extra={"from": main_sha, "to": baseline})
+    return {"baseline": baseline, "main_before": main_sha, "restored": True}
 
 
 def reset(*, skip_gitea: bool = False, skip_config: bool = False) -> dict:
