@@ -181,3 +181,31 @@ def test_reopen_clears_closed_at(db, make_case):
     transition(db, case, S.closed, actor_type="system", reason="after resolved")
     transition(db, case, S.reopened, actor_type="user", reason="still broken")
     assert case.closed_at is None
+
+
+# ------------------------------------------------------------------ escalation path (TF-4)
+@pytest.mark.parametrize("frm,expected", [
+    ("gathering", ["triaged", "escalated"]),
+    ("new", ["gathering", "triaged", "escalated"]),
+    ("waiting_on_requester", ["investigating", "escalated"]),
+    ("investigating", ["escalated"]),
+    ("resolved", None),
+])
+def test_transition_path_to_escalated(frm, expected):
+    from resolve.agent.common import transition_path
+    path = transition_path(frm, S.escalated)
+    assert (None if path is None else [p.value for p in path]) == expected
+
+
+def test_escalation_from_gathering_reaches_escalated(db, make_case):
+    """Regression (TF-4): job_dead / refusal escalations during gathering left the case in gathering."""
+    from resolve.agent.escalation_report import create_escalation
+    from resolve.core.enums import AuthorType, Role
+    case = make_case(status="gathering")
+    create_escalation(db, case, to_role=Role.eng_lead, summary="job died", recommended_next_step="look",
+                      actor_type=AuthorType.system)
+    assert case.status == "escalated"
+    hops = db.execute(select(AuditEvent).where(AuditEvent.case_id == case.id,
+                                               AuditEvent.action == "case.status_changed")
+                      .order_by(AuditEvent.id)).scalars().all()
+    assert [h.payload["to"] for h in hops] == ["triaged", "escalated"]
