@@ -510,5 +510,29 @@ def execute_batch(*, case_id: UUID, job_id: UUID | None, acting_user_id: UUID, t
 
     if len(tool_uses) == 1:
         return [one(tool_uses[0])]
+    # Tools that mutate the fix worktree (write_file, write_repro_test, run_tests, open_pull_request, …) share
+    # one git index and depend on each other's effects, so they run one at a time in the model's order (one
+    # "lane"); everything else runs concurrently alongside that lane (TF-5).
+    serial = [i for i, tu in enumerate(tool_uses) if _mutates_worktree(tu.get("name"))]
+    results: list[ExecOutcome | None] = [None] * len(tool_uses)
+
+    def lane() -> None:
+        for i in serial:
+            results[i] = one(tool_uses[i])
+
     with cf.ThreadPoolExecutor(max_workers=min(max_workers, len(tool_uses)), thread_name_prefix="tools") as pool:
-        return list(pool.map(one, tool_uses))
+        futures = {pool.submit(one, tu): i for i, tu in enumerate(tool_uses) if i not in serial}
+        lane_future = pool.submit(lane) if serial else None
+        for fut, i in futures.items():
+            results[i] = fut.result()
+        if lane_future is not None:
+            lane_future.result()
+    return [r for r in results if r is not None]
+
+
+SERIAL_TIERS = {ToolTier.sandbox_write, ToolTier.repo_write}
+
+
+def _mutates_worktree(name: str | None) -> bool:
+    spec = get_tool(name) if name else None
+    return spec is not None and spec.tier in SERIAL_TIERS

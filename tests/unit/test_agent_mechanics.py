@@ -328,3 +328,38 @@ def test_approval_request_is_deduplicated_on_retry(db, make_case, users, monkeyp
     _exec(case, users["requester"], "propose_config_change", inp)
     groups = db.execute(select(Approval.group_id).where(Approval.case_id == case.id).distinct()).scalars().all()
     assert len(groups) == 1
+
+
+# ------------------------------------------------------------------ TF-5: worktree-mutating tools run serially
+def test_batch_runs_worktree_writes_serially_in_order(monkeypatch):
+    """Regression (TF-5): write_repro_test + write_file in one batch both ran `git add -A` on the same worktree
+    at once and one failed on index.lock; a write + run_tests batch could also test the old code."""
+    import threading
+    import time
+    from types import SimpleNamespace
+
+    from resolve.core.enums import ToolTier
+
+    tiers = {"write_a": ToolTier.sandbox_write, "write_b": ToolTier.sandbox_write, "run_t": ToolTier.sandbox_write,
+             "read_x": ToolTier.read}
+    log, lock = [], threading.Lock()
+
+    def fake_execute(*, name, tool_use_id, **_):
+        with lock:
+            log.append(("start", name, time.monotonic()))
+        time.sleep(0.15)
+        with lock:
+            log.append(("end", name, time.monotonic()))
+        return registry.ExecOutcome(tool_use_id=tool_use_id, name=name, result=registry.ToolResult(content="ok"),
+                                    model_text="ok", status="ok")
+
+    monkeypatch.setattr(registry, "execute", fake_execute)
+    monkeypatch.setattr(registry, "get_tool", lambda n: SimpleNamespace(tier=tiers[n]) if n in tiers else None)
+    uses = [{"id": f"t{i}", "name": n, "input": {}} for i, n in enumerate(["write_a", "read_x", "write_b", "run_t"])]
+    out = registry.execute_batch(case_id=uuid.uuid4(), job_id=None, acting_user_id=uuid.uuid4(), tool_uses=uses,
+                                 turn=registry.TurnState())
+    assert [o.tool_use_id for o in out] == ["t0", "t1", "t2", "t3"]   # results keep the model's order
+    ev = {(kind, name): t for kind, name, t in log}
+    assert ev[("end", "write_a")] <= ev[("start", "write_b")]          # serial, in order
+    assert ev[("end", "write_b")] <= ev[("start", "run_t")]
+    assert ev[("start", "read_x")] < ev[("end", "write_a")]            # reads still run alongside the lane
