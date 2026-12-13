@@ -91,7 +91,7 @@ class DockerTestRunner:
     def _client(self):
         import docker
 
-        return docker.from_env(timeout=60)
+        return docker.from_env(version="auto", timeout=60)
 
     def _sub_path(self, workspace_path: str) -> str:
         root = Path(self.s.workspaces_dir).resolve()

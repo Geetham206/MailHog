@@ -450,7 +450,7 @@ def execute(*, case_id: UUID, job_id: UUID | None, acting_user_id: UUID, tool_us
 
 
 def execute_batch(*, case_id: UUID, job_id: UUID | None, acting_user_id: UUID, tool_uses: list[dict],
-                  turn: TurnState, max_workers: int = 6) -> list[ExecOutcome]:
+                  turn: TurnState, max_workers: int = 4) -> list[ExecOutcome]:
     """Run independent tool_use blocks concurrently; results come back in the original order."""
     if not tool_uses:
         return []
