@@ -66,7 +66,7 @@ def main() -> int:
 
     with session_scope() as db:
         created = seed_users(db)
-    log.info("bootstrap: users", extra={"created": created})
+    log.info("bootstrap: users", extra={"users_created": created})
 
     log.info("bootstrap: knowledge", extra=seed_knowledge())
 

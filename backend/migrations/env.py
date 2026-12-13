@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import os
 from logging.config import fileConfig
 
@@ -11,8 +12,10 @@ from sqlalchemy import engine_from_config, pool
 from resolve.core.models import Base
 
 config = context.config
-if config.config_file_name is not None:
-    fileConfig(config.config_file_name)
+# Only configure logging when run standalone (alembic CLI). When called from the bootstrap the app's
+# JSON logging is already set up; fileConfig would replace it and disable the app's loggers.
+if config.config_file_name is not None and not logging.getLogger().handlers:
+    fileConfig(config.config_file_name, disable_existing_loggers=False)
 
 database_url = os.environ.get("DATABASE_URL")
 if not database_url:
