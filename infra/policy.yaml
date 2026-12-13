@@ -46,3 +46,7 @@ tools:      # tool_name: {tier: ...} — every session registers its tools here
   classify: {tier: case_write}
   find_similar_cases: {tier: read}
   link_duplicate: {tier: case_write}
+  # --- Session 2: knowledge
+  search_knowledge: {tier: read}
+  get_business_rule: {tier: read}
+  rules_for_domain: {tier: read}
