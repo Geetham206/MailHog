@@ -1,0 +1,101 @@
+{
+ "case": {
+  "id": "4cb41e62-fa57-483c-95fe-9e63f73c3105",
+  "number": 48,
+  "display_id": "CASE-48",
+  "title": "The collection dashboard is showing incorrect numbers.",
+  "requester_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
+  "owner_id": null,
+  "status": "investigating",
+  "type": "bug",
+  "priority": null,
+  "severity": null,
+  "summary": "Scripted agent: nothing further to do for now.",
+  "sufficiency_score": null,
+  "duplicate_of_id": null,
+  "tokens_used": 0,
+  "cost_usd": "0.0000",
+  "created_at": "2026-12-13T14:09:51.582711Z",
+  "updated_at": "2026-12-13T14:09:52.836609Z",
+  "closed_at": null,
+  "classification_label": "bug",
+  "classification_confidence": 0.85
+ },
+ "messages": [
+  {
+   "id": "807cee1b-3b22-4d4d-8110-e3f2ca38b0b8",
+   "case_id": "4cb41e62-fa57-483c-95fe-9e63f73c3105",
+   "author_type": "user",
+   "author_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
+   "body": "The collection dashboard is showing incorrect numbers.",
+   "meta": {},
+   "created_at": "2026-12-13T14:09:51.582711Z"
+  },
+  {
+   "id": "7e2d81fd-db9b-4bb7-bb43-f81a830bd4a9",
+   "case_id": "4cb41e62-fa57-483c-95fe-9e63f73c3105",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "My current read: this looks like a defect (the system is not doing what it is supposed to do) (confidence 50%). Why: Numbers on an existing screen look wrong, but 'incorrect' could also be a misread definition or a config issue.",
+   "meta": {
+    "kind": "classification",
+    "version": 1
+   },
+   "created_at": "2026-12-13T14:09:52.499455Z"
+  },
+  {
+   "id": "f40ef647-e12b-416d-8643-f95facd49704",
+   "case_id": "4cb41e62-fa57-483c-95fe-9e63f73c3105",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "To pin this down I need a concrete example — \"incorrect\" compared with what?\n\n1. Which number on the dashboard looks wrong?\n   _Why I'm asking: The dashboard has several KPIs with different logic._\n\n2. Can you give one date with the value shown and the value you expected?\n   _Why I'm asking: I need a concrete case to reproduce._\n\n3. Where does the expected value come from?\n   _Why I'm asking: \"Incorrect\" needs a source of truth to compare with._",
+   "meta": {
+    "kind": "questions",
+    "to_user_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
+    "question_ids": [
+     "b8239842-6b45-4705-9351-db5b277ad669",
+     "859a8c1a-8f3c-43b3-a5a7-cf506044c828",
+     "3ed9aa5f-39c6-43f4-96f2-8c34b25ec947"
+    ]
+   },
+   "created_at": "2026-12-13T14:09:52.505429Z"
+  },
+  {
+   "id": "39c27274-538e-410d-b226-6086016b82f2",
+   "case_id": "4cb41e62-fa57-483c-95fe-9e63f73c3105",
+   "author_type": "user",
+   "author_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
+   "body": "\"Collected today\" on the collections dashboard. PTP count and recovery % look fine to me. \"Collected today\" for 30 Nov 2026 shows ₹14,42,300 (115 payments) but our bank settlement for 30 Nov shows ₹16,78,150 — about ₹2.36 lakh missing. The bank settlement report finance sends every morning — it matches our ledger export.",
+   "meta": {},
+   "created_at": "2026-12-13T14:09:52.738582Z"
+  },
+  {
+   "id": "e3b5dde8-dee0-46a2-a4ad-d68a746c778d",
+   "case_id": "4cb41e62-fa57-483c-95fe-9e63f73c3105",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "Next step: I'll start a fix attempt with a failing repro test for 30 Nov, because the evidence points at the code (UTC vs IST day) and nothing configurable controls it.",
+   "meta": {
+    "kind": "progress"
+   },
+   "created_at": "2026-12-13T14:09:52.984463Z"
+  },
+  {
+   "id": "582b630f-8477-4ec2-95ef-daa81a4c86d8",
+   "case_id": "4cb41e62-fa57-483c-95fe-9e63f73c3105",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "Investigation done; fix attempt next.",
+   "meta": {
+    "job_id": "bfad8708-d642-4ea9-8af2-e8b5cf0a31e6",
+    "stop_reason": "end_turn"
+   },
+   "created_at": "2026-12-13T14:09:53.009380Z"
+  }
+ ],
+ "audit_verify": {
+  "ok": true,
+  "first_bad_id": null,
+  "count": 1402
+ }
+}

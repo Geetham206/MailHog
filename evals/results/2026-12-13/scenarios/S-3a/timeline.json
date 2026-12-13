@@ -1,0 +1,89 @@
+{
+ "case": {
+  "id": "531400b4-67b2-4480-97be-849008317ea1",
+  "number": 51,
+  "display_id": "CASE-51",
+  "title": "The system is not allowing agents to call customers after 7 PM. Please fix this.",
+  "requester_id": "21ad89f5-0a18-455c-9cf1-27cb62c1a5f2",
+  "owner_id": null,
+  "status": "gathering",
+  "type": "enhancement",
+  "priority": null,
+  "severity": null,
+  "summary": "Scripted agent: nothing further to do for now.",
+  "sufficiency_score": null,
+  "duplicate_of_id": null,
+  "tokens_used": 0,
+  "cost_usd": "0.0000",
+  "created_at": "2026-12-13T14:10:06.534585Z",
+  "updated_at": "2026-12-13T14:10:06.698300Z",
+  "closed_at": null,
+  "classification_label": "enhancement",
+  "classification_confidence": 0.8
+ },
+ "messages": [
+  {
+   "id": "14623b97-9fef-4239-a37f-24961dec50f5",
+   "case_id": "531400b4-67b2-4480-97be-849008317ea1",
+   "author_type": "user",
+   "author_id": "21ad89f5-0a18-455c-9cf1-27cb62c1a5f2",
+   "body": "The system is not allowing agents to call customers after 7 PM. Please fix this.",
+   "meta": {},
+   "created_at": "2026-12-13T14:10:06.534585Z"
+  },
+  {
+   "id": "3124b3de-85dc-4c18-851d-e6c65f5b312c",
+   "case_id": "531400b4-67b2-4480-97be-849008317ea1",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "My current read: this looks like a defect (the system is not doing what it is supposed to do) (confidence 50%). Why: Calls refused after 7 PM.",
+   "meta": {
+    "kind": "classification",
+    "version": 1
+   },
+   "created_at": "2026-12-13T14:10:06.597339Z"
+  },
+  {
+   "id": "1b9d338d-d17f-496d-92e9-990aaa4f3c90",
+   "case_id": "531400b4-67b2-4480-97be-849008317ea1",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "I've updated how I see this case: it now looks like a change to something that already exists rather than a defect (the system is not doing what it is supposed to do). Why: Blocks are at/after 19:00 customer local; BR-COMP-007 allows 08:00–19:00, so this is intended. Calling later would be a rule change.",
+   "meta": {
+    "kind": "classification",
+    "version": 2
+   },
+   "created_at": "2026-12-13T14:10:06.638112Z"
+  },
+  {
+   "id": "2ea04a69-09ab-45d8-a1cd-cd61d97147fc",
+   "case_id": "531400b4-67b2-4480-97be-849008317ea1",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "Calls are allowed 08:00–19:00 customer local time under BR-COMP-007; North is configured correctly, so this is intended.\n\nCompliance owns the rule; raise an exception request with them.",
+   "meta": {
+    "kind": "intended_behaviour",
+    "rule_code": "BR-COMP-007",
+    "evidence_id": "fb681321-5dcf-454c-adfa-db5029d5c0f6"
+   },
+   "created_at": "2026-12-13T14:10:06.661608Z"
+  },
+  {
+   "id": "abc8c673-905a-456d-83f3-b2a8c087073e",
+   "case_id": "531400b4-67b2-4480-97be-849008317ea1",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "Explained; no change needed.",
+   "meta": {
+    "job_id": "b1791df0-c707-457e-9671-8987c2856aff",
+    "stop_reason": "end_turn"
+   },
+   "created_at": "2026-12-13T14:10:06.685652Z"
+  }
+ ],
+ "audit_verify": {
+  "ok": true,
+  "first_bad_id": null,
+  "count": 1488
+ }
+}

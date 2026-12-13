@@ -1,0 +1,73 @@
+{
+ "case": {
+  "id": "31bc1713-f83b-4a5b-8b37-255162e0d448",
+  "number": 55,
+  "display_id": "CASE-55",
+  "title": "Field teams need an option to download collection reports so they can work their",
+  "requester_id": "45f96ad4-a4a0-4e72-ba3f-94bb4c7e354f",
+  "owner_id": null,
+  "status": "in_delivery",
+  "type": "feature",
+  "priority": null,
+  "severity": null,
+  "summary": "Scripted agent: nothing further to do for now.",
+  "sufficiency_score": null,
+  "duplicate_of_id": null,
+  "tokens_used": 0,
+  "cost_usd": "0.0000",
+  "created_at": "2026-12-13T14:10:08.887652Z",
+  "updated_at": "2026-12-13T14:10:09.165667Z",
+  "closed_at": null,
+  "classification_label": "feature",
+  "classification_confidence": 0.88
+ },
+ "messages": [
+  {
+   "id": "f567a645-e82c-4d84-8e1d-fd8cb1f7dc90",
+   "case_id": "31bc1713-f83b-4a5b-8b37-255162e0d448",
+   "author_type": "user",
+   "author_id": "45f96ad4-a4a0-4e72-ba3f-94bb4c7e354f",
+   "body": "Field teams need an option to download collection reports so they can work their accounts offline.",
+   "meta": {},
+   "created_at": "2026-12-13T14:10:08.887652Z"
+  },
+  {
+   "id": "44c43b7a-5434-4972-b95c-83200f93e56b",
+   "case_id": "31bc1713-f83b-4a5b-8b37-255162e0d448",
+   "author_type": "user",
+   "author_id": "92b571ee-a6a7-4b14-b41a-60ffa419691d",
+   "body": "Exports must never contain unmasked customer phone numbers. Masking phone numbers in anything that leaves the collections workspace is a PII policy requirement — please make sure the report export follows it.",
+   "meta": {},
+   "created_at": "2026-12-13T14:10:08.887652Z"
+  },
+  {
+   "id": "a28039b7-6c29-41d1-927a-b38e74b4292f",
+   "case_id": "31bc1713-f83b-4a5b-8b37-255162e0d448",
+   "author_type": "system",
+   "author_id": null,
+   "body": "Heads-up: “Include phone numbers in exported rows” (RES-42) is blocked. I'm chasing whoever owns the blocker and will tell you when it moves again.",
+   "meta": {
+    "kind": "progress",
+    "milestone": "ticket.blocked"
+   },
+   "created_at": "2026-12-13T14:10:09.216628Z"
+  },
+  {
+   "id": "386c4bb6-bcfb-4b19-8cdd-3b6fb8852f7e",
+   "case_id": "31bc1713-f83b-4a5b-8b37-255162e0d448",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "Waiting for the decision owners.",
+   "meta": {
+    "job_id": "efa14299-ff2d-41c9-bd2b-49390c363768",
+    "stop_reason": "end_turn"
+   },
+   "created_at": "2026-12-13T14:10:09.650178Z"
+  }
+ ],
+ "audit_verify": {
+  "ok": true,
+  "first_bad_id": null,
+  "count": 1626
+ }
+}

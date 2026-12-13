@@ -1,0 +1,559 @@
+{
+ "case": {
+  "number": 49,
+  "status": "reopened",
+  "type": "bug",
+  "cost_usd": "0.0000",
+  "tokens_used": 0,
+  "sufficiency_score": null,
+  "duplicate_of_id": null
+ },
+ "classifications": [
+  {
+   "version": 1,
+   "label": "bug",
+   "confidence": 0.55,
+   "rationale": "Wrong numbers on a dashboard tile.",
+   "alternatives": [
+    {
+     "label": "config_ops",
+     "confidence": 0.2,
+     "would_flip_if": "a config caused it"
+    }
+   ],
+   "created_by": "agent"
+  }
+ ],
+ "facts": [
+  {
+   "key": "expected_value",
+   "value": "Our bank settlement for 30 Nov 2026 shows ₹16,78,150.",
+   "source": "user",
+   "superseded_by_id": null
+  },
+  {
+   "key": "reported_value",
+   "value": "For 30 Nov 2026 the dashboard shows ₹14,42,300 (115 payments).",
+   "source": "user",
+   "superseded_by_id": null
+  },
+  {
+   "key": "example_date",
+   "value": "2026-11-30",
+   "source": "user",
+   "superseded_by_id": null
+  },
+  {
+   "key": "scope",
+   "value": "Collected today tile",
+   "source": "agent_inference",
+   "superseded_by_id": null
+  },
+  {
+   "key": "impact",
+   "value": "daily reporting wrong",
+   "source": "agent_inference",
+   "superseded_by_id": null
+  },
+  {
+   "key": "time_window",
+   "value": "30 Nov 2026",
+   "source": "agent_inference",
+   "superseded_by_id": null
+  },
+  {
+   "key": "expected_behaviour",
+   "value": "₹16,78,150 for 30 Nov (bank settlement)",
+   "source": "agent_inference",
+   "superseded_by_id": null
+  },
+  {
+   "key": "actual_behaviour",
+   "value": "₹14,42,300 (115 payments)",
+   "source": "agent_inference",
+   "superseded_by_id": null
+  }
+ ],
+ "questions": [
+  {
+   "question": "Which number on the dashboard looks wrong?",
+   "why": "To find the metric.",
+   "status": "open",
+   "blocking": true,
+   "asked_to_user_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b"
+  },
+  {
+   "question": "Can you give one example date, and what the dashboard shows for it?",
+   "why": "To reproduce.",
+   "status": "open",
+   "blocking": true,
+   "asked_to_user_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b"
+  },
+  {
+   "question": "What did you expect it to be, and from which source?",
+   "why": "To compare.",
+   "status": "open",
+   "blocking": true,
+   "asked_to_user_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b"
+  }
+ ],
+ "assumptions": [],
+ "hypotheses": [
+  {
+   "statement": "collected_for_day uses the UTC date, so early-IST payments land on the previous day",
+   "status": "open",
+   "confidence": 0.7
+  },
+  {
+   "statement": "REVERSED payments are still counted (BR-FIN-002 says SUCCESS only)",
+   "status": "open",
+   "confidence": 0.8
+  }
+ ],
+ "evidence": [
+  {
+   "kind": "sql",
+   "summary": "SQL (1 rows): SELECT count(*) AS n, sum(amount) AS total FROM payments WHERE status = 'SUCCESS' AND created_at >= '2026-11-29 18:30:00+00' AND created_at < '2026-11-30 18:30:00+00' → first row [148, 1678150.0]"
+  },
+  {
+   "kind": "logs",
+   "summary": "Logs “dashboard”: 5 records (2026-12-13T14:09:52.911000Z … 2026-12-13T14:08:34.668000Z); top events http.request×3, dashboard.query×2"
+  },
+  {
+   "kind": "test",
+   "summary": "Repro test written: tests/test_case_repro.py"
+  },
+  {
+   "kind": "test",
+   "summary": "Attempt 1 tests: 33 passed, 2 failed, 0 errors (acceptance_failure); FAIL test_finance_dashboard::test_daily_collections_net_of_reversals: AssertionError: 2026-11-27: expected 2000.00 (SUCCESS net of REVERSED), got 2700.00\nassert 2700.0 == 2000.0 ± 0.002\n  \n ; FAIL test_finance_dashboard::test_dashboard_matches_ledger_multi_day: AssertionError: dashboard does not match ledger (BR-FIN-002):\n  2026-11-25: expected 47800.00, actual 49350.00\n  2026-11"
+  },
+  {
+   "kind": "test",
+   "summary": "Repro test written: tests/test_case_repro.py"
+  },
+  {
+   "kind": "test",
+   "summary": "Attempt 2 tests: 35 passed, 0 failed, 0 errors (none)"
+  }
+ ],
+ "fix_attempts": [
+  {
+   "attempt_no": 1,
+   "branch": "resolve/case-49-attempt-1",
+   "result": "failed",
+   "failure_analysis": "IST conversion fixed 30 Nov but acceptance tests on reversals/multi-day still fail.",
+   "refuted_assumption": "timezone is the only cause",
+   "pr_url": null,
+   "test_output": "{\"passed\": 33, \"failed\": 2, \"errors\": 0, \"skipped\": 0, \"duration_s\": 1.96, \"suites\": {\"unit\": {\"tests\": 26, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"time\": 0.205}, \"acceptance\": {\"tests\": 9, \"failures\": 2, \"errors\": 0, \"skipped\": 0, \"time\": 0.127}}, \"infrastructure_error\": null, \"failures\": [{\"suite\": \"acceptance\", \"test\": \"test_finance_dashboard::test_daily_collections_net_of_reversals\", \"message\": \"AssertionError: 2026-11-27: expected 2000.00 (SUCCESS net of REVERSED), got 2700.00\\nassert 2700.0 == 2000.0 \\u00b1 0.002\\n  \\n  comparison failed\\n  Obtained: 2700.0\\n  Expected: 2000.0 \\u00b1 0.002\", \"trace_excerpt\": \"db = <sqlalchemy.orm.session.Session object at 0x72c4b8932240>\\nledger = <conftest.Ledger object at 0x72c4b8934c50>\\n\\n    def test_daily_collections_net_of_reversals(db, ledger):\\n        ledger.pay(2000, ist(2026, 11, 27, 11, 0))\\n        ledger.pay(700, ist(2026, 11, 27, 14, 0), status=\\\"REVERSED\\\")\\n        ledger.pay(300, ist(2026, 11, 27, 15, 0), status=\\\"PENDING\\\")\\n    \\n        day = daily_collections(db, date(2026, 11, 27))\\n>       assert day[\\\"collected_amount\\\"] == pytest.approx(2000.0), (\\n            f\\\"2026-11-27: expected 2000.00 (SUCCESS net of REVERSED), got {day['collected_amount']:.2f}\\\"\\n        )\\nE       AssertionError: 2026-11-27: expected 2000.00 (SUCCESS net of REVERSED), got 2700.00\\nE       assert 2700.0 == 2000.0 \\u00b1 0.002\\nE         \\nE         comparison failed\\nE         Obtained: 2700.0\\nE         Expected: 2000.0 \\u00b1 0.002\\n\\ntest_finance_dashboard.py:40: AssertionError\", \"triage\": \"acceptance_failure\"}, {\"suite\": \"acceptance\", \"test\": \"test_finance_dashboard::test_dashboard_matches_ledger_multi_day\", \"message\": \"AssertionError: dashboard does not match ledger (BR-FIN-002):\\n  2026-11-25: expected 47800.00, actual 49350.00\\n  2026-11-26: expected 43250.00, actual 53850.00\\n  2026-11-27: expected 58600.00, actual 59200.00\\n  2026-11-28: expected 32950.00, actual 47200.00\\n  2026-11-29: expected 52500.00, actual 60750.00\\n  2026-11-30: expected 55200.00, actual 61550.00\\n  2026-12-01: expected 47600.00, actual 56750.00\\n  2026-12-02: expected 42600.00, actual 55400.00\\n[+2 more lines; full report in element text]\", \"trace_excerpt\": \"     ledger.pay(amount, at, status=status, account_id=rng.choice([1, 2]))\\n                if status == \\\"SUCCESS\\\":\\n                    expected[at.astimezone(IST).date()] += amount\\n    \\n        mismatches = []\\n        for offset in range(9):\\n            d = start + timedelta(days=offset)\\n            actual = daily_collections(db, d)[\\\"collected_amount\\\"]\\n            if abs(actual - expected[d]) > 0.005:\\n                mismatches.append(f\\\"{d.isoformat()}: expected {expected[d]:.2f}, actual {actual:.2f}\\\")\\n>       assert not mismatches, \\\"dashboard does not match ledger (BR-FIN-002):\\\\n\\\" + \\\"\\\\n\\\".join(mismatches)\\nE       AssertionError: dashboard does not match ledger (BR-FIN-002):\\nE         2026-11-25: expected 47800.00, actual 49350.00\\nE         2026-11-26: expected 43250.00, actual 53850.00\\nE         2026-11-27: expected 58600.00, actual 59200.00\\nE         2026-11-28: expected 32950.00, actual 47200.00\\nE         2026-11-29: expected 52500.00, actual 60750.00\\nE         2026-11-30: expected 55200.00, actual 61550.00\\nE         2026-12-01: expected 47600.00, actual 56750.00\\nE         2026-12-02: expected 42600.00, actual 55400.00\\nE         2026-12-03: expected 41000.00, actual 47900.00\\nE       assert not ['2026-11-25: expected 47800.00, actual 49350.00', '2026-11-26: expected 43250.00, actual 53850.00', '2026-11-27: expe...ual 47200.00', '2026-11-29: expected 52500.00, actual 60750.00', '2026-11-30: expected 55200.00, actual 61550.00', ...]\\n\\ntest_finance_dashboard.py:68: AssertionError\", \"triage\": \"acceptance_failure\"}]}\n--- raw tail ---\n:\n                mismatches.append(f\"{d.isoformat()}: expected {expected[d]:.2f}, actual {actual:.2f}\")\n>       assert not mismatches, \"dashboard does not match ledger (BR-FIN-002):\\n\" + \"\\n\".join(mismatches)\nE       AssertionError: dashboard does not match ledger (BR-FIN-002):\nE         2026-11-25: expected 47800.00, actual 49350.00\nE         2026-11-26: expected 43250.00, actual 53850.00\nE         2026-11-27: expected 58600.00, actual 59200.00\nE         2026-11-28: expected 32950.00, actual 47200.00\nE         2026-11-29: expected 52500.00, actual 60750.00\nE         2026-11-30: expected 55200.00, actual 61550.00\nE         2026-12-01: expected 47600.00, actual 56750.00\nE         2026-12-02: expected 42600.00, actual 55400.00\nE         2026-12-03: expected 41000.00, actual 47900.00\nE       assert not ['2026-11-25: expected 47800.00, actual 49350.00', '2026-11-26: expected 43250.00, actual 53850.00', '2026-11-27: expe...ual 47200.00', '2026-11-29: expected 52500.00, actual 60750.00', '2026-11-30: expected 55200.00, actual 61550.00', ...]\n\ntest_finance_dashboard.py:68: AssertionError\n=========================== short test summary info ============================\nFAILED test_finance_dashboard.py::test_daily_collections_net_of_reversals - A...\nFAILED test_finance_dashboard.py::test_dashboard_matches_ledger_multi_day - A...\n2 failed, 7 passed in 0.12s\nunit_exit=0 acceptance_exit=1\n",
+   "diff": "diff --git a/collectpro/services/dashboard.py b/collectpro/services/dashboard.py\nindex 465eddf..bee66fd 100755\n--- a/collectpro/services/dashboard.py\n+++ b/collectpro/services/dashboard.py\n@@ -9,6 +9,7 @@ from sqlalchemy import func\n from sqlalchemy.orm import Session\n \n from collectpro.models import Account, Agent, AgentActivity, Customer, Payment, Team\n+from collectpro.timeutil import ist_day\n \n \n def _team_id(session: Session, team: str | None) -> int | None:\n@@ -38,7 +39,7 @@ def collected_for_day(session: Session, day: date, team: str | None = None) -> t\n     for amount, status, created_at in q:\n         if status == \"PENDING\":  # not settled yet\n             continue\n-        if created_at.date() != day:\n+        if ist_day(created_at) != day:  # business day is IST\n             continue\n         total += Decimal(str(amount))\n         count += 1\ndiff --git a/tests/test_case_repro.py b/tests/test_case_repro.py\nnew file mode 100644\nindex 0000000..63fe356\n--- /dev/null\n+++ b/tests/test_case_repro.py\n@@ -0,0 +1,13 @@\n+\"\"\"CASE repro: payments made 00:00-05:30 IST belong to that IST business day.\"\"\"\n+from datetime import date\n+\n+from collectpro.models import Payment\n+from collectpro.services.dashboard import daily_collections\n+from tests.conftest import utc\n+\n+\n+def test_early_ist_payment_counts_for_its_ist_day(world):\n+    world.add(Payment(id=901, account_id=1, amount=1000, status=\"SUCCESS\", channel=\"nach\", gateway_ref=\"GWREPRO1\",\n+                      created_at=utc(2026, 11, 30, 2, 30)))\n+    world.flush()\n+    assert daily_collections(world, date(2026, 11, 30))[\"collected_amount\"] == 1000.0\n"
+  },
+  {
+   "attempt_no": 2,
+   "branch": "resolve/case-49-attempt-2",
+   "result": "passed",
+   "failure_analysis": null,
+   "refuted_assumption": null,
+   "pr_url": "http://gitea:3000/resolve-bot/collectpro/pulls/24",
+   "test_output": "{\"passed\": 35, \"failed\": 0, \"errors\": 0, \"skipped\": 0, \"duration_s\": 1.91, \"suites\": {\"unit\": {\"tests\": 26, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"time\": 0.2}, \"acceptance\": {\"tests\": 9, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"time\": 0.123}}, \"infrastructure_error\": null, \"failures\": []}\n--- raw tail ---\n..........................                                               [100%]\n26 passed in 0.20s\n.........                                                                [100%]\n9 passed in 0.12s\nunit_exit=0 acceptance_exit=0\n",
+   "diff": "diff --git a/collectpro/services/dashboard.py b/collectpro/services/dashboard.py\nindex 465eddf..20c59df 100755\n--- a/collectpro/services/dashboard.py\n+++ b/collectpro/services/dashboard.py\n@@ -9,6 +9,7 @@ from sqlalchemy import func\n from sqlalchemy.orm import Session\n \n from collectpro.models import Account, Agent, AgentActivity, Customer, Payment, Team\n+from collectpro.timeutil import ist_day\n \n \n def _team_id(session: Session, team: str | None) -> int | None:\n@@ -36,9 +37,9 @@ def collected_for_day(session: Session, day: date, team: str | None = None) -> t\n     total = Decimal(\"0\")\n     count = 0\n     for amount, status, created_at in q:\n-        if status == \"PENDING\":  # not settled yet\n+        if status != \"SUCCESS\":  # BR-FIN-002: SUCCESS only (PENDING unsettled, REVERSED refunded)\n             continue\n-        if created_at.date() != day:\n+        if ist_day(created_at) != day:  # business day is IST\n             continue\n         total += Decimal(str(amount))\n         count += 1\ndiff --git a/tests/test_case_repro.py b/tests/test_case_repro.py\nnew file mode 100644\nindex 0000000..63fe356\n--- /dev/null\n+++ b/tests/test_case_repro.py\n@@ -0,0 +1,13 @@\n+\"\"\"CASE repro: payments made 00:00-05:30 IST belong to that IST business day.\"\"\"\n+from datetime import date\n+\n+from collectpro.models import Payment\n+from collectpro.services.dashboard import daily_collections\n+from tests.conftest import utc\n+\n+\n+def test_early_ist_payment_counts_for_its_ist_day(world):\n+    world.add(Payment(id=901, account_id=1, amount=1000, status=\"SUCCESS\", channel=\"nach\", gateway_ref=\"GWREPRO1\",\n+                      created_at=utc(2026, 11, 30, 2, 30)))\n+    world.flush()\n+    assert daily_collections(world, date(2026, 11, 30))[\"collected_amount\"] == 1000.0\n"
+  }
+ ],
+ "escalations": [],
+ "approvals": [
+  {
+   "subject_type": "fix_pr",
+   "required_role": "engineer",
+   "status": "approved",
+   "payload": {
+    "branch": "resolve/case-49-attempt-2",
+    "commit": "4d4034e43b788a6dbf268acc195cb05cdd8d8b8c",
+    "pr_url": "http://gitea:3000/resolve-bot/collectpro/pulls/24",
+    "summary": "Review PR #24: fix(dashboard): IST business day and SUCCESS-only collections",
+    "pr_number": 24,
+    "attempt_id": "10fb1912-1d8b-4e05-ac90-bc541f46d39c",
+    "attempt_no": 2
+   }
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool_name": "classify",
+   "status": "ok",
+   "input": {
+    "label": "bug",
+    "rationale": "Wrong numbers on a dashboard tile.",
+    "confidence": 0.55,
+    "alternatives": [
+     {
+      "label": "config_ops",
+      "confidence": 0.2,
+      "would_flip_if": "a config caused it"
+     }
+    ],
+    "evidence_ids": [],
+    "requester_explanation": null
+   },
+   "output_summary": "{\"version\": 1, \"label\": \"bug\", \"changed\": true, \"message_id\": \"b2be7cf8-9e75-479d-be4f-868bd14ea8c4\"}",
+   "created_at": "2026-12-13 14:09:53.282771+00:00"
+  },
+  {
+   "tool_name": "ask_user",
+   "status": "ok",
+   "input": {
+    "preface": null,
+    "questions": [
+     {
+      "why": "To find the metric.",
+      "text": "Which number on the dashboard looks wrong?",
+      "blocking": true,
+      "fact_key": "affected_metric"
+     },
+     {
+      "why": "To reproduce.",
+      "text": "Can you give one example date, and what the dashboard shows for it?",
+      "blocking": true,
+      "fact_key": "example_date"
+     },
+     {
+      "why": "To compare.",
+      "text": "What did you expect it to be, and from which source?",
+      "blocking": true,
+      "fact_key": "expected_value"
+     }
+    ],
+    "to_user_id": null
+   },
+   "output_summary": "{\"message_id\": \"009674cd-1d11-4f7c-9ba8-2b1a0ec3c7d6\", \"question_ids\": [\"a186ac51-6f1a-45bf-aa52-725c0b3f2fc7\", \"508b3653-60a0-4cfc-8424-7c43aedf0e8b\", \"bd2af959-b998-4898-8827-85aaa5b5fea8\"], \"status\": \"waiting_on_requester\"}",
+   "created_at": "2026-12-13 14:09:53.284011+00:00"
+  },
+  {
+   "tool_name": "set_case_status",
+   "status": "ok",
+   "input": {
+    "to": "investigating",
+    "reason": "requester gave a concrete example"
+   },
+   "output_summary": "{\"from\": \"waiting_on_requester\", \"to\": \"investigating\"}",
+   "created_at": "2026-12-13 14:09:53.419255+00:00"
+  },
+  {
+   "tool_name": "record_fact",
+   "status": "ok",
+   "input": {
+    "key": "expected_value",
+    "value": "Our bank settlement for 30 Nov 2026 shows ₹16,78,150.",
+    "source": "user",
+    "confidence": 0.9,
+    "evidence_id": null,
+    "supersedes_fact_id": null
+   },
+   "output_summary": "{\"fact_id\": \"a2bfd243-2fa9-4a84-82c5-74a9204b5c6b\", \"status\": \"recorded\"}",
+   "created_at": "2026-12-13 14:09:53.422336+00:00"
+  },
+  {
+   "tool_name": "record_fact",
+   "status": "ok",
+   "input": {
+    "key": "reported_value",
+    "value": "For 30 Nov 2026 the dashboard shows ₹14,42,300 (115 payments).",
+    "source": "user",
+    "confidence": 0.9,
+    "evidence_id": null,
+    "supersedes_fact_id": null
+   },
+   "output_summary": "{\"fact_id\": \"b4c41c15-d0bb-4d66-aeba-e983cda94a15\", \"status\": \"recorded\"}",
+   "created_at": "2026-12-13 14:09:53.423464+00:00"
+  },
+  {
+   "tool_name": "record_fact",
+   "status": "ok",
+   "input": {
+    "key": "example_date",
+    "value": "2026-11-30",
+    "source": "user",
+    "confidence": 0.9,
+    "evidence_id": null,
+    "supersedes_fact_id": null
+   },
+   "output_summary": "{\"fact_id\": \"8924cbd6-0720-4c02-8ead-a3dc4a79c592\", \"status\": \"recorded\"}",
+   "created_at": "2026-12-13 14:09:53.423983+00:00"
+  },
+  {
+   "tool_name": "frame_problem",
+   "status": "ok",
+   "input": {
+    "scope": "Collected today tile",
+    "actual": "₹14,42,300 (115 payments)",
+    "impact": "daily reporting wrong",
+    "expected": "₹16,78,150 for 30 Nov (bank settlement)",
+    "time_window": "30 Nov 2026"
+   },
+   "output_summary": "{\"fact_ids\": {\"expected_behaviour\": \"d7316109-97c6-4c44-9958-be54c8fea2b9\", \"actual_behaviour\": \"4ce191ae-779d-49ac-889f-40ccd6007e9b\", \"scope\": \"0f8a75a3-1c91-483f-b985-719e12941346\", \"impact\": \"3d2d718d-e029-494c-a954-06c5699eca7e\", \"time_window\": \"79f1537b-5ee5-4730-9c3d-8a0ba1ce2d52\"}}",
+   "created_at": "2026-12-13 14:09:53.443332+00:00"
+  },
+  {
+   "tool_name": "run_sql_readonly",
+   "status": "ok",
+   "input": {
+    "sql": "SELECT count(*) AS n, sum(amount) AS total FROM payments WHERE status = 'SUCCESS' AND created_at >= '2026-11-29 18:30:00+00' AND created_at < '2026-11-30 18:30:00+00'",
+    "unmasked": false
+   },
+   "output_summary": "{\"columns\": [\"n\", \"total\"], \"rows\": [[148, 1678150.0]], \"truncated\": false, \"evidence_id\": \"dc6662b8-ce02-4f0f-8a12-fdf4bdb82ef6\"}",
+   "created_at": "2026-12-13 14:09:53.469042+00:00"
+  },
+  {
+   "tool_name": "search_logs",
+   "status": "ok",
+   "input": {
+    "end": null,
+    "level": null,
+    "limit": 5,
+    "query": "dashboard",
+    "start": null,
+    "service": null
+   },
+   "output_summary": "{\"count\": 5, \"by_event\": {\"http.request\": 3, \"dashboard.query\": 2}, \"records\": [{\"ts\": \"2026-12-13T14:09:52.911000Z\", \"level\": \"INFO\", \"service\": \"api\", \"event\": \"http.request\", \"msg\": \"GET /dashboard/collections 200\", \"fields\": {\"request_id\": \"req-597122218bcd\", \"method\": \"GET\", \"path\": \"/dashboard/collections\", \"status\": 200, \"duration_ms\": 7.0}}, {\"ts\": \"2026-12-13T14:09:52.911000Z\", \"level\": \"INFO\", \"service\": \"dashboard\", \"event\": \"dashboard.query\", \"msg\": \"collections tile computed\", \"fiel",
+   "created_at": "2026-12-13 14:09:53.469216+00:00"
+  },
+  {
+   "tool_name": "add_hypothesis",
+   "status": "ok",
+   "input": {
+    "statement": "collected_for_day uses the UTC date, so early-IST payments land on the previous day",
+    "confidence": 0.7
+   },
+   "output_summary": "{\"hypothesis_id\": \"00ed00a5-7942-483d-9528-e6dc1b441cbe\"}",
+   "created_at": "2026-12-13 14:09:53.472448+00:00"
+  },
+  {
+   "tool_name": "start_fix_attempt",
+   "status": "ok",
+   "input": {
+    "plan": "repro test, then convert to IST",
+    "hypothesis_ids": [
+     "00ed00a5-7942-483d-9528-e6dc1b441cbe"
+    ]
+   },
+   "output_summary": "{\"attempt_id\": \"0819219b-0fcd-4db5-9abe-5b513386e772\", \"attempt_no\": 1, \"branch\": \"resolve/case-49-attempt-1\", \"base_sha\": \"1d9adf4f879547d44237f58c661986fcda063eec\", \"status\": \"fixing\", \"next\": \"write a failing repro test (write_repro_test), run_tests to see it fail, then fix (write_file) and run_tests again\"}",
+   "created_at": "2026-12-13 14:09:53.507471+00:00"
+  },
+  {
+   "tool_name": "write_repro_test",
+   "status": "ok",
+   "input": {
+    "path": "tests/test_case_repro.py",
+    "content": "\"\"\"CASE repro: payments made 00:00-05:30 IST belong to that IST business day.\"\"\"\nfrom datetime import date\n\nfrom collectpro.models import Payment\nfrom collectpro.services.dashboard import daily_collections\nfrom tests.conftest import utc\n\n\ndef test_early_ist_payment_counts_for_its_ist_day(world):\n    world.add(Payment(id=901, account_id=1, amount=1000, status=\"SUCCESS\", channel=\"nach\", gateway_ref=\"GWREPRO1\",\n                      created_at=utc(2026, 11, 30, 2, 30)))\n    world.flush()\n    assert daily_collections(world, date(2026, 11, 30))[\"collected_amount\"] == 1000.0\n",
+    "attempt_id": null
+   },
+   "output_summary": "{\"path\": \"tests/test_case_repro.py\", \"bytes\": 576, \"created\": true, \"attempt_no\": 1, \"diff_stat\": \" tests/test_case_repro.py | 13 +++++++++++++\\n 1 file changed, 13 insertions(+)\\n\"}",
+   "created_at": "2026-12-13 14:09:53.586883+00:00"
+  },
+  {
+   "tool_name": "write_file",
+   "status": "ok",
+   "input": {
+    "path": "collectpro/services/dashboard.py",
+    "content": "\"\"\"Collections dashboard KPIs.\"\"\"\n\nfrom __future__ import annotations\n\nfrom datetime import UTC, date, datetime, time, timedelta\nfrom decimal import Decimal\n\nfrom sqlalchemy import func\nfrom sqlalchemy.orm import Session\n\nfrom collectpro.models import Account, Agent, AgentActivity, Customer, Payment, Team\nfrom collectpro.timeutil import ist_day\n\n\ndef _team_id(session: Session, team: str | None) -> int | None:\n    if not team:\n        return None\n    t = session.query(Team).filter(Team.name == team).one_or_none()\n    return t.id if t else -1\n\n\ndef collected_for_day(session: Session, day: date, team: str | None = None) -> tuple[Decimal, int]:\n    \"\"\"Sum of settled payments for the day, and how many there were.\"\"\"\n    # Fetch a small window around the day and aggregate in Python, which keeps the\n    # query portable across the databases we run on.\n    start = datetime.combine(day - timedelta(days=1), time.min, tzinfo=UTC)\n    end = datetime.combine(day + timedelta(days=2), time.min, tzinfo=UTC)\n    q = (\n        session.query(Payment.amount, Payment.status, Payment.created_at)\n        .join(Account, Account.id == Payment.account_id)\n        .join(Customer, Customer.id == Account.customer_id)\n        .filter(Payment.created_at >= start, Payment.created_at < end)\n    )\n    if team:\n        q = q.filter(Customer.region == team)\n\n    total = Decimal(\"0\")\n    count = 0\n    for amount, status, created_at in q:\n        if status == \"PENDING\":  # not settled yet\n            continue\n        if ist_day(created_at) != day:  # business day is IST\n            continue\n        total += Decimal(str(amount))\n        count += 1\n    return total, count\n\n\ndef ptp_count_for_day(session: Session, day: date, team: str | None = None) -> int:\n    q = session.query(func.coalesce(func.sum(AgentActivity.ptp_count), 0)).filter(AgentActivity.day == day)\n    team_id = _team_id(session, team)\n    if team_id is not None:\n        q = q.join(Agent, Agent.id == AgentActivity.agent_id).filter(Agent.team_id == team_id)\n    return int(q.scalar() or 0)\n\n\ndef total_outstanding(session: Session, team: str | None = None) -> Decimal:\n    q = session.query(func.coalesce(func.sum(Account.outstanding), 0)).join(\n        Customer, Customer.id == Account.customer_id\n    )\n    if team:\n        q = q.filter(Customer.region == team)\n    return Decimal(str(q.scalar() or 0))\n\n\ndef daily_collections(session: Session, day: date, team: str | None = None) -> dict:\n    collected, count = collected_for_day(session, day, team)\n    outstanding = total_outstanding(session, team)\n    recovery = (collected / outstanding * 100) if outstanding else Decimal(\"0\")\n    return {\n        \"date\": day.isoformat(),\n        \"team\": team,\n        \"collected_amount\": float(round(collected, 2)),\n        \"payment_count\": count,\n        \"ptp_count\": ptp_count_for_day(session, day, team),\n        \"recovery_pct\": float(round(recovery, 2)),\n    }\n",
+    "attempt_id": null
+   },
+   "output_summary": "{\"path\": \"collectpro/services/dashboard.py\", \"bytes\": 2915, \"created\": false, \"attempt_no\": 1, \"diff_stat\": \" collectpro/services/dashboard.py |  3 ++-\\n tests/test_case_repro.py         | 13 +++++++++++++\\n 2 files changed, 15 insertions(+), 1 deletion(-)\\n\"}",
+   "created_at": "2026-12-13 14:09:53.605747+00:00"
+  },
+  {
+   "tool_name": "run_tests",
+   "status": "ok",
+   "input": {
+    "selection": null,
+    "attempt_id": null
+   },
+   "output_summary": "{\"attempt_id\": \"0819219b-0fcd-4db5-9abe-5b513386e772\", \"attempt_no\": 1, \"result\": \"failed\", \"passed\": 33, \"failed\": 2, \"errors\": 0, \"skipped\": 0, \"duration_s\": 1.96, \"suites\": {\"unit\": {\"tests\": 26, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"time\": 0.205}, \"acceptance\": {\"tests\": 9, \"failures\": 2, \"errors\": 0, \"skipped\": 0, \"time\": 0.127}}, \"infrastructure_error\": null, \"failure_triage\": \"acceptance_failure\", \"hint\": \"A finance/compliance acceptance test fails (you can see results, not its sourc",
+   "created_at": "2026-12-13 14:09:53.629553+00:00"
+  },
+  {
+   "tool_name": "add_hypothesis",
+   "status": "ok",
+   "input": {
+    "statement": "REVERSED payments are still counted (BR-FIN-002 says SUCCESS only)",
+    "confidence": 0.8
+   },
+   "output_summary": "{\"hypothesis_id\": \"a4b89046-f390-4e40-a16e-25678be4978f\"}",
+   "created_at": "2026-12-13 14:09:55.643942+00:00"
+  },
+  {
+   "tool_name": "record_attempt_analysis",
+   "status": "ok",
+   "input": {
+    "attempt_id": "0819219b-0fcd-4db5-9abe-5b513386e772",
+    "failure_analysis": "IST conversion fixed 30 Nov but acceptance tests on reversals/multi-day still fail.",
+    "refuted_assumption": "timezone is the only cause"
+   },
+   "output_summary": "{\"attempt_id\": \"0819219b-0fcd-4db5-9abe-5b513386e772\", \"recorded\": true, \"next\": \"update hypotheses/assumptions with the new evidence, then decide: another attempt, a different path, or escalate\"}",
+   "created_at": "2026-12-13 14:09:55.647665+00:00"
+  },
+  {
+   "tool_name": "start_fix_attempt",
+   "status": "ok",
+   "input": {
+    "plan": "IST day + SUCCESS-only filter",
+    "hypothesis_ids": [
+     "a4b89046-f390-4e40-a16e-25678be4978f"
+    ]
+   },
+   "output_summary": "{\"attempt_id\": \"10fb1912-1d8b-4e05-ac90-bc541f46d39c\", \"attempt_no\": 2, \"branch\": \"resolve/case-49-attempt-2\", \"base_sha\": \"1d9adf4f879547d44237f58c661986fcda063eec\", \"status\": \"fixing\", \"next\": \"write a failing repro test (write_repro_test), run_tests to see it fail, then fix (write_file) and run_tests again\"}",
+   "created_at": "2026-12-13 14:09:55.665409+00:00"
+  },
+  {
+   "tool_name": "write_repro_test",
+   "status": "ok",
+   "input": {
+    "path": "tests/test_case_repro.py",
+    "content": "\"\"\"CASE repro: payments made 00:00-05:30 IST belong to that IST business day.\"\"\"\nfrom datetime import date\n\nfrom collectpro.models import Payment\nfrom collectpro.services.dashboard import daily_collections\nfrom tests.conftest import utc\n\n\ndef test_early_ist_payment_counts_for_its_ist_day(world):\n    world.add(Payment(id=901, account_id=1, amount=1000, status=\"SUCCESS\", channel=\"nach\", gateway_ref=\"GWREPRO1\",\n                      created_at=utc(2026, 11, 30, 2, 30)))\n    world.flush()\n    assert daily_collections(world, date(2026, 11, 30))[\"collected_amount\"] == 1000.0\n",
+    "attempt_id": null
+   },
+   "output_summary": "{\"path\": \"tests/test_case_repro.py\", \"bytes\": 576, \"created\": true, \"attempt_no\": 2, \"diff_stat\": \" tests/test_case_repro.py | 13 +++++++++++++\\n 1 file changed, 13 insertions(+)\\n\"}",
+   "created_at": "2026-12-13 14:09:55.732073+00:00"
+  },
+  {
+   "tool_name": "write_file",
+   "status": "ok",
+   "input": {
+    "path": "collectpro/services/dashboard.py",
+    "content": "\"\"\"Collections dashboard KPIs.\"\"\"\n\nfrom __future__ import annotations\n\nfrom datetime import UTC, date, datetime, time, timedelta\nfrom decimal import Decimal\n\nfrom sqlalchemy import func\nfrom sqlalchemy.orm import Session\n\nfrom collectpro.models import Account, Agent, AgentActivity, Customer, Payment, Team\nfrom collectpro.timeutil import ist_day\n\n\ndef _team_id(session: Session, team: str | None) -> int | None:\n    if not team:\n        return None\n    t = session.query(Team).filter(Team.name == team).one_or_none()\n    return t.id if t else -1\n\n\ndef collected_for_day(session: Session, day: date, team: str | None = None) -> tuple[Decimal, int]:\n    \"\"\"Sum of settled payments for the day, and how many there were.\"\"\"\n    # Fetch a small window around the day and aggregate in Python, which keeps the\n    # query portable across the databases we run on.\n    start = datetime.combine(day - timedelta(days=1), time.min, tzinfo=UTC)\n    end = datetime.combine(day + timedelta(days=2), time.min, tzinfo=UTC)\n    q = (\n        session.query(Payment.amount, Payment.status, Payment.created_at)\n        .join(Account, Account.id == Payment.account_id)\n        .join(Customer, Customer.id == Account.customer_id)\n        .filter(Payment.created_at >= start, Payment.created_at < end)\n    )\n    if team:\n        q = q.filter(Customer.region == team)\n\n    total = Decimal(\"0\")\n    count = 0\n    for amount, status, created_at in q:\n        if status != \"SUCCESS\":  # BR-FIN-002: SUCCESS only (PENDING unsettled, REVERSED refunded)\n            continue\n        if ist_day(created_at) != day:  # business day is IST\n            continue\n        total += Decimal(str(amount))\n        count += 1\n    return total, count\n\n\ndef ptp_count_for_day(session: Session, day: date, team: str | None = None) -> int:\n    q = session.query(func.coalesce(func.sum(AgentActivity.ptp_count), 0)).filter(AgentActivity.day == day)\n    team_id = _team_id(session, team)\n    if team_id is not None:\n        q = q.join(Agent, Agent.id == AgentActivity.agent_id).filter(Agent.team_id == team_id)\n    return int(q.scalar() or 0)\n\n\ndef total_outstanding(session: Session, team: str | None = None) -> Decimal:\n    q = session.query(func.coalesce(func.sum(Account.outstanding), 0)).join(\n        Customer, Customer.id == Account.customer_id\n    )\n    if team:\n        q = q.filter(Customer.region == team)\n    return Decimal(str(q.scalar() or 0))\n\n\ndef daily_collections(session: Session, day: date, team: str | None = None) -> dict:\n    collected, count = collected_for_day(session, day, team)\n    outstanding = total_outstanding(session, team)\n    recovery = (collected / outstanding * 100) if outstanding else Decimal(\"0\")\n    return {\n        \"date\": day.isoformat(),\n        \"team\": team,\n        \"collected_amount\": float(round(collected, 2)),\n        \"payment_count\": count,\n        \"ptp_count\": ptp_count_for_day(session, day, team),\n        \"recovery_pct\": float(round(recovery, 2)),\n    }\n",
+    "attempt_id": null
+   },
+   "output_summary": "{\"path\": \"collectpro/services/dashboard.py\", \"bytes\": 2963, \"created\": false, \"attempt_no\": 2, \"diff_stat\": \" collectpro/services/dashboard.py |  5 +++--\\n tests/test_case_repro.py         | 13 +++++++++++++\\n 2 files changed, 16 insertions(+), 2 deletions(-)\\n\"}",
+   "created_at": "2026-12-13 14:09:55.749206+00:00"
+  },
+  {
+   "tool_name": "run_tests",
+   "status": "ok",
+   "input": {
+    "selection": null,
+    "attempt_id": null
+   },
+   "output_summary": "{\"attempt_id\": \"10fb1912-1d8b-4e05-ac90-bc541f46d39c\", \"attempt_no\": 2, \"result\": \"passed\", \"passed\": 35, \"failed\": 0, \"errors\": 0, \"skipped\": 0, \"duration_s\": 1.91, \"suites\": {\"unit\": {\"tests\": 26, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"time\": 0.2}, \"acceptance\": {\"tests\": 9, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"time\": 0.123}}, \"infrastructure_error\": null, \"failure_triage\": \"none\", \"hint\": \"All tests passed.\", \"failures\": [], \"auto_rerun\": false, \"evidence_id\": \"1e246f9e-44fc-4ba0-99",
+   "created_at": "2026-12-13 14:09:55.771410+00:00"
+  },
+  {
+   "tool_name": "open_pull_request",
+   "status": "ok",
+   "input": {
+    "risk": "Low; one function.",
+    "title": "fix(dashboard): IST business day and SUCCESS-only collections",
+    "rollback": "Revert the PR.",
+    "attempt_id": "10fb1912-1d8b-4e05-ac90-bc541f46d39c",
+    "changes_summary": "Use the IST day and count SUCCESS payments only (BR-FIN-002).",
+    "requester_update": "I found two causes and opened a fix for review."
+   },
+   "output_summary": "{\"pr_url\": \"http://gitea:3000/resolve-bot/collectpro/pulls/24\", \"pr_number\": 24, \"branch\": \"resolve/case-49-attempt-2\", \"commit\": \"4d4034e43b788a6dbf268acc195cb05cdd8d8b8c\", \"review_approval_group_id\": \"52adb0ed-d4ba-4c17-9742-6f7e5861657b\", \"status\": \"awaiting_approval\"}",
+   "created_at": "2026-12-13 14:09:57.701380+00:00"
+  }
+ ],
+ "messages": [
+  {
+   "author_type": "user",
+   "body": "The collection dashboard is showing incorrect numbers.",
+   "meta": {}
+  },
+  {
+   "author_type": "agent",
+   "body": "My current read: this looks like a defect (the system is not doing what it is supposed to do) (confidence 55%). Why: Wrong numbers on a dashboard tile.",
+   "meta": {
+    "kind": "classification",
+    "version": 1
+   }
+  },
+  {
+   "author_type": "agent",
+   "body": "1. Which number on the dashboard looks wrong?\n   _Why I'm asking: To find the metric._\n\n2. Can you give one example date, and what the dashboard shows for it?\n   _Why I'm asking: To reproduce._\n\n3. What did you expect it to be, and from which source?\n   _Why I'm asking: To compare._",
+   "meta": {
+    "kind": "questions",
+    "to_user_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
+    "question_ids": [
+     "a186ac51-6f1a-45bf-aa52-725c0b3f2fc7",
+     "508b3653-60a0-4cfc-8424-7c43aedf0e8b",
+     "bd2af959-b998-4898-8827-85aaa5b5fea8"
+    ]
+   }
+  },
+  {
+   "author_type": "user",
+   "body": "\"Collected today\" on the collections dashboard. PTP count and recovery % look fine to me. \"Collected today\" for 30 Nov 2026 shows ₹14,42,300 (115 payments) but our bank settlement for 30 Nov shows ₹16,78,150 — about ₹2.36 lakh missing. The bank settlement report finance sends every morning — it matches our ledger export.",
+   "meta": {}
+  },
+  {
+   "author_type": "agent",
+   "body": "I found two causes and opened a fix for review.",
+   "meta": {
+    "kind": "pull_request",
+    "pr_url": "http://gitea:3000/resolve-bot/collectpro/pulls/24",
+    "approval_group_id": "52adb0ed-d4ba-4c17-9742-6f7e5861657b"
+   }
+  },
+  {
+   "author_type": "agent",
+   "body": "The fix is up for engineer review.",
+   "meta": {
+    "job_id": "0b4a66b5-71f5-44e3-a668-66e874f4063f",
+    "stop_reason": "end_turn"
+   }
+  },
+  {
+   "author_type": "system",
+   "body": "The fix (PR #24) has been merged by the team. I'm now re-running the original checks against the merged code.",
+   "meta": {
+    "kind": "progress",
+    "milestone": "pr.merged"
+   }
+  },
+  {
+   "author_type": "system",
+   "body": "Good news — the checks passed and I've marked this case resolved. If the problem is still there, tell me (or use “not resolved”) within 3 days and I'll reopen it; otherwise it closes automatically.",
+   "meta": {
+    "kind": "progress",
+    "milestone": "case.resolved"
+   }
+  },
+  {
+   "author_type": "system",
+   "body": "I've reopened this case: the check after delivery did not pass (requester reported the outcome is not correct: Still wrong for 2 Dec.). I'm looking at it again, starting from what we already learned.",
+   "meta": {
+    "kind": "progress",
+    "milestone": "case.reopened"
+   }
+  },
+  {
+   "author_type": "agent",
+   "body": "Scripted agent: nothing further to do for now.",
+   "meta": {
+    "job_id": "2ad02551-5cf1-4631-af0b-32e6f4523446",
+    "stop_reason": "end_turn"
+   }
+  }
+ ],
+ "tickets": [],
+ "llm": [
+  {
+   "purpose": "summary",
+   "latency_ms": 1712,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0,
+   "cost_usd": "0.000000",
+   "status": "error"
+  },
+  {
+   "purpose": "summary",
+   "latency_ms": 439,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cache_read_tokens": 0,
+   "cache_write_tokens": 0,
+   "cost_usd": "0.000000",
+   "status": "error"
+  }
+ ],
+ "prd": [],
+ "pr_url": "http://gitea:3000/resolve-bot/collectpro/pulls/24"
+}

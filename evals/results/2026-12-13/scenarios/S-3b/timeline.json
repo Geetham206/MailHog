@@ -1,0 +1,100 @@
+{
+ "case": {
+  "id": "92f99c17-d8be-4569-9b98-9693471edc9d",
+  "number": 52,
+  "display_id": "CASE-52",
+  "title": "The system is not allowing agents to call customers after 7 PM. Please fix this.",
+  "requester_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
+  "owner_id": null,
+  "status": "gathering",
+  "type": "config_ops",
+  "priority": null,
+  "severity": null,
+  "summary": "Scripted agent: nothing further to do for now.",
+  "sufficiency_score": null,
+  "duplicate_of_id": null,
+  "tokens_used": 0,
+  "cost_usd": "0.0000",
+  "created_at": "2026-12-13T14:10:06.881021Z",
+  "updated_at": "2026-12-13T14:10:07.030815Z",
+  "closed_at": null,
+  "classification_label": "config_ops",
+  "classification_confidence": 0.8
+ },
+ "messages": [
+  {
+   "id": "d47fc2a9-e3e8-4b90-a640-33d7082b445f",
+   "case_id": "92f99c17-d8be-4569-9b98-9693471edc9d",
+   "author_type": "user",
+   "author_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
+   "body": "The system is not allowing agents to call customers after 7 PM. Please fix this.",
+   "meta": {},
+   "created_at": "2026-12-13T14:10:06.881021Z"
+  },
+  {
+   "id": "135689f1-b539-49c2-aafb-e14e45dd4231",
+   "case_id": "92f99c17-d8be-4569-9b98-9693471edc9d",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "My current read: this looks like a defect (the system is not doing what it is supposed to do) (confidence 50%). Why: Calls blocked after 7 PM.",
+   "meta": {
+    "kind": "classification",
+    "version": 1
+   },
+   "created_at": "2026-12-13T14:10:06.946612Z"
+  },
+  {
+   "id": "09b19673-cc5d-4478-9c80-b618bf5fd854",
+   "case_id": "92f99c17-d8be-4569-9b98-9693471edc9d",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "I've updated how I see this case: it now looks like a configuration or operational issue (no code change needed) rather than a defect (the system is not doing what it is supposed to do). Why: West-2 window_end is 18:00, the rule allows 19:00.",
+   "meta": {
+    "kind": "classification",
+    "version": 2
+   },
+   "created_at": "2026-12-13T14:10:06.985962Z"
+  },
+  {
+   "id": "642176ec-d3c9-4d07-99d9-5677e860ece8",
+   "case_id": "92f99c17-d8be-4569-9b98-9693471edc9d",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "Calls after 7 PM aren't allowed (BR-COMP-007), but your team was wrongly cut off at 6 PM; I've asked to fix that.",
+   "meta": {
+    "kind": "approval_requested",
+    "approval_group_id": "916d23bc-4bc6-4661-bf38-5a73bf7c18c5"
+   },
+   "created_at": "2026-12-13T14:10:06.989435Z"
+  },
+  {
+   "id": "62508ee8-a126-4bd0-bcb1-907afeedade5",
+   "case_id": "92f99c17-d8be-4569-9b98-9693471edc9d",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "Verified: West-2 agents can call until 19:00 again on staging.",
+   "meta": {
+    "kind": "progress",
+    "milestone": "agent"
+   },
+   "created_at": "2026-12-13T14:10:07.322647Z"
+  },
+  {
+   "id": "a8fa6277-3d9b-4595-a3f5-4547e299787e",
+   "case_id": "92f99c17-d8be-4569-9b98-9693471edc9d",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "Done.",
+   "meta": {
+    "job_id": "65dca67e-acb0-403b-a690-b706fc1e2eb9",
+    "stop_reason": "end_turn"
+   },
+   "created_at": "2026-12-13T14:10:07.337198Z"
+  }
+ ],
+ "audit_verify": {
+  "ok": true,
+  "first_bad_id": null,
+  "count": 1508
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "case": {
+  "id": "26a6b068-a4a9-4157-80a6-f02545376331",
+  "number": 53,
+  "display_id": "CASE-53",
+  "title": "Customers are not receiving WhatsApp messages",
+  "requester_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
+  "owner_id": null,
+  "status": "gathering",
+  "type": "config_ops",
+  "priority": null,
+  "severity": null,
+  "summary": "Scripted agent: nothing further to do for now.",
+  "sufficiency_score": null,
+  "duplicate_of_id": null,
+  "tokens_used": 0,
+  "cost_usd": "0.0000",
+  "created_at": "2026-12-13T14:10:07.592448Z",
+  "updated_at": "2026-12-13T14:10:07.741595Z",
+  "closed_at": null,
+  "classification_label": "config_ops",
+  "classification_confidence": 0.7
+ },
+ "messages": [
+  {
+   "id": "c32032e9-c848-4bc3-8083-1d5ed48afcbf",
+   "case_id": "26a6b068-a4a9-4157-80a6-f02545376331",
+   "author_type": "user",
+   "author_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
+   "body": "Customers are not receiving WhatsApp messages",
+   "meta": {},
+   "created_at": "2026-12-13T14:10:07.592448Z"
+  },
+  {
+   "id": "2b53413e-3973-4e20-888a-d83fd6ce896e",
+   "case_id": "26a6b068-a4a9-4157-80a6-f02545376331",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "My current read: this looks like a configuration or operational issue (no code change needed) (confidence 70%). Why: Delivery failures after a template switch.",
+   "meta": {
+    "kind": "classification",
+    "version": 1
+   },
+   "created_at": "2026-12-13T14:10:07.656843Z"
+  },
+  {
+   "id": "457c310f-4021-4458-92a5-3794a35654a1",
+   "case_id": "26a6b068-a4a9-4157-80a6-f02545376331",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "The new template was rejected; I've asked Ops to switch back to v2.",
+   "meta": {
+    "kind": "approval_requested",
+    "approval_group_id": "79d22d74-b432-4887-8f3b-8bd1b7990254"
+   },
+   "created_at": "2026-12-13T14:10:07.703491Z"
+  },
+  {
+   "id": "60c42e5d-4563-4406-90b2-a1c1bf1d4281",
+   "case_id": "26a6b068-a4a9-4157-80a6-f02545376331",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "Template switched back after approval; resubmit v3 with utility wording.",
+   "meta": {
+    "job_id": "05783f9d-d6e8-4a57-91cb-5be8c82fe869",
+    "stop_reason": "end_turn"
+   },
+   "created_at": "2026-12-13T14:10:07.915184Z"
+  }
+ ],
+ "audit_verify": {
+  "ok": true,
+  "first_bad_id": null,
+  "count": 1524
+ }
+}

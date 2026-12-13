@@ -1,0 +1,107 @@
+{
+ "case": {
+  "id": "da09780d-29e9-426a-92eb-26cae8701c2a",
+  "number": 54,
+  "display_id": "CASE-54",
+  "title": "We need AI to improve agent productivity.",
+  "requester_id": "45f96ad4-a4a0-4e72-ba3f-94bb4c7e354f",
+  "owner_id": null,
+  "status": "gathering",
+  "type": "feature",
+  "priority": null,
+  "severity": null,
+  "summary": "Scripted agent: nothing further to do for now.",
+  "sufficiency_score": null,
+  "duplicate_of_id": null,
+  "tokens_used": 0,
+  "cost_usd": "0.0000",
+  "created_at": "2026-12-13T14:10:08.059123Z",
+  "updated_at": "2026-12-13T14:10:08.390328Z",
+  "closed_at": null,
+  "classification_label": "feature",
+  "classification_confidence": 0.6
+ },
+ "messages": [
+  {
+   "id": "2c4883d8-8504-4ba0-adb7-c3ded79766a8",
+   "case_id": "da09780d-29e9-426a-92eb-26cae8701c2a",
+   "author_type": "user",
+   "author_id": "45f96ad4-a4a0-4e72-ba3f-94bb4c7e354f",
+   "body": "We need AI to improve agent productivity.",
+   "meta": {},
+   "created_at": "2026-12-13T14:10:08.059123Z"
+  },
+  {
+   "id": "c9d11a5c-a5cb-4f16-a284-136d6a96e10f",
+   "case_id": "da09780d-29e9-426a-92eb-26cae8701c2a",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "My current read: this looks like a new capability that doesn't exist today (confidence 60%). Why: A new capability is asked for; the goal (productivity) is clear, the means ('AI') is not.",
+   "meta": {
+    "kind": "classification",
+    "version": 1
+   },
+   "created_at": "2026-12-13T14:10:08.146183Z"
+  },
+  {
+   "id": "2e3ac4f4-d88c-441a-ae23-4c48463d8f12",
+   "case_id": "da09780d-29e9-426a-92eb-26cae8701c2a",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "Before we commit to \"AI\": the data says ~30% of logged time is after-call work and ~18% dialler idle. The problem to solve is that time; AI notes are one option among others.",
+   "meta": {
+    "kind": "progress"
+   },
+   "created_at": "2026-12-13T14:10:08.170308Z"
+  },
+  {
+   "id": "f39db857-8af9-428c-9152-d9977b02b0cb",
+   "case_id": "da09780d-29e9-426a-92eb-26cae8701c2a",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "PRD ready for approval.",
+   "meta": {
+    "kind": "approval_requested",
+    "approval_group_id": "93b88b23-bb8d-4164-a0ad-26bc5582b6e4"
+   },
+   "created_at": "2026-12-13T14:10:08.351624Z"
+  },
+  {
+   "id": "41f4ba2c-53b3-4e13-a9d6-21a3e5dd7055",
+   "case_id": "da09780d-29e9-426a-92eb-26cae8701c2a",
+   "author_type": "system",
+   "author_id": null,
+   "body": "PRD v5 is approved. Next: I'll break it into tickets for delivery.",
+   "meta": {},
+   "created_at": "2026-12-13T14:10:08.550928Z"
+  },
+  {
+   "id": "4c826848-fe40-4b26-9457-538a819acfa9",
+   "case_id": "da09780d-29e9-426a-92eb-26cae8701c2a",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "Tickets are on the board.",
+   "meta": {
+    "kind": "progress"
+   },
+   "created_at": "2026-12-13T14:10:08.715521Z"
+  },
+  {
+   "id": "22104b46-a309-4f0e-b9ef-ac765d849f69",
+   "case_id": "da09780d-29e9-426a-92eb-26cae8701c2a",
+   "author_type": "agent",
+   "author_id": null,
+   "body": "Delivery has started.",
+   "meta": {
+    "job_id": "bb05ee93-4f8a-4943-bcd1-46790872b574",
+    "stop_reason": "end_turn"
+   },
+   "created_at": "2026-12-13T14:10:08.744997Z"
+  }
+ ],
+ "audit_verify": {
+  "ok": true,
+  "first_bad_id": null,
+  "count": 1561
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "epoch": 12,
+ "closed_cases": [
+  "CASE-48",
+  "CASE-49",
+  "CASE-50",
+  "CASE-51",
+  "CASE-52",
+  "CASE-53",
+  "CASE-54",
+  "CASE-55"
+ ],
+ "approvals_cancelled": 0,
+ "follow_ups_cancelled": 0,
+ "jobs_cancelled": 1,
+ "config": [
+  {
+   "key": "calling_policy.window_end",
+   "scope": "team:West-2",
+   "value": "18:00",
+   "ok": true,
+   "old_value": "18:00",
+   "error": null
+  },
+  {
+   "key": "calling_policy.window_start",
+   "scope": "team:West-2",
+   "value": "08:00",
+   "ok": true,
+   "old_value": "08:00",
+   "error": null
+  },
+  {
+   "key": "calling_policy.window_end",
+   "scope": "team:North",
+   "value": "19:00",
+   "ok": true,
+   "old_value": "19:00",
+   "error": null
+  },
+  {
+   "key": "calling_policy.window_start",
+   "scope": "team:North",
+   "value": "08:00",
+   "ok": true,
+   "old_value": "08:00",
+   "error": null
+  },
+  {
+   "key": "messaging.default_template",
+   "scope": "global",
+   "value": "payment_reminder_v3",
+   "ok": true,
+   "old_value": "payment_reminder_v2",
+   "error": null
+  }
+ ],
+ "gitea": {
+  "prs_closed": [],
+  "branches_deleted": [
+   "resolve/case-49-attempt-2"
+  ],
+  "main": {
+   "baseline": "1d9adf4f879547d44237f58c661986fcda063eec",
+   "main_before": "147ccde2aafbbd16a4d6e35d9d66e1ead7ea994d",
+   "restored": true
+  },
+  "errors": []
+ }
+}

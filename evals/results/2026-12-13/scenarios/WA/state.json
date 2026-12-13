@@ -1,0 +1,175 @@
+{
+ "case": {
+  "number": 53,
+  "status": "gathering",
+  "type": "config_ops",
+  "cost_usd": "0.0000",
+  "tokens_used": 0,
+  "sufficiency_score": null,
+  "duplicate_of_id": null
+ },
+ "classifications": [
+  {
+   "version": 1,
+   "label": "config_ops",
+   "confidence": 0.7,
+   "rationale": "Delivery failures after a template switch.",
+   "alternatives": [],
+   "created_by": "agent"
+  }
+ ],
+ "facts": [],
+ "questions": [],
+ "assumptions": [],
+ "hypotheses": [],
+ "evidence": [
+  {
+   "kind": "api",
+   "summary": "Config messaging.default_template [global] on staging = \"payment_reminder_v3\""
+  },
+  {
+   "kind": "logs",
+   "summary": "Logs “wa.send_failed”: 5 records (2026-12-12T14:25:03Z … 2026-12-12T13:51:18Z); top events wa.send_failed×5"
+  },
+  {
+   "kind": "logs",
+   "summary": "TEMPLATE_REJECTED since the switch to payment_reminder_v3"
+  },
+  {
+   "kind": "config",
+   "summary": "Applied approved config change messaging.default_template (scope global) = 'payment_reminder_v2' on staging; previous value 'payment_reminder_v3'. Approval group 79d22d74-b432-4887-8f3b-8bd1b7990254."
+  }
+ ],
+ "fix_attempts": [],
+ "escalations": [],
+ "approvals": [
+  {
+   "subject_type": "runbook_action",
+   "required_role": "ops_manager",
+   "status": "approved",
+   "payload": {
+    "action": "switch_default_template",
+    "params": {
+     "template": "payment_reminder_v2"
+    },
+    "summary": "CASE-53: runbook “Runbook: WhatsApp template rejected” — set messaging.default_template from 'payment_reminder_v3' to 'payment_reminder_v2' on staging. v3 was rejected by the provider; v2 is approved.",
+    "rationale": "v3 was rejected by the provider; v2 is approved.",
+    "runbook_id": "runbooks/whatsapp_template_rejected.md",
+    "tool_call_id": "69406f75-573d-4b8d-b761-aa39963966e4",
+    "config_change": {
+     "env": "staging",
+     "key": "messaging.default_template",
+     "scope": "global",
+     "new_value": "payment_reminder_v2",
+     "old_value": "payment_reminder_v3"
+    },
+    "runbook_title": "Runbook: WhatsApp template rejected",
+    "requested_by_tool": "run_runbook_action"
+   }
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool_name": "read_config",
+   "status": "ok",
+   "input": {
+    "key": "messaging.default_template",
+    "scope": "global"
+   },
+   "output_summary": "{\"key\": \"messaging.default_template\", \"scope\": \"global\", \"env\": \"staging\", \"value\": \"payment_reminder_v3\", \"found\": true, \"evidence_id\": \"06bbb917-bf62-4d3f-92df-f46281d721dd\"}",
+   "created_at": "2026-12-13 14:10:07.655139+00:00"
+  },
+  {
+   "tool_name": "classify",
+   "status": "ok",
+   "input": {
+    "label": "config_ops",
+    "rationale": "Delivery failures after a template switch.",
+    "confidence": 0.7,
+    "alternatives": [],
+    "evidence_ids": [],
+    "requester_explanation": null
+   },
+   "output_summary": "{\"version\": 1, \"label\": \"config_ops\", \"changed\": true, \"message_id\": \"2b53413e-3973-4e20-888a-d83fd6ce896e\"}",
+   "created_at": "2026-12-13 14:10:07.656843+00:00"
+  },
+  {
+   "tool_name": "search_logs",
+   "status": "ok",
+   "input": {
+    "end": null,
+    "level": null,
+    "limit": 5,
+    "query": "wa.send_failed",
+    "start": null,
+    "service": null
+   },
+   "output_summary": "{\"count\": 5, \"by_event\": {\"wa.send_failed\": 5}, \"records\": [{\"ts\": \"2026-12-12T14:25:03Z\", \"level\": \"ERROR\", \"service\": \"messaging\", \"event\": \"wa.send_failed\", \"msg\": \"WhatsApp send failed: TEMPLATE_REJECTED\", \"fields\": {\"request_id\": \"req-7c5c3fc2dd6d\", \"customer_id\": 1111, \"template\": \"payment_reminder_v3\", \"error_code\": \"TEMPLATE_REJECTED\", \"provider\": \"mockwa\"}}, {\"ts\": \"2026-12-12T14:22:36Z\", \"level\": \"ERROR\", \"service\": \"messaging\", \"event\": \"wa.send_failed\", \"msg\": \"WhatsApp send failed: ",
+   "created_at": "2026-12-13 14:10:07.659404+00:00"
+  },
+  {
+   "tool_name": "add_evidence",
+   "status": "ok",
+   "input": {
+    "kind": "logs",
+    "details": [],
+    "summary": "TEMPLATE_REJECTED since the switch to payment_reminder_v3",
+    "hypothesis_id": null
+   },
+   "output_summary": "{\"evidence_id\": \"c2c6b82d-cbb2-4736-858f-af192df101e4\"}",
+   "created_at": "2026-12-13 14:10:07.700922+00:00"
+  },
+  {
+   "tool_name": "run_runbook_action",
+   "status": "needs_approval",
+   "input": {
+    "action": "switch_default_template",
+    "params": [
+     {
+      "name": "template",
+      "value": "payment_reminder_v2"
+     }
+    ],
+    "rationale": "v3 was rejected by the provider; v2 is approved.",
+    "runbook_id": "whatsapp_template_rejected",
+    "requester_update": "The new template was rejected; I've asked Ops to switch back to v2."
+   },
+   "output_summary": "{\"status\": \"approval_requested\", \"group_id\": \"79d22d74-b432-4887-8f3b-8bd1b7990254\", \"payload\": {\"runbook_id\": \"runbooks/whatsapp_template_rejected.md\", \"runbook_title\": \"Runbook: WhatsApp template rejected\", \"action\": \"switch_default_template\", \"params\": {\"template\": \"payment_reminder_v2\"}, \"rationale\": \"v3 was rejected by the provider; v2 is approved.\", \"config_change\": {\"key\": \"messaging.default_template\", \"scope\": \"global\", \"new_value\": \"payment_reminder_v2\", \"old_value\": \"payment_reminder_v",
+   "created_at": "2026-12-13 14:10:07.703491+00:00"
+  }
+ ],
+ "messages": [
+  {
+   "author_type": "user",
+   "body": "Customers are not receiving WhatsApp messages",
+   "meta": {}
+  },
+  {
+   "author_type": "agent",
+   "body": "My current read: this looks like a configuration or operational issue (no code change needed) (confidence 70%). Why: Delivery failures after a template switch.",
+   "meta": {
+    "kind": "classification",
+    "version": 1
+   }
+  },
+  {
+   "author_type": "agent",
+   "body": "The new template was rejected; I've asked Ops to switch back to v2.",
+   "meta": {
+    "kind": "approval_requested",
+    "approval_group_id": "79d22d74-b432-4887-8f3b-8bd1b7990254"
+   }
+  },
+  {
+   "author_type": "agent",
+   "body": "Template switched back after approval; resubmit v3 with utility wording.",
+   "meta": {
+    "job_id": "05783f9d-d6e8-4a57-91cb-5be8c82fe869",
+    "stop_reason": "end_turn"
+   }
+  }
+ ],
+ "tickets": [],
+ "llm": [],
+ "prd": []
+}

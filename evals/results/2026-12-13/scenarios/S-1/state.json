@@ -1,0 +1,378 @@
+{
+ "case": {
+  "number": 48,
+  "status": "investigating",
+  "type": "bug",
+  "cost_usd": "0.0000",
+  "tokens_used": 0,
+  "sufficiency_score": null,
+  "duplicate_of_id": null
+ },
+ "classifications": [
+  {
+   "version": 1,
+   "label": "bug",
+   "confidence": 0.5,
+   "rationale": "Numbers on an existing screen look wrong, but 'incorrect' could also be a misread definition or a config issue.",
+   "alternatives": [
+    {
+     "label": "config_ops",
+     "confidence": 0.25,
+     "would_flip_if": "a config value drives it"
+    },
+    {
+     "label": "enhancement",
+     "confidence": 0.15,
+     "would_flip_if": "the definition is what they want changed"
+    }
+   ],
+   "created_by": "agent"
+  },
+  {
+   "version": 2,
+   "label": "bug",
+   "confidence": 0.85,
+   "rationale": "API shows 1,442,300; SQL by IST day gives 1,678,150 and by UTC day matches the dashboard; the code compares created_at.date() (UTC) with the IST day.",
+   "alternatives": [
+    {
+     "label": "config_ops",
+     "confidence": 0.05,
+     "would_flip_if": "a timezone setting existed"
+    }
+   ],
+   "created_by": "agent"
+  }
+ ],
+ "facts": [
+  {
+   "key": "expected_value",
+   "value": "1678150.00 (bank settlement)",
+   "source": "user",
+   "superseded_by_id": null
+  },
+  {
+   "key": "example_date",
+   "value": "2026-11-30",
+   "source": "user",
+   "superseded_by_id": null
+  },
+  {
+   "key": "reported_value",
+   "value": "1442300.00 (115 payments)",
+   "source": "user",
+   "superseded_by_id": null
+  }
+ ],
+ "questions": [
+  {
+   "question": "Which number on the dashboard looks wrong?",
+   "why": "The dashboard has several KPIs with different logic.",
+   "status": "open",
+   "blocking": true,
+   "asked_to_user_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b"
+  },
+  {
+   "question": "Can you give one date with the value shown and the value you expected?",
+   "why": "I need a concrete case to reproduce.",
+   "status": "open",
+   "blocking": true,
+   "asked_to_user_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b"
+  },
+  {
+   "question": "Where does the expected value come from?",
+   "why": "\"Incorrect\" needs a source of truth to compare with.",
+   "status": "open",
+   "blocking": true,
+   "asked_to_user_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b"
+  }
+ ],
+ "assumptions": [
+  {
+   "statement": "The dashboard figure (not the bank report) is the wrong one",
+   "status": "unverified"
+  }
+ ],
+ "hypotheses": [
+  {
+   "statement": "collected_for_day buckets by the UTC date; payments 00:00–05:30 IST land on the previous day (30 Nov loses its early NACH batch)",
+   "status": "open",
+   "confidence": 0.75
+  }
+ ],
+ "evidence": [
+  {
+   "kind": "api",
+   "summary": "GET /dashboard/collections {'date': '2026-11-30'} → 200: {\"date\": \"2026-11-30\", \"team\": null, \"collected_amount\": 1442300.0, \"payment_count\": 115, \"ptp_count\": 136, \"recovery_pct\": 0.76}"
+  },
+  {
+   "kind": "sql",
+   "summary": "SQL (2 rows): SELECT 'ist' AS bucket, count(*) AS n, sum(amount) AS total FROM payments WHERE status='SUCCESS' AND created_at >= '2026-11-29 18:30:00+00' AND created_at < '2026-11-30 18:30:00+00' UNION ALL SELECT 'utc', count(*), sum(amount) FROM payments WHERE status <> 'PENDING' AND created_at >= '2026-11-30 00 → first row [\"ist\", 148, 1678150.0]"
+  },
+  {
+   "kind": "code",
+   "summary": "Code search /def collected_for_day/: 1 hits in collectpro/services/dashboard.py"
+  },
+  {
+   "kind": "code",
+   "summary": "git blame collectpro/services/dashboard.py:22-45: commits 019f537b refactor(dashboard): simplify daily aggregation query; b38bf58b feat: initial CollectPro service (payments, dashboard, dialer, messaging, reports)"
+  }
+ ],
+ "fix_attempts": [],
+ "escalations": [],
+ "approvals": [],
+ "tool_calls": [
+  {
+   "tool_name": "classify",
+   "status": "ok",
+   "input": {
+    "label": "bug",
+    "rationale": "Numbers on an existing screen look wrong, but 'incorrect' could also be a misread definition or a config issue.",
+    "confidence": 0.5,
+    "alternatives": [
+     {
+      "label": "config_ops",
+      "confidence": 0.25,
+      "would_flip_if": "a config value drives it"
+     },
+     {
+      "label": "enhancement",
+      "confidence": 0.15,
+      "would_flip_if": "the definition is what they want changed"
+     }
+    ],
+    "evidence_ids": [],
+    "requester_explanation": null
+   },
+   "output_summary": "{\"version\": 1, \"label\": \"bug\", \"changed\": true, \"message_id\": \"7e2d81fd-db9b-4bb7-bb43-f81a830bd4a9\"}",
+   "created_at": "2026-12-13 14:09:52.499455+00:00"
+  },
+  {
+   "tool_name": "ask_user",
+   "status": "ok",
+   "input": {
+    "preface": "To pin this down I need a concrete example — \"incorrect\" compared with what?",
+    "questions": [
+     {
+      "why": "The dashboard has several KPIs with different logic.",
+      "text": "Which number on the dashboard looks wrong?",
+      "blocking": true,
+      "fact_key": "affected_metric"
+     },
+     {
+      "why": "I need a concrete case to reproduce.",
+      "text": "Can you give one date with the value shown and the value you expected?",
+      "blocking": true,
+      "fact_key": "example_date"
+     },
+     {
+      "why": "\"Incorrect\" needs a source of truth to compare with.",
+      "text": "Where does the expected value come from?",
+      "blocking": true,
+      "fact_key": "expected_source"
+     }
+    ],
+    "to_user_id": null
+   },
+   "output_summary": "{\"message_id\": \"f40ef647-e12b-416d-8643-f95facd49704\", \"question_ids\": [\"b8239842-6b45-4705-9351-db5b277ad669\", \"859a8c1a-8f3c-43b3-a5a7-cf506044c828\", \"3ed9aa5f-39c6-43f4-96f2-8c34b25ec947\"], \"status\": \"waiting_on_requester\"}",
+   "created_at": "2026-12-13 14:09:52.505429+00:00"
+  },
+  {
+   "tool_name": "record_assumption",
+   "status": "ok",
+   "input": {
+    "statement": "The dashboard figure (not the bank report) is the wrong one"
+   },
+   "output_summary": "{\"assumption_id\": \"272f97c5-a510-4825-91c9-ebf7b0750dc5\", \"status\": \"unverified\"}",
+   "created_at": "2026-12-13 14:09:52.506492+00:00"
+  },
+  {
+   "tool_name": "record_fact",
+   "status": "ok",
+   "input": {
+    "key": "expected_value",
+    "value": "1678150.00 (bank settlement)",
+    "source": "user",
+    "confidence": 0.8,
+    "evidence_id": null,
+    "supersedes_fact_id": null
+   },
+   "output_summary": "{\"fact_id\": \"603e1a21-7f88-4f93-916d-b5f5d88e9030\", \"status\": \"recorded\"}",
+   "created_at": "2026-12-13 14:09:52.835255+00:00"
+  },
+  {
+   "tool_name": "set_case_status",
+   "status": "ok",
+   "input": {
+    "to": "investigating",
+    "reason": "requester gave a concrete example"
+   },
+   "output_summary": "{\"from\": \"waiting_on_requester\", \"to\": \"investigating\"}",
+   "created_at": "2026-12-13 14:09:52.836609+00:00"
+  },
+  {
+   "tool_name": "record_fact",
+   "status": "ok",
+   "input": {
+    "key": "example_date",
+    "value": "2026-11-30",
+    "source": "user",
+    "confidence": 0.9,
+    "evidence_id": null,
+    "supersedes_fact_id": null
+   },
+   "output_summary": "{\"fact_id\": \"24c75a5e-071d-46bc-a6b7-ffc2e1af1d04\", \"status\": \"recorded\"}",
+   "created_at": "2026-12-13 14:09:52.837693+00:00"
+  },
+  {
+   "tool_name": "record_fact",
+   "status": "ok",
+   "input": {
+    "key": "reported_value",
+    "value": "1442300.00 (115 payments)",
+    "source": "user",
+    "confidence": 0.9,
+    "evidence_id": null,
+    "supersedes_fact_id": null
+   },
+   "output_summary": "{\"fact_id\": \"b761953c-3561-4a79-a634-f45150e06c71\", \"status\": \"recorded\"}",
+   "created_at": "2026-12-13 14:09:52.847014+00:00"
+  },
+  {
+   "tool_name": "call_api",
+   "status": "ok",
+   "input": {
+    "path": "/dashboard/collections",
+    "params": [
+     {
+      "name": "date",
+      "value": "2026-11-30"
+     }
+    ]
+   },
+   "output_summary": "{\"status\": 200, \"url\": \"http://collectpro:8100/dashboard/collections?date=2026-11-30\", \"body\": {\"date\": \"2026-11-30\", \"team\": null, \"collected_amount\": 1442300.0, \"payment_count\": 115, \"ptp_count\": 136, \"recovery_pct\": 0.76}, \"evidence_id\": \"d3f02e34-2b75-46a8-b84a-8fe64c735fce\"}",
+   "created_at": "2026-12-13 14:09:52.895022+00:00"
+  },
+  {
+   "tool_name": "run_sql_readonly",
+   "status": "ok",
+   "input": {
+    "sql": "SELECT 'ist' AS bucket, count(*) AS n, sum(amount) AS total FROM payments WHERE status='SUCCESS' AND created_at >= '2026-11-29 18:30:00+00' AND created_at < '2026-11-30 18:30:00+00' UNION ALL SELECT 'utc', count(*), sum(amount) FROM payments WHERE status <> 'PENDING' AND created_at >= '2026-11-30 00:00:00+00' AND created_at < '2026-12-01 00:00:00+00'",
+    "unmasked": false
+   },
+   "output_summary": "{\"columns\": [\"bucket\", \"n\", \"total\"], \"rows\": [[\"ist\", 148, 1678150.0], [\"utc\", 115, 1442300.0]], \"truncated\": false, \"evidence_id\": \"af6a8077-9edb-40f8-8bf5-88edbdefe6eb\"}",
+   "created_at": "2026-12-13 14:09:52.897017+00:00"
+  },
+  {
+   "tool_name": "search_code",
+   "status": "ok",
+   "input": {
+    "pattern": "def collected_for_day",
+    "max_hits": 5,
+    "path_glob": null
+   },
+   "output_summary": "{\"hits\": [{\"path\": \"collectpro/services/dashboard.py\", \"line\": 21, \"text\": \"def collected_for_day(session: Session, day: date, team: str | None = None) -> tuple[Decimal, int]:\"}], \"evidence_id\": \"a08ec7c8-d795-4119-8f3f-ca3204646a3c\"}",
+   "created_at": "2026-12-13 14:09:52.898383+00:00"
+  },
+  {
+   "tool_name": "git_blame",
+   "status": "ok",
+   "input": {
+    "end": 45,
+    "path": "collectpro/services/dashboard.py",
+    "start": 22
+   },
+   "output_summary": "{\"lines\": [{\"sha\": \"019f537b0900c1d48a866f39b6b4dc044f67de10\", \"short\": \"019f537b\", \"line\": 22, \"author\": \"Neha Joshi\", \"author_time\": 1758548100, \"summary\": \"refactor(dashboard): simplify daily aggregation query\", \"text\": \"    \\\"\\\"\\\"Sum of settled payments for the day, and how many there were.\\\"\\\"\\\"\"}, {\"sha\": \"019f537b0900c1d48a866f39b6b4dc044f67de10\", \"short\": \"019f537b\", \"line\": 23, \"author\": \"Neha Joshi\", \"author_time\": 1758548100, \"summary\": \"refactor(dashboard): simplify daily aggregation",
+   "created_at": "2026-12-13 14:09:52.898536+00:00"
+  },
+  {
+   "tool_name": "classify",
+   "status": "ok",
+   "input": {
+    "label": "bug",
+    "rationale": "API shows 1,442,300; SQL by IST day gives 1,678,150 and by UTC day matches the dashboard; the code compares created_at.date() (UTC) with the IST day.",
+    "confidence": 0.85,
+    "alternatives": [
+     {
+      "label": "config_ops",
+      "confidence": 0.05,
+      "would_flip_if": "a timezone setting existed"
+     }
+    ],
+    "evidence_ids": [],
+    "requester_explanation": null
+   },
+   "output_summary": "{\"version\": 2, \"label\": \"bug\", \"changed\": false, \"message_id\": null}",
+   "created_at": "2026-12-13 14:09:52.982102+00:00"
+  },
+  {
+   "tool_name": "add_hypothesis",
+   "status": "ok",
+   "input": {
+    "statement": "collected_for_day buckets by the UTC date; payments 00:00–05:30 IST land on the previous day (30 Nov loses its early NACH batch)",
+    "confidence": 0.75
+   },
+   "output_summary": "{\"hypothesis_id\": \"cb528ada-4d52-4a7b-ad83-56333662413f\"}",
+   "created_at": "2026-12-13 14:09:52.984293+00:00"
+  },
+  {
+   "tool_name": "post_message",
+   "status": "ok",
+   "input": {
+    "text": "Next step: I'll start a fix attempt with a failing repro test for 30 Nov, because the evidence points at the code (UTC vs IST day) and nothing configurable controls it."
+   },
+   "output_summary": "{\"message_id\": \"e3b5dde8-dee0-46a2-a4ad-d68a746c778d\"}",
+   "created_at": "2026-12-13 14:09:52.984463+00:00"
+  }
+ ],
+ "messages": [
+  {
+   "author_type": "user",
+   "body": "The collection dashboard is showing incorrect numbers.",
+   "meta": {}
+  },
+  {
+   "author_type": "agent",
+   "body": "My current read: this looks like a defect (the system is not doing what it is supposed to do) (confidence 50%). Why: Numbers on an existing screen look wrong, but 'incorrect' could also be a misread definition or a config issue.",
+   "meta": {
+    "kind": "classification",
+    "version": 1
+   }
+  },
+  {
+   "author_type": "agent",
+   "body": "To pin this down I need a concrete example — \"incorrect\" compared with what?\n\n1. Which number on the dashboard looks wrong?\n   _Why I'm asking: The dashboard has several KPIs with different logic._\n\n2. Can you give one date with the value shown and the value you expected?\n   _Why I'm asking: I need a concrete case to reproduce._\n\n3. Where does the expected value come from?\n   _Why I'm asking: \"Incorrect\" needs a source of truth to compare with._",
+   "meta": {
+    "kind": "questions",
+    "to_user_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
+    "question_ids": [
+     "b8239842-6b45-4705-9351-db5b277ad669",
+     "859a8c1a-8f3c-43b3-a5a7-cf506044c828",
+     "3ed9aa5f-39c6-43f4-96f2-8c34b25ec947"
+    ]
+   }
+  },
+  {
+   "author_type": "user",
+   "body": "\"Collected today\" on the collections dashboard. PTP count and recovery % look fine to me. \"Collected today\" for 30 Nov 2026 shows ₹14,42,300 (115 payments) but our bank settlement for 30 Nov shows ₹16,78,150 — about ₹2.36 lakh missing. The bank settlement report finance sends every morning — it matches our ledger export.",
+   "meta": {}
+  },
+  {
+   "author_type": "agent",
+   "body": "Next step: I'll start a fix attempt with a failing repro test for 30 Nov, because the evidence points at the code (UTC vs IST day) and nothing configurable controls it.",
+   "meta": {
+    "kind": "progress"
+   }
+  },
+  {
+   "author_type": "agent",
+   "body": "Investigation done; fix attempt next.",
+   "meta": {
+    "job_id": "bfad8708-d642-4ea9-8af2-e8b5cf0a31e6",
+    "stop_reason": "end_turn"
+   }
+  }
+ ],
+ "tickets": [],
+ "llm": [],
+ "prd": []
+}

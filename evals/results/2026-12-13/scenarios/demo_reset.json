@@ -1,0 +1,59 @@
+{
+ "epoch": 11,
+ "closed_cases": [],
+ "approvals_cancelled": 0,
+ "follow_ups_cancelled": 0,
+ "jobs_cancelled": 0,
+ "config": [
+  {
+   "key": "calling_policy.window_end",
+   "scope": "team:West-2",
+   "value": "18:00",
+   "ok": true,
+   "old_value": "18:00",
+   "error": null
+  },
+  {
+   "key": "calling_policy.window_start",
+   "scope": "team:West-2",
+   "value": "08:00",
+   "ok": true,
+   "old_value": "08:00",
+   "error": null
+  },
+  {
+   "key": "calling_policy.window_end",
+   "scope": "team:North",
+   "value": "19:00",
+   "ok": true,
+   "old_value": "19:00",
+   "error": null
+  },
+  {
+   "key": "calling_policy.window_start",
+   "scope": "team:North",
+   "value": "08:00",
+   "ok": true,
+   "old_value": "08:00",
+   "error": null
+  },
+  {
+   "key": "messaging.default_template",
+   "scope": "global",
+   "value": "payment_reminder_v3",
+   "ok": true,
+   "old_value": "payment_reminder_v3",
+   "error": null
+  }
+ ],
+ "gitea": {
+  "prs_closed": [],
+  "branches_deleted": [],
+  "main": {
+   "baseline": "1d9adf4f879547d44237f58c661986fcda063eec",
+   "main_before": "1d9adf4f879547d44237f58c661986fcda063eec",
+   "restored": false
+  },
+  "errors": []
+ }
+}

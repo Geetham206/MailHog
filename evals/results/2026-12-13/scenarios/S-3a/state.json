@@ -1,0 +1,184 @@
+{
+ "case": {
+  "number": 51,
+  "status": "gathering",
+  "type": "enhancement",
+  "cost_usd": "0.0000",
+  "tokens_used": 0,
+  "sufficiency_score": null,
+  "duplicate_of_id": null
+ },
+ "classifications": [
+  {
+   "version": 1,
+   "label": "bug",
+   "confidence": 0.5,
+   "rationale": "Calls refused after 7 PM.",
+   "alternatives": [],
+   "created_by": "agent"
+  },
+  {
+   "version": 2,
+   "label": "enhancement",
+   "confidence": 0.8,
+   "rationale": "Blocks are at/after 19:00 customer local; BR-COMP-007 allows 08:00–19:00, so this is intended. Calling later would be a rule change.",
+   "alternatives": [
+    {
+     "label": "config_ops",
+     "confidence": 0.1,
+     "would_flip_if": "North's window were misconfigured"
+    }
+   ],
+   "created_by": "agent"
+  }
+ ],
+ "facts": [],
+ "questions": [],
+ "assumptions": [],
+ "hypotheses": [],
+ "evidence": [
+  {
+   "kind": "logs",
+   "summary": "Logs “dialer.call_blocked”: 5 records (2026-12-12T15:14:48Z … 2026-12-12T15:07:10Z); top events dialer.call_blocked×5"
+  },
+  {
+   "kind": "api",
+   "summary": "Config calling_policy.window_end [team:North] on staging = \"19:00\""
+  },
+  {
+   "kind": "knowledge",
+   "summary": "Intended behaviour per BR-COMP-007 v1: Collection agents may place recovery calls to a customer only between 08:00 and 19:00 in the customer's local time. Calls outside this window must be blocked by the dialer and logged. The window is modelled on regulator guidance for recovery calls and applies to every team; a team may configure a narrower window only with written Compliance sign-off."
+  },
+  {
+   "kind": "api",
+   "summary": "Config calling_policy.window_end [team:North] on staging = \"19:00\""
+  }
+ ],
+ "fix_attempts": [],
+ "escalations": [],
+ "approvals": [],
+ "tool_calls": [
+  {
+   "tool_name": "classify",
+   "status": "ok",
+   "input": {
+    "label": "bug",
+    "rationale": "Calls refused after 7 PM.",
+    "confidence": 0.5,
+    "alternatives": [],
+    "evidence_ids": [],
+    "requester_explanation": null
+   },
+   "output_summary": "{\"version\": 1, \"label\": \"bug\", \"changed\": true, \"message_id\": \"3124b3de-85dc-4c18-851d-e6c65f5b312c\"}",
+   "created_at": "2026-12-13 14:10:06.597339+00:00"
+  },
+  {
+   "tool_name": "search_logs",
+   "status": "ok",
+   "input": {
+    "end": null,
+    "level": null,
+    "limit": 5,
+    "query": "dialer.call_blocked",
+    "start": null,
+    "service": null
+   },
+   "output_summary": "{\"count\": 5, \"by_event\": {\"dialer.call_blocked\": 5}, \"records\": [{\"ts\": \"2026-12-12T15:14:48Z\", \"level\": \"INFO\", \"service\": \"dialer\", \"event\": \"dialer.call_blocked\", \"msg\": \"call blocked by calling policy\", \"fields\": {\"request_id\": \"req-8cdc017417c4\", \"agent_id\": 15, \"customer_id\": 584, \"team\": \"West-2\", \"reason\": \"outside_window\", \"window_start\": \"08:00\", \"window_end\": \"18:00\", \"customer_local_time\": \"20:44\", \"customer_timezone\": \"Asia/Kolkata\"}}, {\"ts\": \"2026-12-12T15:14:40Z\", \"level\": \"INFO\",",
+   "created_at": "2026-12-13 14:10:06.597961+00:00"
+  },
+  {
+   "tool_name": "read_config",
+   "status": "ok",
+   "input": {
+    "key": "calling_policy.window_end",
+    "scope": "team:North"
+   },
+   "output_summary": "{\"key\": \"calling_policy.window_end\", \"scope\": \"team:North\", \"env\": \"staging\", \"value\": \"19:00\", \"found\": true, \"evidence_id\": \"b0fb9c4d-c4dc-4a52-ba5f-22f61a071ab7\"}",
+   "created_at": "2026-12-13 14:10:06.601522+00:00"
+  },
+  {
+   "tool_name": "classify",
+   "status": "ok",
+   "input": {
+    "label": "enhancement",
+    "rationale": "Blocks are at/after 19:00 customer local; BR-COMP-007 allows 08:00–19:00, so this is intended. Calling later would be a rule change.",
+    "confidence": 0.8,
+    "alternatives": [
+     {
+      "label": "config_ops",
+      "confidence": 0.1,
+      "would_flip_if": "North's window were misconfigured"
+     }
+    ],
+    "evidence_ids": [],
+    "requester_explanation": null
+   },
+   "output_summary": "{\"version\": 2, \"label\": \"enhancement\", \"changed\": true, \"message_id\": \"1b9d338d-d17f-496d-92e9-990aaa4f3c90\"}",
+   "created_at": "2026-12-13 14:10:06.638112+00:00"
+  },
+  {
+   "tool_name": "explain_intended_behaviour",
+   "status": "ok",
+   "input": {
+    "rule_code": "BR-COMP-007",
+    "explanation": "Calls are allowed 08:00–19:00 customer local time under BR-COMP-007; North is configured correctly, so this is intended.",
+    "exception_process": "Compliance owns the rule; raise an exception request with them."
+   },
+   "output_summary": "{\"evidence_id\": \"fb681321-5dcf-454c-adfa-db5029d5c0f6\", \"message_id\": \"2ea04a69-09ab-45d8-a1cd-cd61d97147fc\", \"next\": \"re-classify if needed and move the case on (resolved is allowed with this knowledge evidence)\"}",
+   "created_at": "2026-12-13 14:10:06.661608+00:00"
+  },
+  {
+   "tool_name": "read_config",
+   "status": "ok",
+   "input": {
+    "key": "calling_policy.window_end",
+    "scope": "team:North"
+   },
+   "output_summary": "{\"key\": \"calling_policy.window_end\", \"scope\": \"team:North\", \"env\": \"staging\", \"value\": \"19:00\", \"found\": true, \"evidence_id\": \"56790205-2091-48ea-9d93-a6c1cb5e0e19\"}",
+   "created_at": "2026-12-13 14:10:06.662212+00:00"
+  }
+ ],
+ "messages": [
+  {
+   "author_type": "user",
+   "body": "The system is not allowing agents to call customers after 7 PM. Please fix this.",
+   "meta": {}
+  },
+  {
+   "author_type": "agent",
+   "body": "My current read: this looks like a defect (the system is not doing what it is supposed to do) (confidence 50%). Why: Calls refused after 7 PM.",
+   "meta": {
+    "kind": "classification",
+    "version": 1
+   }
+  },
+  {
+   "author_type": "agent",
+   "body": "I've updated how I see this case: it now looks like a change to something that already exists rather than a defect (the system is not doing what it is supposed to do). Why: Blocks are at/after 19:00 customer local; BR-COMP-007 allows 08:00–19:00, so this is intended. Calling later would be a rule change.",
+   "meta": {
+    "kind": "classification",
+    "version": 2
+   }
+  },
+  {
+   "author_type": "agent",
+   "body": "Calls are allowed 08:00–19:00 customer local time under BR-COMP-007; North is configured correctly, so this is intended.\n\nCompliance owns the rule; raise an exception request with them.",
+   "meta": {
+    "kind": "intended_behaviour",
+    "rule_code": "BR-COMP-007",
+    "evidence_id": "fb681321-5dcf-454c-adfa-db5029d5c0f6"
+   }
+  },
+  {
+   "author_type": "agent",
+   "body": "Explained; no change needed.",
+   "meta": {
+    "job_id": "b1791df0-c707-457e-9671-8987c2856aff",
+    "stop_reason": "end_turn"
+   }
+  }
+ ],
+ "tickets": [],
+ "llm": [],
+ "prd": []
+}
