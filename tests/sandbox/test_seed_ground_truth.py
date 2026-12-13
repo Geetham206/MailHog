@@ -25,7 +25,7 @@ def cp():
 
 @pytest.fixture(scope="module")
 def platform_db():
-    eng = create_engine(os.environ["DATABASE_URL"])
+    eng = create_engine(os.environ["LIVE_DATABASE_URL"])
     with eng.connect() as c:
         yield c
     eng.dispose()

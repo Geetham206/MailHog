@@ -11,6 +11,12 @@ from pathlib import Path
 
 import pytest
 
+# Point the platform code at the isolated test DB before anything imports resolve.core.db.
+# The live DB stays reachable as LIVE_DATABASE_URL (Layer 1 checks the live knowledge base).
+os.environ.setdefault("LIVE_DATABASE_URL", os.environ.get("DATABASE_URL", ""))
+if os.environ.get("TEST_DATABASE_URL") and os.environ.get("USE_LIVE_DB") != "1":
+    os.environ["DATABASE_URL"] = os.environ["TEST_DATABASE_URL"]
+
 REPO = Path(os.environ.get("REPO_ROOT", "/src"))
 
 
