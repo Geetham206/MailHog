@@ -42,3 +42,7 @@ tools:      # tool_name: {tier: ...} — every session registers its tools here
   set_sufficiency: {tier: case_write}
   post_message: {tier: notify}
   set_case_status: {tier: case_write}
+  # --- Session 2: classification & duplicates
+  classify: {tier: case_write}
+  find_similar_cases: {tier: read}
+  link_duplicate: {tier: case_write}
