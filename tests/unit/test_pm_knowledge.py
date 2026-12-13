@@ -227,3 +227,32 @@ def test_upsert_is_idempotent_by_source(db):
 def test_kinds_filter(db):
     hits = ksearch.search(db, "calling hours compliance", kinds=["business_rule"])
     assert hits and all(h.kind == "business_rule" for h in hits)
+
+
+# ------------------------------------------------------------------ TF-7: concurrent PRD writers
+def test_new_version_rereads_prd_after_lock(db, make_case):
+    """Regression (TF-7): two add_alternative calls in one tool batch each loaded the PRD, then wrote version
+    current+1 from a stale identity-map copy → UniqueViolation on (prd_id, version). The writer must re-read the
+    PRD after taking the PRD lock."""
+    from resolve.core.db import SessionLocal
+    from resolve.core.models import Prd
+    case = make_case(status="prd_drafting", text="Field teams need an export.")
+    p = prdmod.create_prd(db, case.id, "Export")
+    db.commit()
+    stale = SessionLocal()
+    try:
+        cached = stale.get(Prd, p.id)                         # session A caches current_version = 1
+        assert cached.current_version == 1
+        other = SessionLocal()
+        try:
+            prdmod.new_version(other, p.id, {"problem": "Agents lose network."}, "writer B")
+            other.commit()                                    # B commits version 2
+        finally:
+            other.close()
+        v = prdmod.new_version(stale, p.id, {"alternatives": [{"option": "Offline app", "pros": [], "cons": [],
+                                                                "why_not": "slow"}]}, "writer A")
+        stale.commit()
+        assert v.version == 3
+        assert stale.get(Prd, p.id).current_version == 3
+    finally:
+        stale.close()

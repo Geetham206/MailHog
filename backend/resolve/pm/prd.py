@@ -344,7 +344,11 @@ def new_version(db: Session, prd_id: UUID, patch: dict, change_reason: str, auth
     `allow_codes` is used only by conflict resolution: the decision that was just agreed through the
     approved resolution may reshape the content it covers in the same step."""
     _lock_prd(db, prd_id)
-    prd = db.get(Prd, prd_id)
+    # Re-read after the lock: the caller's session may hold this row from before another writer committed,
+    # and a stale current_version would collide on (prd_id, version) (TF-7). Flush first so the caller's own
+    # pending changes (e.g. approved_version) are kept, not overwritten by the re-read.
+    db.flush()
+    prd = db.get(Prd, prd_id, populate_existing=True)
     if prd is None:
         raise PrdError("PRD not found")
     if prd.status == PrdStatus.superseded.value:
@@ -378,6 +382,8 @@ def rerender_current(db: Session, prd: Prd, change_reason: str, *, author_type: 
                      author_id: UUID | None = None) -> PrdVersion:
     """New version with unchanged content (e.g. the decision log or a contested banner changed)."""
     _lock_prd(db, prd.id)
+    db.flush()
+    db.refresh(prd)   # see new_version (TF-7)
     content = current_content(db, prd)
     version = prd.current_version + 1
     row = PrdVersion(prd_id=prd.id, version=version, content=content,
