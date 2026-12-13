@@ -3,7 +3,10 @@ import { ApiError } from "../api/client";
 import { humanize } from "../lib/format";
 
 export function cx(...c: (string | false | null | undefined)[]): string {
-  return c.filter(Boolean).join(" ");
+  const tokens = c.filter(Boolean).join(" ").split(/\s+/).filter(Boolean);
+  // An explicit width (w-44, w-36, …) overrides the w-full baked into inputCls.
+  const hasWidth = tokens.some((t) => /^w-(?!full$)/.test(t));
+  return (hasWidth ? tokens.filter((t) => t !== "w-full") : tokens).join(" ");
 }
 
 type Tone = "slate" | "blue" | "green" | "amber" | "red" | "violet" | "teal";
