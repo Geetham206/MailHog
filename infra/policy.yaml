@@ -77,4 +77,21 @@ tools:      # tool_name: {tier: ...} — every session registers its tools here
   run_runbook_action: {tier: approval_required}
   explain_intended_behaviour: {tier: case_write}
   escalate: {tier: case_write}
-  # Session 3 adds: pm, tickets, followup, learning tools
+  # --- Session 3: product management (PRD, decisions, conflicts, approval, tickets)
+  start_prd: {tier: case_write}
+  get_prd: {tier: read}
+  update_prd_sections: {tier: case_write}
+  record_discovery: {tier: case_write}
+  query_metrics_for_discovery: {tier: read}
+  add_alternative: {tier: case_write}
+  add_edge_case: {tier: case_write}
+  add_prd_open_question: {tier: case_write}
+  propose_decision: {tier: case_write}
+  mark_decision_agreed: {tier: approval_required}
+  check_statement_against_decisions: {tier: case_write}
+  raise_conflict: {tier: case_write}
+  propose_conflict_options: {tier: case_write}
+  propose_decision_change: {tier: case_write}       # requests a conflict_resolution approval itself
+  request_prd_approval: {tier: case_write}          # requests a prd_version approval itself
+  generate_tickets: {tier: ticket_write}
+  # Session 3 adds below: tickets, followup, learning tools

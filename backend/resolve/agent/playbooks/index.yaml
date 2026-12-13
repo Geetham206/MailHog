@@ -11,11 +11,17 @@ by_type:
   bug: [bug.md, escalation.md]
   config_ops: [config_ops.md, bug.md]
   duplicate: [duplicate.md]
-  feature: []        # Session 3 adds product.md
-  enhancement: []    # Session 3 adds product.md
+  feature: [product.md]        # Session 3
+  enhancement: [product.md]    # Session 3
 by_status:
   investigating: [bug.md]
   fixing: [bug.md]
   awaiting_approval: [config_ops.md]
   escalated: [escalation.md]
-  # Session 3 adds ownership.md for in_delivery / validating / resolved / reopened
+  prd_drafting: [product.md]   # Session 3
+  prd_review: [product.md]     # Session 3
+  # Session 3: ownership after handoff
+  in_delivery: [ownership.md]
+  validating: [ownership.md]
+  resolved: [ownership.md]
+  reopened: [ownership.md]
