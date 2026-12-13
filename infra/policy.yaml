@@ -65,3 +65,10 @@ tools:      # tool_name: {tier: ...} — every session registers its tools here
   git_log: {tier: read}
   git_blame: {tier: read}
   git_show: {tier: read}
+  # --- Session 2: reproduce, fix, deliver (worktree + isolated test container; PRs never merged)
+  start_fix_attempt: {tier: sandbox_write}
+  write_repro_test: {tier: sandbox_write}
+  write_file: {tier: sandbox_write}
+  run_tests: {tier: sandbox_write}
+  record_attempt_analysis: {tier: case_write}
+  open_pull_request: {tier: repo_write}
