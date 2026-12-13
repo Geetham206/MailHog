@@ -94,4 +94,14 @@ tools:      # tool_name: {tier: ...} — every session registers its tools here
   propose_decision_change: {tier: case_write}       # requests a conflict_resolution approval itself
   request_prd_approval: {tier: case_write}          # requests a prd_version approval itself
   generate_tickets: {tier: ticket_write}
-  # Session 3 adds below: tickets, followup, learning tools
+  # --- Session 3: ownership (tickets, follow-ups, validation)
+  get_ticket_status: {tier: read}
+  update_ticket: {tier: ticket_write}
+  link_tickets: {tier: ticket_write}
+  schedule_follow_up: {tier: case_write}
+  notify: {tier: notify}
+  post_progress_update: {tier: notify}
+  request_validation: {tier: case_write}
+  reopen_case: {tier: case_write}
+  record_requester_confirmation: {tier: case_write}
+  # Session 3 adds below: learning tools
