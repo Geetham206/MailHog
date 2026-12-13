@@ -53,6 +53,9 @@ class Settings(BaseSettings):
     gitea_bot_user: str = "resolve-bot"
     gitea_bot_password: str = "resolve-bot-dev-pass"
 
+    # --- S2 operational extras (additive) ---
+    public_web_url: str = "http://localhost:8080"  # used for case links in PR bodies / reports
+
     @field_validator("*", mode="before")
     @classmethod
     def _strip_inline_comment(cls, v):
