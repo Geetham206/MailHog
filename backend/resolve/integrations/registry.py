@@ -35,16 +35,23 @@ class Adapters:
 
 @lru_cache(maxsize=1)
 def get_adapters() -> Adapters:
+    from resolve.integrations.code_repo import GitCodeRepoAdapter
     from resolve.integrations.collectpro_api import CollectProApiAdapter
     from resolve.integrations.collectpro_config import CollectProConfigAdapter
     from resolve.integrations.collectpro_logs import CollectProLogsAdapter
     from resolve.integrations.collectpro_sql import CollectProSqlAdapter
+    from resolve.integrations.git_host import GiteaGitHost
+    from resolve.integrations.test_runner import DockerTestRunner
+    from resolve.integrations.workspace import GitWorkspaceAdapter
 
     return Adapters(
         logs=CollectProLogsAdapter(),
         app_api=CollectProApiAdapter(),
         sql=CollectProSqlAdapter(),
         config=CollectProConfigAdapter(),
-        # S2: code_repo=..., workspace=..., test_runner=..., git_host=...
+        code_repo=GitCodeRepoAdapter(),  # S2
+        workspace=GitWorkspaceAdapter(),  # S2
+        test_runner=DockerTestRunner(),  # S2
+        git_host=GiteaGitHost(),  # S2
         # S3: tracker=..., notifier=...
     )
