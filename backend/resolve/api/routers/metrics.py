@@ -117,7 +117,7 @@ def _f(v: Any) -> float | None:
 def get_metrics(
     from_: datetime | None = Query(default=None, alias="from"),
     to: datetime | None = Query(default=None),
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db, scope="function"),
     _user: User = Depends(require("metrics.read")),
 ) -> MetricsOut:
     now = datetime.now(UTC)

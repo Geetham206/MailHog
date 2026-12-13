@@ -88,7 +88,7 @@ def _decisions(db: Session, prd_id: UUID) -> list[Decision]:
 
 
 @router.get("/cases/{case_id}/prd")
-def get_case_prd(case_id: UUID, db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict:
+def get_case_prd(case_id: UUID, db: Session = Depends(get_db, scope="function"), user: User = Depends(current_user)) -> dict:
     case = get_case_or_404(db, case_id, user)
     p = prdmod.prd_for_case(db, case.id)
     if p is None:
@@ -97,14 +97,14 @@ def get_case_prd(case_id: UUID, db: Session = Depends(get_db), user: User = Depe
 
 
 @router.get("/prds/{prd_id}/versions")
-def list_versions(prd_id: UUID, db: Session = Depends(get_db), user: User = Depends(current_user)) -> list[dict]:
+def list_versions(prd_id: UUID, db: Session = Depends(get_db, scope="function"), user: User = Depends(current_user)) -> list[dict]:
     p = _prd_or_404(db, prd_id, user)
     rows = db.execute(select(PrdVersion).where(PrdVersion.prd_id == p.id).order_by(PrdVersion.version)).scalars()
     return [_version_out(v, full=False) for v in rows]
 
 
 @router.get("/prds/{prd_id}/versions/{version}")
-def get_version(prd_id: UUID, version: int, db: Session = Depends(get_db),
+def get_version(prd_id: UUID, version: int, db: Session = Depends(get_db, scope="function"),
                 user: User = Depends(current_user)) -> dict:
     p = _prd_or_404(db, prd_id, user)
     v = prdmod.get_version(db, p.id, version)
@@ -114,7 +114,7 @@ def get_version(prd_id: UUID, version: int, db: Session = Depends(get_db),
 
 
 @router.get("/prds/{prd_id}/diff")
-def diff(prd_id: UUID, from_: int = Query(alias="from"), to: int = Query(), db: Session = Depends(get_db),
+def diff(prd_id: UUID, from_: int = Query(alias="from"), to: int = Query(), db: Session = Depends(get_db, scope="function"),
          user: User = Depends(current_user)) -> dict:
     p = _prd_or_404(db, prd_id, user)
     try:
@@ -124,7 +124,7 @@ def diff(prd_id: UUID, from_: int = Query(alias="from"), to: int = Query(), db: 
 
 
 @router.patch("/prds/{prd_id}/sections/{section}")
-def patch_section(prd_id: UUID, section: str, body: SectionPatchIn, db: Session = Depends(get_db),
+def patch_section(prd_id: UUID, section: str, body: SectionPatchIn, db: Session = Depends(get_db, scope="function"),
                   user: User = Depends(require("prd.edit"))):
     p = _prd_or_404(db, prd_id, user)
     if section not in prdmod.EMPTY_CONTENT:
@@ -175,20 +175,20 @@ def patch_section(prd_id: UUID, section: str, body: SectionPatchIn, db: Session 
 
 
 @router.get("/prds/{prd_id}/decisions")
-def list_decisions(prd_id: UUID, db: Session = Depends(get_db), user: User = Depends(current_user)) -> list[dict]:
+def list_decisions(prd_id: UUID, db: Session = Depends(get_db, scope="function"), user: User = Depends(current_user)) -> list[dict]:
     p = _prd_or_404(db, prd_id, user)
     return [decisions.decision_dict(db, d) for d in _decisions(db, p.id)]
 
 
 @router.get("/prds/{prd_id}/conflicts")
-def list_conflicts(prd_id: UUID, db: Session = Depends(get_db), user: User = Depends(current_user)) -> list[dict]:
+def list_conflicts(prd_id: UUID, db: Session = Depends(get_db, scope="function"), user: User = Depends(current_user)) -> list[dict]:
     p = _prd_or_404(db, prd_id, user)
     rows = db.execute(select(Conflict).where(Conflict.prd_id == p.id).order_by(Conflict.created_at)).scalars()
     return [conflicts.conflict_dict(db, c) for c in rows]
 
 
 @router.post("/conflicts/{conflict_id}/resolve")
-def resolve_conflict(conflict_id: UUID, body: ResolveConflictIn, db: Session = Depends(get_db),
+def resolve_conflict(conflict_id: UUID, body: ResolveConflictIn, db: Session = Depends(get_db, scope="function"),
                      user: User = Depends(require("conflict.resolve"))) -> dict:
     c = db.get(Conflict, conflict_id)
     if c is None:
@@ -203,7 +203,7 @@ def resolve_conflict(conflict_id: UUID, body: ResolveConflictIn, db: Session = D
 
 
 @router.get("/prds/{prd_id}/comments")
-def list_comments(prd_id: UUID, version: int | None = None, db: Session = Depends(get_db),
+def list_comments(prd_id: UUID, version: int | None = None, db: Session = Depends(get_db, scope="function"),
                   user: User = Depends(current_user)) -> list[dict]:
     p = _prd_or_404(db, prd_id, user)
     q = select(PrdComment).where(PrdComment.prd_id == p.id)
@@ -215,7 +215,7 @@ def list_comments(prd_id: UUID, version: int | None = None, db: Session = Depend
 
 
 @router.post("/prds/{prd_id}/comments", status_code=status.HTTP_201_CREATED)
-def add_comment(prd_id: UUID, body: CommentIn, db: Session = Depends(get_db),
+def add_comment(prd_id: UUID, body: CommentIn, db: Session = Depends(get_db, scope="function"),
                 user: User = Depends(current_user)) -> dict:
     p = _prd_or_404(db, prd_id, user)
     if body.section not in prdmod.EMPTY_CONTENT and body.section != "decision_log":

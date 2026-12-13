@@ -24,7 +24,7 @@ def _out(n: Notification) -> dict:
 
 @router.get("/notifications")
 def list_notifications(unread: bool = False, channel: str = "in_app", limit: int = Query(default=100, le=500),
-                       db: Session = Depends(get_db), user: User = Depends(current_user)) -> list[dict]:
+                       db: Session = Depends(get_db, scope="function"), user: User = Depends(current_user)) -> list[dict]:
     q = select(Notification).where(Notification.user_id == user.id)
     if channel:
         q = q.where(Notification.channel == channel)
@@ -34,7 +34,7 @@ def list_notifications(unread: bool = False, channel: str = "in_app", limit: int
 
 
 @router.post("/notifications/{notification_id}/read")
-def mark_read(notification_id: UUID, db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict:
+def mark_read(notification_id: UUID, db: Session = Depends(get_db, scope="function"), user: User = Depends(current_user)) -> dict:
     n = db.get(Notification, notification_id)
     if n is None or n.user_id != user.id:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "notification not found")

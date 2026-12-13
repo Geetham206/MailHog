@@ -24,14 +24,14 @@ class ConfirmIn(BaseModel):
 
 
 @router.get("/cases/{case_id}/follow-ups")
-def list_follow_ups(case_id: UUID, db: Session = Depends(get_db), user: User = Depends(current_user)) -> list[dict]:
+def list_follow_ups(case_id: UUID, db: Session = Depends(get_db, scope="function"), user: User = Depends(current_user)) -> list[dict]:
     case = get_case_or_404(db, case_id, user)
     rows = db.execute(select(FollowUp).where(FollowUp.case_id == case.id).order_by(FollowUp.created_at)).scalars()
     return [followups.follow_up_dict(db, f) for f in rows]
 
 
 @router.get("/cases/{case_id}/validations")
-def list_validations(case_id: UUID, db: Session = Depends(get_db), user: User = Depends(current_user)) -> list[dict]:
+def list_validations(case_id: UUID, db: Session = Depends(get_db, scope="function"), user: User = Depends(current_user)) -> list[dict]:
     case = get_case_or_404(db, case_id, user)
     rows = db.execute(select(Validation).where(Validation.case_id == case.id).order_by(Validation.created_at)).scalars()
     return [{"id": str(v.id), "kind": v.kind, "result": v.result, "details": v.details,
@@ -39,7 +39,7 @@ def list_validations(case_id: UUID, db: Session = Depends(get_db), user: User = 
 
 
 @router.post("/cases/{case_id}/confirm-resolution")
-def confirm_resolution(case_id: UUID, body: ConfirmIn, db: Session = Depends(get_db),
+def confirm_resolution(case_id: UUID, body: ConfirmIn, db: Session = Depends(get_db, scope="function"),
                        user: User = Depends(current_user)) -> dict:
     case = get_case_or_404(db, case_id, user)
     if user.id != case.requester_id and user.role != Role.admin.value:

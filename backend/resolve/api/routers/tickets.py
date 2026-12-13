@@ -32,7 +32,7 @@ class TicketPatchIn(BaseModel):
 
 @router.get("/tickets")
 def list_tickets(case_id: UUID | None = None, status_: str | None = Query(default=None, alias="status"),
-                 limit: int = Query(default=500, le=2000), db: Session = Depends(get_db),
+                 limit: int = Query(default=500, le=2000), db: Session = Depends(get_db, scope="function"),
                  user: User = Depends(current_user)) -> list[dict]:
     q = select(Ticket)
     if case_id:
@@ -64,12 +64,12 @@ def _ticket_or_404(db: Session, ticket_id: str, user: User) -> Ticket:
 
 
 @router.get("/tickets/{ticket_id}")
-def get_ticket(ticket_id: str, db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict:
+def get_ticket(ticket_id: str, db: Session = Depends(get_db, scope="function"), user: User = Depends(current_user)) -> dict:
     return ticket_dict(_ticket_or_404(db, ticket_id, user), db)
 
 
 @router.patch("/tickets/{ticket_id}")
-def patch_ticket(ticket_id: str, body: TicketPatchIn, db: Session = Depends(get_db),
+def patch_ticket(ticket_id: str, body: TicketPatchIn, db: Session = Depends(get_db, scope="function"),
                  user: User = Depends(require("ticket.write"))) -> dict:
     t = _ticket_or_404(db, ticket_id, user)
     fields: dict = {}

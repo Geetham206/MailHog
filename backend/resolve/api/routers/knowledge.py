@@ -24,7 +24,7 @@ def list_knowledge(
     q: str | None = None,
     as_of: date | None = None,
     k: int = Query(default=20, le=100),
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db, scope="function"),
     _user: User = Depends(current_user),
 ) -> list[KnowledgeItemOut]:
     from resolve.knowledge.search import is_stale, search
@@ -50,7 +50,7 @@ def list_knowledge(
 async def upload_knowledge(
     request: Request,
     file: UploadFile | None = File(default=None),
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db, scope="function"),
     user: User = Depends(require("knowledge.write")),
 ) -> KnowledgeUploadOut:
     """Accepts either multipart (`file`, a .md with YAML front-matter) or JSON {markdown, source}."""
@@ -77,7 +77,7 @@ async def upload_knowledge(
 
 @router.get("/business-rules", response_model=list[BusinessRuleOut])
 def list_business_rules(
-    domain: str | None = None, db: Session = Depends(get_db), _user: User = Depends(current_user)
+    domain: str | None = None, db: Session = Depends(get_db, scope="function"), _user: User = Depends(current_user)
 ) -> list[BusinessRuleOut]:
     stmt = select(BusinessRule)
     if domain:

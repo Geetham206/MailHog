@@ -16,7 +16,7 @@ router = APIRouter(tags=["understanding"])
 
 
 @router.get("/cases/{case_id}/understanding", response_model=UnderstandingOut)
-def get_understanding(case_id: UUID, db: Session = Depends(get_db), user: User = Depends(current_user)):
+def get_understanding(case_id: UUID, db: Session = Depends(get_db, scope="function"), user: User = Depends(current_user)):
     case = get_case_or_404(db, case_id, user)
     facts = db.execute(select(Fact).where(Fact.case_id == case.id).order_by(Fact.created_at)).scalars().all()
     qs = db.execute(select(OpenQuestion).where(OpenQuestion.case_id == case.id)

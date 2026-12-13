@@ -22,7 +22,7 @@ router = APIRouter(tags=["investigation"])
 
 
 @router.get("/cases/{case_id}/investigation", response_model=InvestigationOut)
-def get_investigation(case_id: UUID, db: Session = Depends(get_db), user: User = Depends(current_user)):
+def get_investigation(case_id: UUID, db: Session = Depends(get_db, scope="function"), user: User = Depends(current_user)):
     case = get_case_or_404(db, case_id, user)
     hyps = db.execute(select(Hypothesis).where(Hypothesis.case_id == case.id)
                       .order_by(Hypothesis.created_at)).scalars().all()

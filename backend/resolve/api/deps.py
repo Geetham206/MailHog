@@ -18,6 +18,9 @@ bearer = HTTPBearer(auto_error=False)
 
 
 def get_db() -> Iterator[Session]:
+    """Request DB session. Always used as ``Depends(get_db, scope="function")`` so the commit happens
+    before the response is sent: with the default ``request`` scope FastAPI runs the teardown after the
+    response, and a client could read its own write before it was committed (TF-2)."""
     db = SessionLocal()
     try:
         yield db
@@ -44,7 +47,7 @@ def user_from_token(db: Session, token: str | None) -> User:
 
 
 def current_user(
-    creds: HTTPAuthorizationCredentials | None = Depends(bearer), db: Session = Depends(get_db)
+    creds: HTTPAuthorizationCredentials | None = Depends(bearer), db: Session = Depends(get_db, scope="function")
 ) -> User:
     return user_from_token(db, creds.credentials if creds else None)
 
@@ -53,7 +56,7 @@ def sse_user(
     request: Request,
     token: str | None = Query(default=None),
     creds: HTTPAuthorizationCredentials | None = Depends(bearer),
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db, scope="function"),
 ) -> User:
     """EventSource cannot set headers, so SSE also accepts `?token=`."""
     return user_from_token(db, token or (creds.credentials if creds else None))

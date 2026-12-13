@@ -24,7 +24,7 @@ def list_approvals(
     mine: bool = False,
     case_id: UUID | None = None,
     limit: int = Query(default=200, le=1000),
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db, scope="function"),
     user: User = Depends(current_user),
 ) -> list[ApprovalOut]:
     stmt = select(Approval)
@@ -51,7 +51,7 @@ def list_approvals(
 def decide(
     approval_id: UUID,
     body: DecisionIn,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db, scope="function"),
     user: User = Depends(require("approval.decide")),
 ) -> DecisionOut:
     try:

@@ -37,7 +37,7 @@ def make_title(text: str) -> str:
 
 @router.post("/cases", response_model=CaseOut, status_code=status.HTTP_201_CREATED)
 def create_case(
-    body: CaseCreateIn, db: Session = Depends(get_db), user: User = Depends(require("case.create"))
+    body: CaseCreateIn, db: Session = Depends(get_db, scope="function"), user: User = Depends(require("case.create"))
 ) -> CaseOut:
     case = Case(
         title=make_title(body.text),
@@ -80,7 +80,7 @@ def list_cases(
     type_: str | None = Query(default=None, alias="type"),
     scope: Literal["mine", "team", "all"] = "mine",
     limit: int = Query(default=100, le=500),
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db, scope="function"),
     user: User = Depends(current_user),
 ) -> list[CaseOut]:
     stmt = select(Case)
@@ -104,13 +104,13 @@ def list_cases(
 
 
 @router.get("/cases/{case_id}", response_model=CaseOut)
-def get_case(case_id: UUID, db: Session = Depends(get_db), user: User = Depends(current_user)) -> CaseOut:
+def get_case(case_id: UUID, db: Session = Depends(get_db, scope="function"), user: User = Depends(current_user)) -> CaseOut:
     return case_out(db, get_case_or_404(db, case_id, user))
 
 
 @router.post("/cases/{case_id}/watchers", response_model=WatcherOut)
 def add_watcher(
-    case_id: UUID, body: WatcherIn, db: Session = Depends(get_db), user: User = Depends(current_user)
+    case_id: UUID, body: WatcherIn, db: Session = Depends(get_db, scope="function"), user: User = Depends(current_user)
 ) -> WatcherOut:
     case = get_case_or_404(db, case_id, user)
     target = db.get(User, body.user_id)

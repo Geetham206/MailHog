@@ -15,7 +15,7 @@ router = APIRouter(tags=["users"])
 
 
 @router.get("/users", response_model=list[UserOut])
-def list_users(db: Session = Depends(get_db), _user: User = Depends(current_user)) -> list[UserOut]:
+def list_users(db: Session = Depends(get_db, scope="function"), _user: User = Depends(current_user)) -> list[UserOut]:
     rows = db.execute(
         select(User).where(User.role != Role.requester.value, User.is_active.is_(True)).order_by(User.name)
     ).scalars()

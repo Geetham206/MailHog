@@ -27,7 +27,7 @@ class FeedbackIn(BaseModel):
 
 
 @router.post("/feedback", status_code=status.HTTP_201_CREATED)
-def give_feedback(body: FeedbackIn, db: Session = Depends(get_db),
+def give_feedback(body: FeedbackIn, db: Session = Depends(get_db, scope="function"),
                   user: User = Depends(require("feedback.give"))) -> dict:
     if body.case_id:
         get_case_or_404(db, body.case_id, user)

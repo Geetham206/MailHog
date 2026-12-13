@@ -22,7 +22,7 @@ router = APIRouter(tags=["messages"])
 def list_messages(
     case_id: UUID,
     limit: int = Query(default=500, le=2000),
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db, scope="function"),
     user: User = Depends(current_user),
 ) -> list[MessageOut]:
     case = get_case_or_404(db, case_id, user)
@@ -34,7 +34,7 @@ def list_messages(
 
 @router.post("/cases/{case_id}/messages", response_model=MessageOut, status_code=status.HTTP_201_CREATED)
 def post_message(
-    case_id: UUID, body: MessageIn, db: Session = Depends(get_db), user: User = Depends(require("case.message"))
+    case_id: UUID, body: MessageIn, db: Session = Depends(get_db, scope="function"), user: User = Depends(require("case.message"))
 ) -> MessageOut:
     case = get_case_or_404(db, case_id, user)
     msg = Message(case_id=case.id, author_type=AuthorType.user.value, author_id=user.id, body=body.body, meta={})

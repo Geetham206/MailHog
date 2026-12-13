@@ -17,7 +17,7 @@ router = APIRouter(tags=["auth"])
 
 
 @router.post("/auth/login", response_model=LoginOut)
-def login(body: LoginIn, db: Session = Depends(get_db)) -> LoginOut:
+def login(body: LoginIn, db: Session = Depends(get_db, scope="function")) -> LoginOut:
     user = db.execute(select(User).where(func.lower(User.email) == body.email.strip().lower())).scalar_one_or_none()
     if user is None or not user.is_active or not verify_password(body.password, user.password_hash):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid email or password")

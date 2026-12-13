@@ -23,7 +23,7 @@ router = APIRouter(tags=["classification"])
 
 
 @router.get("/cases/{case_id}/classifications", response_model=list[ClassificationOut])
-def list_classifications(case_id: UUID, db: Session = Depends(get_db), user: User = Depends(current_user)):
+def list_classifications(case_id: UUID, db: Session = Depends(get_db, scope="function"), user: User = Depends(current_user)):
     case = get_case_or_404(db, case_id, user)
     rows = db.execute(select(Classification).where(Classification.case_id == case.id)
                       .order_by(Classification.version)).scalars().all()
@@ -32,7 +32,7 @@ def list_classifications(case_id: UUID, db: Session = Depends(get_db), user: Use
 
 @router.post("/cases/{case_id}/classifications/override", response_model=ClassificationOut,
              status_code=status.HTTP_201_CREATED)
-def override_classification(case_id: UUID, body: OverrideIn, db: Session = Depends(get_db),
+def override_classification(case_id: UUID, body: OverrideIn, db: Session = Depends(get_db, scope="function"),
                             user: User = Depends(require("classification.override"))):
     case = get_case_or_404(db, case_id, user)
     prev = db.execute(select(Classification).where(Classification.case_id == case.id)

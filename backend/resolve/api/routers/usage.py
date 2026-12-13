@@ -19,7 +19,7 @@ router = APIRouter(tags=["usage"])
 
 @router.get("/cases/{case_id}/tool-calls", response_model=list[ToolCallOut])
 def list_tool_calls(case_id: UUID, limit: int = Query(default=200, le=1000), tool: str | None = None,
-                    db: Session = Depends(get_db), user: User = Depends(current_user)):
+                    db: Session = Depends(get_db, scope="function"), user: User = Depends(current_user)):
     case = get_case_or_404(db, case_id, user)
     stmt = select(ToolCall).where(ToolCall.case_id == case.id)
     if tool:
@@ -29,7 +29,7 @@ def list_tool_calls(case_id: UUID, limit: int = Query(default=200, le=1000), too
 
 
 @router.get("/cases/{case_id}/usage", response_model=UsageOut)
-def get_usage(case_id: UUID, db: Session = Depends(get_db), user: User = Depends(current_user)):
+def get_usage(case_id: UUID, db: Session = Depends(get_db, scope="function"), user: User = Depends(current_user)):
     case = get_case_or_404(db, case_id, user)
     rows = db.execute(
         select(LlmCall.purpose, func.count(), func.coalesce(func.sum(LlmCall.input_tokens), 0),
