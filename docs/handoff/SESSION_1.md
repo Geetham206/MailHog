@@ -1,6 +1,6 @@
 # Session 1 handoff — Foundations, platform core and sandbox
 
-Tag: `session-1-done`. Contract deviations/additions: `docs/CONTRACTS_CHANGELOG.md` (read it — 15 entries).
+Tag: `session-1-done`. Contract deviations/additions: `docs/CONTRACTS_CHANGELOG.md` (read it — 16 entries).
 
 ## How to run
 ```powershell
@@ -24,6 +24,38 @@ business rules + knowledge with embeddings → Gitea bot/token/repo push) → `a
 Bootstrap is idempotent: re-running `docker compose ... up` re-applies migrations (no-op), keeps
 existing users' passwords, upserts knowledge by `source`, reuses a valid Gitea token, and skips the push
 when the repo is not empty. To start from scratch: `docker compose -f infra/docker-compose.yml down -v`.
+
+## Boot check (task 4.13) — 2026-12-13, Docker 29.10 / Compose v5.8, Windows host
+`docker compose -f infra/docker-compose.yml up --build -d` from a clean volume set. **Result: pass**,
+after the three boot fixes listed below.
+
+| Check | Result |
+|---|---|
+| `gitea-init`, `bootstrap` | exit 0 (migrations → 8 users → 6 business rules + 8 docs embedded → Gitea bot, token, repo push) |
+| `GET /api/health` | `{"status":"ok"}`; api container healthy |
+| `GET collectpro:8100/health` | `{"status":"ok","version":"1.4.2","env":"staging"}`; seeded 2,000 customers / 4,116 payments, 11.3k log lines |
+| `GET /api/openapi.json` | 200, 15 paths |
+| Login `requester@resolve.local` → `POST /api/cases` | `CASE-1` created (`new` / `undetermined`); `GET /api/me` ok |
+| Jobs | `agent_turn` `queued` with `{trigger:"message", message_id}`, idempotency key = message id (one per case/message); worker logs a WARNING and leaves them queued |
+| SSE `GET /api/cases/{id}/events?token=` | `ready`, then `message.created` on `POST /messages` |
+| Schema | 29 tables at revision `0001_initial`; `DELETE FROM audit_events` blocked by trigger; `GET /api/audit/verify` → `ok: true` |
+| Knowledge | 14 items, all with embeddings; search for "collected amount definition" ranks BR-FIN-002 (100) and the stale v1 metrics doc (60, `stale: true`) |
+| RBAC / approvals | requester → 403 on `/api/audit/verify`; two-role approval: wrong role refused, pending → approved, `approval_decided` enqueued, notifications inserted; `gathering → resolved` refused (writes rolled back) |
+| Gitea | `resolve-bot/collectpro` on `main` with 4 commits incl. `refactor(dashboard): simplify daily aggregation query`; `GROUND_TRUTH.md` absent (404); token file 40 bytes |
+| Read-only role | `collectpro_ro` reads `v_customers` (phones `XXXXXX0025`), `customers` → permission denied |
+| Idempotency | `docker compose run --rm bootstrap` and a second `up -d`: exit 0, no new users, no re-push, counts unchanged |
+| Lint | `ruff check backend` and sandbox clean; `compileall` clean on host and in the py3.12 container |
+
+**Fixes made during the boot check** (each its own commit):
+1. `fix(sandbox)`: CollectPro seed flushed children before parents (no ORM relationships ⇒ no FK
+   ordering); Postgres rejected it. SQLite hadn't enforced FKs locally.
+2. `fix(db)`: a stray UTF-8 BOM in front of the first statement of `0001_initial` (DDL had been
+   rendered through a PowerShell redirect). The revision was never applied anywhere, so it was corrected in place.
+3. `fix(seed)`: Alembic's `fileConfig` replaced the JSON log handler and disabled the app's loggers
+   during bootstrap. That hid a crash from using the reserved `LogRecord` key `created` in `extra=`.
+
+Note for later sessions: never use reserved `LogRecord` attribute names (`created`, `name`, `msg`,
+`args`, `module`, `filename`, `lineno`, `process`, `thread`, …) as `extra=` keys.
 
 ## What exists
 **Infra** — `infra/docker-compose.yml` (all services from CONTRACTS §2 except `web`, plus `gitea-init`),
@@ -84,7 +116,11 @@ Gitea repo history: 4 commits; the regression is `refactor(dashboard): simplify 
 
 ## Known gaps
 - No tests or evals (by design, CONTRACTS §0.3). The CollectPro unit and acceptance suites were written
-  but not run.
+  but not run. The seed script ran against Postgres (in the container) and against SQLite with foreign keys
+  enforced; the true vs. dashboard figures in `sandbox/GROUND_TRUTH.md` were computed from that seed.
+- First build is slow on a slow link: the backend image downloads ~250 MB (onnxruntime, numpy, the
+  fastembed model). Later builds reuse the layer cache.
+- The `collectpro-test` image was built but never started against a worktree (S2 does that).
 - `ProductionWriteForbidden` is raised by the config and API adapters; there are no other write-capable
   adapters yet (S2's workspace/git host should call `assert_not_production` where an env applies).
 - Approval expiry (`expired` status after `due_at`) is not automated — S3's scheduler should do it.
