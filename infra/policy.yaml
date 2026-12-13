@@ -72,3 +72,9 @@ tools:      # tool_name: {tier: ...} — every session registers its tools here
   run_tests: {tier: sandbox_write}
   record_attempt_analysis: {tier: case_write}
   open_pull_request: {tier: repo_write}
+  # --- Session 2: config/ops (approval-gated; applied to staging only after approval) and escalation
+  propose_config_change: {tier: approval_required}
+  run_runbook_action: {tier: approval_required}
+  explain_intended_behaviour: {tier: case_write}
+  escalate: {tier: case_write}
+  # Session 3 adds: pm, tickets, followup, learning tools
