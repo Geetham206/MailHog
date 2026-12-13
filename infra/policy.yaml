@@ -1,0 +1,34 @@
+# Policy Gate (CONTRACTS §7). Evaluated before every agent tool call.
+# ${VAR} is interpolated from the environment at load time.
+defaults:
+  read: allow
+  case_write: allow
+  sandbox_write: allow
+  repo_write: allow            # branches + PRs only; merge is not a tool
+  ticket_write: allow
+  notify: allow
+  approval_required: needs_approval
+  forbidden: deny
+budgets:                         # deny when exceeded (reason "budget_exceeded")
+  max_steps_per_job: ${AGENT_MAX_STEPS_PER_JOB}
+  max_cost_per_case_usd: ${CASE_COST_BUDGET_USD}
+rules:                           # evaluated in order; first match wins
+  - when: {args.env: production}
+    outcome: deny
+    reason: production changes are never made by the agent
+  - when: {tool: run_sql_readonly, args.unmasked: true, role_not_in: [engineer, eng_lead, admin]}
+    outcome: deny
+    reason: PII access requires engineer role
+  - when: {tool: propose_config_change, rule_tag: compliance}
+    outcome: needs_approval
+    approver_roles: [ops_manager, compliance_officer]
+  - when: {tool: propose_config_change}
+    outcome: needs_approval
+    approver_roles: [ops_manager]
+  - when: {tool: mark_decision_agreed}
+    outcome: needs_approval
+    approver_roles: [product_manager]       # plus decision-specific approvers from args.approvers
+  - when: {tool: run_runbook_action}
+    outcome: needs_approval
+    approver_roles: [ops_manager]
+tools: {}    # tool_name: {tier: ...} — every session registers its tools here
