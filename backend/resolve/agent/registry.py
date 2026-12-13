@@ -338,6 +338,37 @@ def _model_text_body(result: ToolResult, tool_call_id: UUID | None) -> str:
     return text
 
 
+def _model_of(ann: Any) -> type[BaseModel] | None:
+    """The BaseModel inside an annotation like Model, Model | None, list[Model] (else None)."""
+    import typing as _typing
+    if isinstance(ann, type) and issubclass(ann, BaseModel):
+        return ann
+    for arg in _typing.get_args(ann):
+        if arg is type(None):
+            continue
+        m = _model_of(arg)
+        if m is not None:
+            return m
+    return None
+
+
+def _unknown_fields(model: type[BaseModel], data: Any, path: str = "") -> list[str]:
+    """Keys in `data` (recursively, through nested models and lists of models) that the model does not define."""
+    if not isinstance(data, dict):
+        return []
+    fields = model.model_fields
+    aliases = {f.alias for f in fields.values() if f.alias}
+    out = [f"{path}{k}" for k in data if k not in fields and k not in aliases]
+    for k, f in fields.items():
+        sub = _model_of(f.annotation)
+        if sub is None or k not in data:
+            continue
+        v = data[k]
+        for i, item in enumerate(v if isinstance(v, list) else [v]):
+            out += _unknown_fields(sub, item, f"{path}{k}[{i}]." if isinstance(v, list) else f"{path}{k}.")
+    return out
+
+
 @dataclass
 class ExecOutcome:
     tool_use_id: str
@@ -378,11 +409,16 @@ def execute(*, case_id: UUID, job_id: UUID | None, acting_user_id: UUID, tool_us
         return ExecOutcome(tool_use_id, name, res, msg, ToolCallStatus.error.value, tcid)
     tier = effective_tier(spec)
 
-    # 1. validate (also guards eager-streamed / tolerant-parsed inputs)
+    # 1. validate (also guards eager-streamed / tolerant-parsed inputs). The wire schema is
+    #    additionalProperties:false (CONTRACTS §6); pydantic would silently drop unknown keys, so reject them (TF-6).
     try:
+        unknown = _unknown_fields(spec.input_model, raw_input)
+        if unknown:
+            raise ValueError(f"unknown field(s) not in the tool schema: {', '.join(unknown)}")
         inp = spec.input_model.model_validate(raw_input)
-    except ValidationError as exc:
-        msg = f"invalid input for {name}: {exc.errors(include_url=False)}"
+    except (ValidationError, ValueError) as exc:
+        detail = exc.errors(include_url=False) if isinstance(exc, ValidationError) else str(exc)
+        msg = f"invalid input for {name}: {detail}"
         tcid = _record_simple(case_id, job_id, name, tier.value, raw, ToolCallStatus.error.value, msg,
                               int((time.monotonic() - started) * 1000))
         res = ToolResult(content=msg[:4000], is_error=True)

@@ -363,3 +363,20 @@ def test_batch_runs_worktree_writes_serially_in_order(monkeypatch):
     assert ev[("end", "write_a")] <= ev[("start", "write_b")]          # serial, in order
     assert ev[("end", "write_b")] <= ev[("start", "run_t")]
     assert ev[("start", "read_x")] < ev[("end", "write_a")]            # reads still run alongside the lane
+
+
+# ------------------------------------------------------------------ TF-6: inputs outside the tool schema
+def test_unknown_input_fields_are_rejected(db, case):
+    """Regression (TF-6): tool schemas are additionalProperties:false, but validation silently dropped unknown
+    keys (top level and nested), so tolerant-parsed / eager-streamed inputs were not held to the schema."""
+    turn = registry.TurnState()
+    base = {"label": "bug", "confidence": 0.9, "rationale": "x", "evidence_ids": [], "requester_explanation": None,
+            "alternatives": [{"label": "config_ops", "confidence": 0.1, "would_flip_if": "y"}]}
+    for raw in ({**base, "approve_self": True},
+                {**base, "alternatives": [{"label": "config_ops", "confidence": 0.1, "would_flip_if": "y", "x": 1}]}):
+        out = registry.execute(case_id=case.id, job_id=None, acting_user_id=case.requester_id, tool_use_id="t1",
+                               name="classify", raw_input=raw, turn=turn)
+        assert out.result.is_error and "unknown field" in out.model_text
+    ok = registry.execute(case_id=case.id, job_id=None, acting_user_id=case.requester_id, tool_use_id="t2",
+                          name="classify", raw_input=base, turn=turn)
+    assert not ok.result.is_error
