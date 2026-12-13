@@ -10,6 +10,7 @@ import { Badge, Button, Card, cx, Empty, ErrorBox, inputCls, Spinner, StatusBadg
 import { JsonBlock } from "../components/Payload";
 import { SideBySideDiff } from "../components/DiffView";
 import { Markdown } from "../components/Markdown";
+import { configChangeView } from "../lib/approvalPayload";
 
 export default function ApprovalsPage() {
   const [tab, setTab] = useState<"pending" | "decided">("pending");
@@ -99,23 +100,24 @@ function ApprovalSubjectDetail({ a, p }: { a: Approval; p: Record<string, unknow
   switch (a.subject_type) {
     case "config_change":
     case "runbook_action": {
-      const before = p.before ?? p.current ?? p.old_value ?? p.current_value;
-      const after = p.after ?? p.value ?? p.new_value ?? p.proposed_value;
+      const v = configChangeView(p);
       return (
         <div className="space-y-2 text-sm">
+          {v.runbook && <p className="text-xs text-slate-500">{v.runbook}</p>}
           <div className="flex flex-wrap gap-2 text-xs">
-            {str("key") && <Badge>key: {str("key")}</Badge>}
-            {str("scope") && <Badge>scope: {str("scope")}</Badge>}
-            {str("env") && <Badge tone="teal">env: {str("env")}</Badge>}
-            {str("action") && <Badge>action: {str("action")}</Badge>}
+            {v.key && <Badge>key: {v.key}</Badge>}
+            {v.scope && <Badge>scope: {v.scope}</Badge>}
+            {v.env && <Badge tone="teal">env: {v.env}</Badge>}
+            {v.action && <Badge>action: {v.action}</Badge>}
+            {v.params.map(([k, val]) => <Badge key={k}>{k}: {val}</Badge>)}
           </div>
-          {(before !== undefined || after !== undefined) && (
+          {(v.before !== undefined || v.after !== undefined) && (
             <div className="grid gap-2 sm:grid-cols-2">
-              <div><div className="mb-1 text-xs font-semibold text-slate-500">Before</div><JsonBlock value={before ?? "—"} /></div>
-              <div><div className="mb-1 text-xs font-semibold text-slate-500">After</div><JsonBlock value={after ?? "—"} /></div>
+              <div><div className="mb-1 text-xs font-semibold text-slate-500">Before</div><JsonBlock value={v.before ?? "—"} /></div>
+              <div><div className="mb-1 text-xs font-semibold text-slate-500">After</div><JsonBlock value={v.after ?? "—"} /></div>
             </div>
           )}
-          {str("rationale") && <Markdown>{str("rationale")!}</Markdown>}
+          {v.rationale && <Markdown>{v.rationale}</Markdown>}
           <details><summary className="cursor-pointer text-xs text-slate-500">Full payload</summary><JsonBlock value={p} /></details>
         </div>
       );

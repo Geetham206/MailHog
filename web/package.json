@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/lib/*.test.ts",
     "gen:api": "openapi-typescript ${API_URL:-http://localhost:8000}/api/openapi.json -o src/api/schema.d.ts",
     "preview": "vite preview"
   },
