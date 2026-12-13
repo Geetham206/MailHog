@@ -28,6 +28,7 @@ Session handling: see `integrations/session_binding.py` (optional `db=` keyword)
 
 from __future__ import annotations
 
+import contextlib
 from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID
@@ -78,10 +79,8 @@ class BuiltinTracker:
     def _find(self, db: Session, key_or_id: str | UUID) -> Ticket:
         s = str(key_or_id)
         cond = Ticket.key == s
-        try:
+        with contextlib.suppress(ValueError):
             cond = or_(cond, Ticket.id == UUID(s))
-        except ValueError:
-            pass
         t = db.execute(select(Ticket).where(cond)).scalar_one_or_none()
         if t is None:
             raise TrackerError(f"ticket {s} not found")
