@@ -321,3 +321,30 @@ def test_sweeps_ignore_cases_closed_by_demo_reset(db, make_case, monkeypatch):
     assert c.id not in called
     meta, _pairs = recurrence._pairs(db, datetime.now(UTC) - timedelta(days=1))
     assert c.id not in meta
+
+
+def test_closure_writes_resolution_record_with_llm_fallback(db, make_case, monkeypatch):
+    """F-1: closing a bug writes a searchable resolved_bug record (even when the summary model is unavailable),
+    and a config/ops case writes a runbook; re-running is idempotent by source."""
+    from resolve.core import llm
+    from resolve.core.models import AuditEvent, KnowledgeItem
+    from resolve.knowledge import resolution_records as rr
+
+    def boom(**kw):
+        raise llm.LLMError("no credentials")
+    monkeypatch.setattr(llm, "parse", boom)
+    tag = uuid.uuid4().hex[:8]
+    bug = make_case(status="closed", type="bug", title=f"Quux {tag} totals off by one day")
+    ops = make_case(status="closed", type="config_ops", title=f"Quux {tag} calls blocked after 7 PM")
+    first = rr.on_case_resolved(db, bug)
+    assert first and rr.on_case_resolved(db, bug) == first          # idempotent by source
+    assert rr.on_case_resolved(db, ops)
+    db.flush()
+    kinds = {k.source: k.kind for k in db.query(KnowledgeItem).filter(
+        KnowledgeItem.source.in_([rr.source_for(bug), rr.source_for(ops)]))}
+    assert kinds == {rr.source_for(bug): "resolved_bug", rr.source_for(ops): "runbook"}
+    assert db.query(AuditEvent).filter(AuditEvent.case_id == bug.id,
+                                       AuditEvent.action == "knowledge.resolution_recorded").count() == 2
+    hits = ksearch.search(db, f"Quux {tag} totals off by one day")
+    assert any(h.source == rr.source_for(bug) for h in hits)
+    assert rr.on_case_resolved(db, make_case(status="closed", type="feature")) is None
