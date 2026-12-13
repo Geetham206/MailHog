@@ -44,8 +44,11 @@ def format_record(*, ts: datetime, level: str, service: str, event: str, msg: st
 
 
 def log(level: str, service: str, event: str, msg: str, **fields) -> None:
+    # An explicit request_id (e.g. from the access-log middleware, after the context var was reset)
+    # wins over the context var; passing both used to raise TypeError and turn every request into a 500.
+    request_id = fields.pop("request_id", None) or request_id_var.get()
     line = format_record(ts=datetime.now(UTC), level=level, service=service, event=event, msg=msg,
-                         request_id=request_id_var.get(), **fields)
+                         request_id=request_id, **fields)
     path = log_path()
     with _lock:
         path.parent.mkdir(parents=True, exist_ok=True)
