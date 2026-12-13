@@ -247,7 +247,21 @@ def _strictify(node: Any) -> Any:
 def strict_schema(model: type[BaseModel]) -> dict:
     """Pydantic JSON schema → strict tool schema: additionalProperties false, every property required
     (optional fields are nullable), unsupported constraints stripped (Pydantic still validates them)."""
-    return _strictify(model.model_json_schema())
+    schema = model.model_json_schema()
+    defs = schema.pop("$defs", {})
+
+    def inline(node: Any) -> Any:  # inline $ref (tool models are never recursive)
+        if isinstance(node, list):
+            return [inline(n) for n in node]
+        if not isinstance(node, dict):
+            return node
+        if "$ref" in node:
+            target = defs[node["$ref"].rsplit("/", 1)[-1]]
+            merged = {**inline(target), **{k: inline(v) for k, v in node.items() if k != "$ref"}}
+            return merged
+        return {k: inline(v) for k, v in node.items()}
+
+    return _strictify(inline(schema))
 
 
 # ---------------------------------------------------------------- execution

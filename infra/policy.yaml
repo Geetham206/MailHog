@@ -31,4 +31,14 @@ rules:                           # evaluated in order; first match wins
   - when: {tool: run_runbook_action}
     outcome: needs_approval
     approver_roles: [ops_manager]
-tools: {}    # tool_name: {tier: ...} — every session registers its tools here
+tools:      # tool_name: {tier: ...} — every session registers its tools here
+  # --- Session 2: conversation & understanding
+  record_fact: {tier: case_write}
+  record_assumption: {tier: case_write}
+  update_assumption: {tier: case_write}
+  add_open_question: {tier: case_write}
+  resolve_question: {tier: case_write}
+  ask_user: {tier: case_write}
+  set_sufficiency: {tier: case_write}
+  post_message: {tier: notify}
+  set_case_status: {tier: case_write}
