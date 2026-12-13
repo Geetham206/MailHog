@@ -1,0 +1,154 @@
+# PRD: {{ prd.title }}
+
+| | |
+|---|---|
+| Case | {{ case_label | or_dash }} |
+| Version | v{{ version }}{% if prd.approved_version %} (last approved: v{{ prd.approved_version }}){% endif %} |
+| Status | {{ prd.status }} |
+| Change | {{ change_reason | or_dash }} |
+
+{% for d in contested %}
+> **⚠ Decision {{ d.code }} is contested** — "{{ d.statement }}". Content covered by {{ d.code }} is frozen until the conflict is resolved.
+{% endfor %}
+
+## {{ titles.problem }}
+{{ c.problem | or_dash }}
+
+## {{ titles.goals }}
+{% for g in c.goals %}
+- {{ g }}
+{% else %}
+—
+{% endfor %}
+
+## {{ titles.non_goals }}
+{% for g in c.non_goals %}
+- {{ g }}
+{% else %}
+—
+{% endfor %}
+
+## {{ titles.personas }}
+{% for p in c.personas %}
+- **{{ p.name }}**{% if p.count is not none and p.count != "" %} ({{ p.count }}){% endif %}{% if p.pain %}: {{ p.pain }}{% endif %}
+
+{% else %}
+—
+{% endfor %}
+
+## {{ titles.current_state }}
+{{ c.current_state.description | or_dash }}
+
+{% if c.current_state.baseline_metrics %}
+| Metric | Value | Source |
+|---|---|---|
+{% for m in c.current_state.baseline_metrics %}
+| {{ m.name }} | {{ m.value | or_dash }} | {{ m.source | or_dash }} |
+{% endfor %}
+{% endif %}
+
+## {{ titles.proposed_solution }}
+{{ c.proposed_solution | or_dash }}
+
+## {{ titles.alternatives }}
+{% for a in c.alternatives %}
+### {{ a.option }}
+- Pros: {{ (a.pros or []) | join("; ") | or_dash }}
+- Cons: {{ (a.cons or []) | join("; ") | or_dash }}
+{% if a.why_not %}- Why not: {{ a.why_not }}
+{% endif %}
+
+{% else %}
+—
+{% endfor %}
+
+## {{ titles.user_stories }}
+{% for s in c.user_stories %}
+- **{{ s.id }}** As a {{ s.as_a }}, I want {{ s.i_want }}, so that {{ s.so_that }}.
+{% else %}
+—
+{% endfor %}
+
+## {{ titles.functional_requirements }}
+{% for r in c.functional_requirements %}
+- **{{ r.id }}** {{ r.text }}{% if r.decision_codes %} _(decisions: {{ r.decision_codes | join(", ") }})_{% endif %}
+
+{% else %}
+—
+{% endfor %}
+
+## {{ titles.non_functional_requirements }}
+{% for r in c.non_functional_requirements %}
+- **{{ r.id }}** [{{ r.category | or_dash }}] {{ r.text }}
+{% else %}
+—
+{% endfor %}
+
+## {{ titles.edge_cases }}
+{% for e in c.edge_cases %}
+- {{ e if e is string else (e.text or e) }}
+{% else %}
+—
+{% endfor %}
+
+## {{ titles.open_questions }}
+{% for q in c.open_questions %}
+- [{{ q.status or "open" }}] {{ q.q }}{% if q.owner_user_id or q.owner_role %} — owner: {{ q.owner_name or q.owner_role or q.owner_user_id }}{% endif %}
+
+{% else %}
+—
+{% endfor %}
+
+## {{ titles.dependencies }}
+{% for d in c.dependencies %}
+- {{ d }}
+{% else %}
+—
+{% endfor %}
+
+## {{ titles.risks }}
+{% for r in c.risks %}
+- {{ r }}
+{% else %}
+—
+{% endfor %}
+
+## {{ titles.acceptance_criteria }}
+{% for ac in c.acceptance_criteria %}
+- **{{ ac.id }}**{% if ac.story_id %} ({{ ac.story_id }}){% endif %}: **Given** {{ ac.given }} **When** {{ ac.when }} **Then** {{ ac.then }}
+{% else %}
+—
+{% endfor %}
+
+## {{ titles.success_metrics }}
+{% if c.success_metrics %}
+| Metric | Baseline | Target | Method | Timeframe |
+|---|---|---|---|---|
+{% for m in c.success_metrics %}
+| {{ m.name }} | {{ m.baseline | or_dash }} | {{ m.target | or_dash }} | {{ m.method | or_dash }} | {{ m.timeframe | or_dash }} |
+{% endfor %}
+{% else %}
+—
+{% endif %}
+
+## {{ titles.rollout }}
+{{ c.rollout | or_dash }}
+
+## Decision log
+{% if decisions %}
+| Code | Status | Section | Decision | Proposed by | Agreed by / when | Links |
+|---|---|---|---|---|---|---|
+{% for d in decisions %}
+| {{ d.code }} | {{ d.status }} | {{ d.section | or_dash }} | {{ d.statement }} | {{ d.proposed_by | or_dash }} | {% if d.agreed_by %}{{ d.agreed_by | join(", ") }} ({{ d.agreed_at }}){% else %}—{% endif %} | {% if d.supersedes %}supersedes {{ d.supersedes }}{% endif %}{% if d.superseded_by %}superseded by {{ d.superseded_by }}{% endif %} |
+{% endfor %}
+{% else %}
+—
+{% endif %}
+
+## {{ titles.assumptions }}
+{% for a in c.assumptions %}
+- [{{ a.status or "unverified" }}] {{ a.text }}{% if a.source %} — {{ a.source }}{% endif %}
+
+{% else %}
+—
+{% endfor %}
