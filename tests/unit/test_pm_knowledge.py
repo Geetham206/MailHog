@@ -199,15 +199,17 @@ def test_br_fin_002_vs_v1_metrics_doc_conflict_note(db):
 
 
 def test_as_of_filter_and_stale_flag(db):
-    src = f"test:asof:{uuid.uuid4()}"
-    ksearch.upsert_item(db, kind="doc", title="Zebra retention policy 2024", content="zebra retention xyzzy",
+    tag = uuid.uuid4().hex[:8]   # unique words: earlier runs leave similar items in the test DB
+    src = f"test:asof:{tag}"
+    q_text = f"zebra retention xyzzy{tag}"
+    ksearch.upsert_item(db, kind="doc", title=f"Zebra retention policy 2024 {tag}", content=q_text,
                         source=src, authority=60, owner="ops", effective_from=date(2024, 1, 1),
                         effective_to=date(2024, 12, 31))
-    in_window = ksearch.search(db, "zebra retention xyzzy", as_of=date(2024, 6, 1))
-    out_window = ksearch.search(db, "zebra retention xyzzy", as_of=date(2025, 6, 1))
+    in_window = ksearch.search(db, q_text, as_of=date(2024, 6, 1))
+    out_window = ksearch.search(db, q_text, as_of=date(2025, 6, 1))
     assert any(h.source == src for h in in_window)
     assert not any(h.source == src for h in out_window)
-    hit = next(h for h in ksearch.search(db, "zebra retention xyzzy") if h.source == src)
+    hit = next(h for h in ksearch.search(db, q_text) if h.source == src)
     assert hit.stale is True  # effective_to in the past
     today = date.today()
     assert ksearch.is_stale(today - timedelta(days=1), None, today)
@@ -256,3 +258,46 @@ def test_new_version_rereads_prd_after_lock(db, make_case):
         assert stale.get(Prd, p.id).current_version == 3
     finally:
         stale.close()
+
+
+# ------------------------------------------------------------------ TF-10: demo epochs do not leak into the next
+def test_demo_reset_forgets_scenario_knowledge_and_duplicates(db, make_case, users, monkeypatch):
+    """Regression (TF-10): knowledge learned from a previous demo run (resolution record, approved PRD) and the
+    previous run's closed case were found again in the next epoch — S-1 could be linked as a duplicate of the
+    last demo's S-1 or told the bug was "already fixed". Reset removes scenario knowledge; duplicate search skips
+    cases closed by a reset."""
+    from resolve.agent import registry
+    from resolve.agent.tools.classification import DupJudgement
+    from resolve.core import audit
+    from resolve.core.models import Case
+    from resolve.knowledge.search import upsert_item
+    from resolve.seed.demo import reset as demo_reset
+
+    registry.load_tools()
+    tag = uuid.uuid4().hex[:8]
+    text = f"Zorblax {tag} quarterly penguin ledger mismatch on the Quokka {tag} screen."   # unique: top-5 search
+    old_demo = make_case(status="investigating", title=text, text=text)
+    real = make_case(status="investigating", title=text, text=text)
+    audit.record(db, actor_type="system", actor_id=None, action="demo.scenario_loaded", case_id=old_demo.id,
+                 payload={"scenario": "s1"})
+    upsert_item(db, kind="resolved_bug", title="Demo fix", content="fixed in a demo", source=f"resolution:CASE-{old_demo.number}",
+                authority=40, owner="engineering", effective_from=date(2026, 12, 1))
+    upsert_item(db, kind="resolved_bug", title="Real fix", content="fixed for real", source=f"resolution:CASE-{real.number}",
+                authority=40, owner="engineering", effective_from=date(2026, 12, 1))
+    db.commit()
+    removed = demo_reset._retire_demo_knowledge()
+    assert removed == [f"resolution:CASE-{old_demo.number}"]
+    assert not db.execute(select(KnowledgeItem).where(KnowledgeItem.source == f"resolution:CASE-{old_demo.number}")).first()
+    assert db.execute(select(KnowledgeItem).where(KnowledgeItem.source == f"resolution:CASE-{real.number}")).first()
+
+    db.get(Case, old_demo.id).status = "closed"
+    audit.record(db, actor_type="system", actor_id=None, action="demo.reset", case_id=old_demo.id, payload={"epoch": 1})
+    new = make_case(status="gathering", title=text, text=text)
+    db.commit()
+    monkeypatch.setattr(llm, "parse", lambda **kw: DupJudgement(same_problem=True, confidence=0.9, reason="same"))
+    out = registry.execute(case_id=new.id, job_id=None, acting_user_id=new.requester_id, tool_use_id="t1",
+                           name="find_similar_cases", raw_input={"text": text, "include_closed_days": 90},
+                           turn=registry.TurnState())
+    found = str(out.model_text)
+    assert f"CASE-{real.number}" in found
+    assert f"CASE-{old_demo.number}" not in found

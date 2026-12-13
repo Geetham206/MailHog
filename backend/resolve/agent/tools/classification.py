@@ -7,7 +7,7 @@ from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, Field
-from sqlalchemy import func, or_, select
+from sqlalchemy import exists, func, or_, select
 
 from resolve.agent.case_index import CaseEmbedding, case_text, upsert_case_embedding
 from resolve.agent.common import notify_users, post_message, watchers
@@ -15,7 +15,7 @@ from resolve.agent.registry import ToolContext, ToolError, ToolResult, tool
 from resolve.core import case_state, llm
 from resolve.core.enums import AuthorType, CaseStatus, CaseType, FactSource, ToolTier
 from resolve.core.logging import get_logger
-from resolve.core.models import Case, CaseWatcher, Classification, Fact
+from resolve.core.models import AuditEvent, Case, CaseWatcher, Classification, Fact
 from resolve.knowledge.embed import embed
 
 log = get_logger(__name__)
@@ -128,7 +128,9 @@ def find_similar_cases(ctx: ToolContext, inp: FindSimilarIn) -> ToolResult:
     rows = ctx.db.execute(
         select(Case, dist.label("d")).join(CaseEmbedding, CaseEmbedding.case_id == Case.id)
         .where(Case.id != ctx.case_id, Case.duplicate_of_id.is_distinct_from(ctx.case_id),
-               or_(Case.closed_at.is_(None), Case.closed_at >= since))
+               or_(Case.closed_at.is_(None), Case.closed_at >= since),
+               # cases of an ended demo epoch are not real history (TF-10)
+               ~exists().where(AuditEvent.case_id == Case.id, AuditEvent.action == "demo.reset"))
         .order_by(dist).limit(MAX_CANDIDATES)
     ).all()
     me = f"{inp.text}\n\n{case_text(ctx.db, case)}"

@@ -12,7 +12,10 @@
 3. In Gitea, open PRs from `resolve/case-*` branches are closed and those branches are deleted, and `main` is
    put back on the `demo-baseline` tag if a merged fix (the Closure scenario) moved it — otherwise BUG-DASH-1
    is already fixed on main and S-1/S-5 cannot be shown again (TF-8).
-4. Users, knowledge and the append-only audit log are untouched. Old cases stay visible (status closed).
+4. Knowledge learned from demo cases (resolution records `resolution:CASE-n` and approved-PRD items
+   `prd:CASE-n:…` of cases created by `demo load`) is removed, and duplicate search ignores cases closed by a
+   reset, so a new epoch does not "remember" the previous run of the same scenario (TF-10). Users, the seeded
+   knowledge base and the append-only audit log are untouched. Old cases stay visible (status closed).
 """
 
 from __future__ import annotations
@@ -83,6 +86,30 @@ def _close_open_cases(epoch: int) -> dict:
             closed.append(c.display_id)
     return {"closed_cases": closed, "approvals_cancelled": n_appr, "follow_ups_cancelled": n_fu,
             "jobs_cancelled": n_jobs}
+
+
+def _retire_demo_knowledge() -> list[str]:
+    """Delete knowledge items learned from scenario cases (see module doc, step 4). Returns their sources."""
+    from resolve.core.models import KnowledgeItem
+    with session_scope() as db:
+        demo_numbers = {n for (n,) in db.execute(
+            select(Case.number).join(AuditEvent, AuditEvent.case_id == Case.id)
+            .where(AuditEvent.action == "demo.scenario_loaded")).all()}
+        items = db.execute(select(KnowledgeItem).where(
+            KnowledgeItem.source.like("resolution:CASE-%") | KnowledgeItem.source.like("prd:CASE-%"))).scalars().all()
+        removed = []
+        for k in items:
+            try:
+                num = int(k.source.split("CASE-", 1)[1].split(":", 1)[0])
+            except ValueError:
+                continue
+            if num in demo_numbers:
+                removed.append(k.source)
+                db.delete(k)
+        if removed:
+            audit.record(db, actor_type=AuthorType.system.value, actor_id=None, action="demo.knowledge_removed",
+                         payload={"sources": removed})
+        return removed
 
 
 def _reset_config() -> list[dict]:
@@ -208,7 +235,7 @@ def reset(*, skip_gitea: bool = False, skip_config: bool = False) -> dict:
     with session_scope() as db:
         epoch = (db.execute(select(func.count()).select_from(AuditEvent)
                             .where(AuditEvent.action == "demo.epoch_started")).scalar() or 0) + 1
-    result: dict = {"epoch": epoch, **_close_open_cases(epoch)}
+    result: dict = {"epoch": epoch, **_close_open_cases(epoch), "knowledge_removed": _retire_demo_knowledge()}
     if not skip_config:
         result["config"] = _reset_config()
     if not skip_gitea:
