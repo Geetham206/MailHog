@@ -104,4 +104,6 @@ tools:      # tool_name: {tier: ...} — every session registers its tools here
   request_validation: {tier: case_write}
   reopen_case: {tier: case_write}
   record_requester_confirmation: {tier: case_write}
-  # Session 3 adds below: learning tools
+  # --- Session 3: learning
+  record_lesson: {tier: case_write}
+  flag_knowledge_conflict: {tier: case_write}

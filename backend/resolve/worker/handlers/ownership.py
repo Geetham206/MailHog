@@ -44,12 +44,11 @@ def tick_sweeps() -> list[tuple[str, object]]:
         ("follow_ups", sweeps.followup_sweep),
         ("delivery", sweeps.delivery_sweep),
     ]
-    try:
-        from resolve.knowledge.recurrence import recurrence_sweep
+    from resolve.knowledge.recurrence import recurrence_sweep
+    from resolve.knowledge.resolution_records import learning_sweep
 
-        out.append(("recurrence", recurrence_sweep))
-    except ImportError:
-        pass
+    out.append(("recurrence", recurrence_sweep))
+    out.append(("resolution_records", learning_sweep))
     return out
 
 

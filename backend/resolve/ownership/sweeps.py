@@ -36,6 +36,7 @@ from resolve.core.models import (
     Case,
     FixAttempt,
     FollowUp,
+    KnowledgeItem,
     OpenQuestion,
     Prd,
     Ticket,
@@ -47,6 +48,8 @@ from resolve.ownership import followups
 from resolve.ownership.progress import post_progress
 
 log = get_logger(__name__)
+
+MAINTENANCE_TITLE = "Knowledge maintenance (stale or conflicting items)"  # see knowledge.feedback_examples
 
 STALE_TICKET_DAYS = float(os.getenv("STALE_TICKET_DAYS", "2"))
 BLOCKED_NOTE_EVERY = timedelta(hours=24)
@@ -283,6 +286,11 @@ def _obsolete(db: Session, f: FollowUp) -> str | None:
         t = db.execute(select(Ticket).where(Ticket.key == m.group(1))).scalar_one_or_none()
         if t is None or t.status != TicketStatus.blocked.value:
             return "ticket unblocked"
+    m = re.search(r"\[knowledge:([0-9a-f-]{36})\]", f.reason or "")
+    if m:
+        item = db.get(KnowledgeItem, UUID(m.group(1)))
+        if item is None or item.review_due_at is None or item.review_due_at >= datetime.now(UTC).date():
+            return "knowledge item re-verified"
     m = re.search(r"\[validation:([0-9a-f-]{36})\]", f.reason or "")
     if m:
         v = db.get(Validation, UUID(m.group(1)))
@@ -309,8 +317,9 @@ def followup_sweep(db: Session) -> dict:
             f.status = FollowUpStatus.done.value
             qid = followups.question_id_of(f)
             q = db.get(OpenQuestion, qid) if qid else None
-            if (q is not None and q.blocking) or f.kind == FollowUpKind.validation_check.value or \
-                    f.kind == FollowUpKind.info_request.value:
+            system_case = case.title == MAINTENANCE_TITLE  # knowledge re-verification: humans only
+            if not system_case and ((q is not None and q.blocking) or f.kind in (
+                    FollowUpKind.validation_check.value, FollowUpKind.info_request.value)):
                 jobs.enqueue(db, "agent_turn", case_id=f.case_id,
                              payload={"trigger": "followup", "reason": "follow_ups_exhausted",
                                       "follow_up_id": str(f.id), "question_id": str(qid) if qid else None,
