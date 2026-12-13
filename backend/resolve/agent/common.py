@@ -78,6 +78,45 @@ def add_evidence(db: Session, case_id: UUID, *, kind: EvidenceKind | str, summar
     return ev
 
 
+# Intermediate statuses a system path may pass through (never resolved/closed/reopened: those carry guards
+# and meaning of their own).
+_PASS_THROUGH = {CaseStatus.gathering, CaseStatus.triaged, CaseStatus.investigating}
+
+
+def transition_path(frm: CaseStatus | str, to: CaseStatus) -> list[CaseStatus] | None:
+    """Shortest legal path frm → to whose intermediate hops are in _PASS_THROUGH (None if there is none)."""
+    from collections import deque
+
+    start = CaseStatus(frm)
+    seen = {start}
+    queue = deque([(start, [])])
+    while queue:
+        cur, path = queue.popleft()
+        for nxt in sorted(case_state.ALLOWED.get(cur, set()), key=lambda s: s.value):
+            if nxt == to:
+                return [*path, nxt]
+            if nxt in _PASS_THROUGH and nxt not in seen:
+                seen.add(nxt)
+                queue.append((nxt, [*path, nxt]))
+    return None
+
+
+def transition_via(db: Session, case: Case, to: CaseStatus, *, actor_type: str, reason: str,
+                   actor_id: UUID | None = None) -> bool:
+    """Like transition_if_allowed, but when there is no direct edge (e.g. gathering → escalated) it walks the
+    shortest legal path through gathering/triaged/investigating, each hop audited by case_state (TF-4)."""
+    if case.status == to.value or case_state.can_transition(case.status, to):
+        return transition_if_allowed(db, case, to, actor_type=actor_type, reason=reason, actor_id=actor_id)
+    path = transition_path(case.status, to)
+    if not path:
+        return transition_if_allowed(db, case, to, actor_type=actor_type, reason=reason, actor_id=actor_id)
+    for hop in path:
+        hop_reason = reason if hop == to else f"{reason} (via {hop.value})"
+        if not transition_if_allowed(db, case, hop, actor_type=actor_type, reason=hop_reason, actor_id=actor_id):
+            return False
+    return True
+
+
 def transition_if_allowed(db: Session, case: Case, to: CaseStatus, *, actor_type: str, reason: str,
                           actor_id: UUID | None = None) -> bool:
     """Best-effort transition used by system actions (job_dead, refusals, approval outcomes)."""

@@ -8,7 +8,7 @@ from datetime import UTC, datetime
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from resolve.agent.common import notify_role, post_message, transition_if_allowed
+from resolve.agent.common import notify_role, post_message, transition_via
 from resolve.core import audit, events
 from resolve.core.enums import AuthorType, CaseStatus, Role
 from resolve.core.models import Case, Classification, Escalation, Evidence, Fact, FixAttempt, Hypothesis, User
@@ -138,8 +138,8 @@ def create_escalation(db: Session, case: Case, *, to_role: Role, summary: str, r
     audit.record(db, actor_type=actor_type.value, actor_id=None, action="case.escalated", case_id=case.id,
                  payload={"escalation_id": str(esc.id), "to_role": esc.to_role, "summary": summary[:500]})
     events.publish(db, case.id, "investigation.updated", {"escalation_id": str(esc.id), "to_role": esc.to_role})
-    transition_if_allowed(db, case, CaseStatus.escalated, actor_type=actor_type.value,
-                          reason=f"escalated to {esc.to_role}: {summary[:200]}")
+    transition_via(db, case, CaseStatus.escalated, actor_type=actor_type.value,
+                   reason=f"escalated to {esc.to_role}: {summary[:200]}")
     notify_role(db, to_role, title=f"Escalation: CASE-{case.number} needs {Role(to_role).value.replace('_', ' ')}",
                 body=f"{summary[:600]}\n\nRecommended next step: {recommended_next_step[:400]}\n{case_url(case)}",
                 case_id=case.id, email=True)
