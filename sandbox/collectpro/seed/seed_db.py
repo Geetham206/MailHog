@@ -67,10 +67,13 @@ def seed(session: Session) -> dict:
 
     # --- teams, agents, policies
     teams = []
-    for i, (name, start, end) in enumerate(TEAMS, start=1):
+    for i, (name, _start, _end) in enumerate(TEAMS, start=1):
         t = Team(id=i, name=name)
         session.add(t)
         teams.append(t)
+    # No ORM relationships: flush parents before children so FK order holds on Postgres.
+    session.flush()
+    for i, (_name, start, end) in enumerate(TEAMS, start=1):
         for env in ("staging", "production"):
             session.add(CallingPolicy(team_id=i, window_start=start, window_end=end, basis="customer_local", env=env))
     agents = []
@@ -93,6 +96,7 @@ def seed(session: Session) -> dict:
                                   region=region, timezone=tz))
         accounts.append(Account(id=cid, customer_id=cid, outstanding=rng.randrange(8_000, 180_000, 100)))
     session.add_all(customers)
+    session.flush()
     session.add_all(accounts)
     session.flush()
     counts["customers"] = len(customers)
@@ -170,6 +174,7 @@ def seed(session: Session) -> dict:
                 attempts.append(CallAttempt(id=att_id, agent_id=agent.id, customer_id=cust.id, attempted_at=at,
                                             outcome=outcome, block_reason=reason))
     session.add_all(attempts)
+    session.flush()
     counts["call_attempts"] = len(attempts)
 
     # --- WhatsApp templates, config, messages
@@ -181,6 +186,7 @@ def seed(session: Session) -> dict:
                                     "is not allowed in a UTILITY template"),
         WaTemplate(name="ptp_confirmation_v1", status="APPROVED"),
     ])
+    session.flush()
     for env in ("staging", "production"):
         session.add_all([
             AppConfig(key="messaging.default_template", scope="global", env=env, value="payment_reminder_v3"),
@@ -217,6 +223,7 @@ def seed(session: Session) -> dict:
             messages.append(WaMessage(id=mid, customer_id=rng.randint(1, 2000), template="ptp_confirmation_v1",
                                       status="DELIVERED", created_at=at))
     session.add_all(messages)
+    session.flush()
     counts["wa_messages"] = len(messages)
 
     # --- agent productivity (AGENT-PROD): ~30% after-call work, ~18% idle
