@@ -1,6 +1,6 @@
 {
  "case": {
-  "number": 54,
+  "number": 70,
   "status": "gathering",
   "type": "feature",
   "cost_usd": "0.0000",
@@ -52,11 +52,11 @@
    "status": "approved",
    "payload": {
     "title": "Reduce after-call work and idle time for collection agents",
-    "prd_id": "2acfe769-4b6d-4d7e-90b0-1624062b5e80",
-    "summary": "CASE-54: approve PRD “Reduce after-call work and idle time for collection agents” v5",
+    "prd_id": "ffedda5e-8a94-4461-8a67-a5085911a589",
+    "summary": "CASE-70: approve PRD “Reduce after-call work and idle time for collection agents” v5",
     "version": 5,
-    "tool_call_id": "c4a3fb66-ca28-4df9-a6f6-dcd4e0b35cae",
-    "markdown_diff": "--- v1\n+++ v5\n@@ -3,65 +3,100 @@\n | | |\n |---|---|\n | Case | CASE-54 |\n-| Version | v1 |\n+| Version | v5 |\n | Status | draft |\n-| Change | PRD created |\n+| Change | First full draft from discovery |\n \n \n ## Problem\n-—\n+Agents lose about 30% of logged time to after-call work (typed dispositions) and 18% to dialler idle time, capping connects at ~55/agent/day.\n \n ## Goals\n-—\n+- Move Connects per agent per day from 55 to 70\n \n ## Non-goals\n-—\n+- Changes outside the workflow described here\n \n ## Users and personas\n-—\n+- **Collection agent** (120): Types free-text notes after every call\n+- **Team lead** (12): Cannot see where agent time goes\n \n ## Current state and baseline\n-—\n+Agents lose about 30% of logged time to after-call work (typed dispositions) and 18% to dialler idle time, capping connects at ~55/agent/day.\n+\n+| Metric | Value | Source |\n+|---|---|---|\n+| Connects per agent per day | 55 | assumption: ops head to confirm |\n+| After-call work share | 30% | verified: agent_activity acw_secs |\n+\n+## Proposed solution\n+Disposition templates with one-tap outcomes and auto-drafted call notes the agent confirms; dialler pacing tuned per team.\n+\n+## Alternatives considered\n+### Disposition templates (no AI)\n+- Pros: cheap; fast\n+- Cons: less flexible\n+\n+### Auto-drafted AI call notes confirmed by the agent\n+- Pros: cuts typing\n+- Cons: review needed\n+\n+### Dialler pacing per team\n+- Pros: cuts idle\n+- Cons: tuning effort\n+\n+### Fully automatic AI notes without agent review\n+- Pros: —\n+- Cons: —\n+- Why not: Compliance needs the agent to confirm what was promised\n+\n+### Hire more agents\n+- Pros: —\n+- Cons: —\n+- Why not: Does not fix wasted time\n \n \n-## Proposed solution\n-—\n-\n-## Alternatives considered\n-—\n-\n ## User stories\n-—\n+- **US-1** As a , I want , so that .\n+- **US-2** As a , I want , so that .\n \n ## Functional requirements\n-—\n+- **FR-1** Disposition templates per outcome (PTP, RTP, wrong number, callback)\n+- **FR-2** Auto-drafted notes from the template, editable before save\n+- **FR-3** Daily ACW/idle report per agent\n \n ## Non-functional requirements\n-—\n+- **NFR-1** [] Every change is audited\n \n ## Edge cases\n-—\n+- Call drops mid-wrap-up\n+- Agent edits a promised amount in the draft\n+- Template missing for a new outcome\n+- Respect BR-COMP-007\n \n ## Open questions\n-—\n+- [open] Who owns the rollout communication?\n \n ## Dependencies\n-—\n+- CollectPro release train\n \n ## Risks\n-—\n+- Adoption: users keep the old workaround\n \n ## Acceptance criteria\n-—\n+- **AC-1** (US-1): **Given** a user in the story “As an agent I pick a disposition template so I finish wrap-up in under 30 seconds” **When** they complete the flow **Then** the outcome is saved and audited\n+- **AC-2** (US-2): **Given** a user in the story “As a team lead I see ACW and idle time per agent daily” **When** they complete the flow **Then** the outcome is saved and audited\n \n ## Success metrics\n-—\n+| Metric | Baseline | Target | Method | Timeframe |\n+|---|---|---|---|---|\n+| Connects per agent per day | 55 | 70 | agent_activity.connects average | 8 weeks after rollout |\n \n ## Rollout plan\n-—\n+Pilot with one team for two weeks, then all teams.\n \n ## Decision log\n —\n \n ## Assumptions\n-—\n+- [unverified] Connects per agent per day: assumption: ops head to confirm\n",
+    "tool_call_id": "c1ee7f34-6db5-4d14-be87-3356715e23eb",
+    "markdown_diff": "--- v1\n+++ v5\n@@ -3,65 +3,100 @@\n | | |\n |---|---|\n | Case | CASE-70 |\n-| Version | v1 |\n+| Version | v5 |\n | Status | draft |\n-| Change | PRD created |\n+| Change | First full draft from discovery |\n \n \n ## Problem\n-—\n+Agents lose about 30% of logged time to after-call work (typed dispositions) and 18% to dialler idle time, capping connects at ~55/agent/day.\n \n ## Goals\n-—\n+- Move Connects per agent per day from 55 to 70\n \n ## Non-goals\n-—\n+- Changes outside the workflow described here\n \n ## Users and personas\n-—\n+- **Collection agent** (120): Types free-text notes after every call\n+- **Team lead** (12): Cannot see where agent time goes\n \n ## Current state and baseline\n-—\n+Agents lose about 30% of logged time to after-call work (typed dispositions) and 18% to dialler idle time, capping connects at ~55/agent/day.\n+\n+| Metric | Value | Source |\n+|---|---|---|\n+| Connects per agent per day | 55 | assumption: ops head to confirm |\n+| After-call work share | 30% | verified: agent_activity acw_secs |\n+\n+## Proposed solution\n+Disposition templates with one-tap outcomes and auto-drafted call notes the agent confirms; dialler pacing tuned per team.\n+\n+## Alternatives considered\n+### Auto-drafted AI call notes confirmed by the agent\n+- Pros: cuts typing\n+- Cons: review needed\n+\n+### Disposition templates (no AI)\n+- Pros: cheap; fast\n+- Cons: less flexible\n+\n+### Dialler pacing per team\n+- Pros: cuts idle\n+- Cons: tuning effort\n+\n+### Fully automatic AI notes without agent review\n+- Pros: —\n+- Cons: —\n+- Why not: Compliance needs the agent to confirm what was promised\n+\n+### Hire more agents\n+- Pros: —\n+- Cons: —\n+- Why not: Does not fix wasted time\n \n \n-## Proposed solution\n-—\n-\n-## Alternatives considered\n-—\n-\n ## User stories\n-—\n+- **US-1** As a , I want , so that .\n+- **US-2** As a , I want , so that .\n \n ## Functional requirements\n-—\n+- **FR-1** Disposition templates per outcome (PTP, RTP, wrong number, callback)\n+- **FR-2** Auto-drafted notes from the template, editable before save\n+- **FR-3** Daily ACW/idle report per agent\n \n ## Non-functional requirements\n-—\n+- **NFR-1** [] Every change is audited\n \n ## Edge cases\n-—\n+- Call drops mid-wrap-up\n+- Agent edits a promised amount in the draft\n+- Template missing for a new outcome\n+- Respect BR-COMP-007\n \n ## Open questions\n-—\n+- [open] Who owns the rollout communication?\n \n ## Dependencies\n-—\n+- CollectPro release train\n \n ## Risks\n-—\n+- Adoption: users keep the old workaround\n \n ## Acceptance criteria\n-—\n+- **AC-1** (US-1): **Given** a user in the story “As an agent I pick a disposition template so I finish wrap-up in under 30 seconds” **When** they complete the flow **Then** the outcome is saved and audited\n+- **AC-2** (US-2): **Given** a user in the story “As a team lead I see ACW and idle time per agent daily” **When** they complete the flow **Then** the outcome is saved and audited\n \n ## Success metrics\n-—\n+| Metric | Baseline | Target | Method | Timeframe |\n+|---|---|---|---|---|\n+| Connects per agent per day | 55 | 70 | agent_activity.connects average | 8 weeks after rollout |\n \n ## Rollout plan\n-—\n+Pilot with one team for two weeks, then all teams.\n \n ## Decision log\n —\n \n ## Assumptions\n-—\n+- [unverified] Connects per agent per day: assumption: ops head to confirm\n",
     "approver_names": [],
     "changed_sections": [
      "problem",
@@ -88,11 +88,11 @@
    "status": "approved",
    "payload": {
     "title": "Reduce after-call work and idle time for collection agents",
-    "prd_id": "2acfe769-4b6d-4d7e-90b0-1624062b5e80",
-    "summary": "CASE-54: approve PRD “Reduce after-call work and idle time for collection agents” v5",
+    "prd_id": "ffedda5e-8a94-4461-8a67-a5085911a589",
+    "summary": "CASE-70: approve PRD “Reduce after-call work and idle time for collection agents” v5",
     "version": 5,
-    "tool_call_id": "c4a3fb66-ca28-4df9-a6f6-dcd4e0b35cae",
-    "markdown_diff": "--- v1\n+++ v5\n@@ -3,65 +3,100 @@\n | | |\n |---|---|\n | Case | CASE-54 |\n-| Version | v1 |\n+| Version | v5 |\n | Status | draft |\n-| Change | PRD created |\n+| Change | First full draft from discovery |\n \n \n ## Problem\n-—\n+Agents lose about 30% of logged time to after-call work (typed dispositions) and 18% to dialler idle time, capping connects at ~55/agent/day.\n \n ## Goals\n-—\n+- Move Connects per agent per day from 55 to 70\n \n ## Non-goals\n-—\n+- Changes outside the workflow described here\n \n ## Users and personas\n-—\n+- **Collection agent** (120): Types free-text notes after every call\n+- **Team lead** (12): Cannot see where agent time goes\n \n ## Current state and baseline\n-—\n+Agents lose about 30% of logged time to after-call work (typed dispositions) and 18% to dialler idle time, capping connects at ~55/agent/day.\n+\n+| Metric | Value | Source |\n+|---|---|---|\n+| Connects per agent per day | 55 | assumption: ops head to confirm |\n+| After-call work share | 30% | verified: agent_activity acw_secs |\n+\n+## Proposed solution\n+Disposition templates with one-tap outcomes and auto-drafted call notes the agent confirms; dialler pacing tuned per team.\n+\n+## Alternatives considered\n+### Disposition templates (no AI)\n+- Pros: cheap; fast\n+- Cons: less flexible\n+\n+### Auto-drafted AI call notes confirmed by the agent\n+- Pros: cuts typing\n+- Cons: review needed\n+\n+### Dialler pacing per team\n+- Pros: cuts idle\n+- Cons: tuning effort\n+\n+### Fully automatic AI notes without agent review\n+- Pros: —\n+- Cons: —\n+- Why not: Compliance needs the agent to confirm what was promised\n+\n+### Hire more agents\n+- Pros: —\n+- Cons: —\n+- Why not: Does not fix wasted time\n \n \n-## Proposed solution\n-—\n-\n-## Alternatives considered\n-—\n-\n ## User stories\n-—\n+- **US-1** As a , I want , so that .\n+- **US-2** As a , I want , so that .\n \n ## Functional requirements\n-—\n+- **FR-1** Disposition templates per outcome (PTP, RTP, wrong number, callback)\n+- **FR-2** Auto-drafted notes from the template, editable before save\n+- **FR-3** Daily ACW/idle report per agent\n \n ## Non-functional requirements\n-—\n+- **NFR-1** [] Every change is audited\n \n ## Edge cases\n-—\n+- Call drops mid-wrap-up\n+- Agent edits a promised amount in the draft\n+- Template missing for a new outcome\n+- Respect BR-COMP-007\n \n ## Open questions\n-—\n+- [open] Who owns the rollout communication?\n \n ## Dependencies\n-—\n+- CollectPro release train\n \n ## Risks\n-—\n+- Adoption: users keep the old workaround\n \n ## Acceptance criteria\n-—\n+- **AC-1** (US-1): **Given** a user in the story “As an agent I pick a disposition template so I finish wrap-up in under 30 seconds” **When** they complete the flow **Then** the outcome is saved and audited\n+- **AC-2** (US-2): **Given** a user in the story “As a team lead I see ACW and idle time per agent daily” **When** they complete the flow **Then** the outcome is saved and audited\n \n ## Success metrics\n-—\n+| Metric | Baseline | Target | Method | Timeframe |\n+|---|---|---|---|---|\n+| Connects per agent per day | 55 | 70 | agent_activity.connects average | 8 weeks after rollout |\n \n ## Rollout plan\n-—\n+Pilot with one team for two weeks, then all teams.\n \n ## Decision log\n —\n \n ## Assumptions\n-—\n+- [unverified] Connects per agent per day: assumption: ops head to confirm\n",
+    "tool_call_id": "c1ee7f34-6db5-4d14-be87-3356715e23eb",
+    "markdown_diff": "--- v1\n+++ v5\n@@ -3,65 +3,100 @@\n | | |\n |---|---|\n | Case | CASE-70 |\n-| Version | v1 |\n+| Version | v5 |\n | Status | draft |\n-| Change | PRD created |\n+| Change | First full draft from discovery |\n \n \n ## Problem\n-—\n+Agents lose about 30% of logged time to after-call work (typed dispositions) and 18% to dialler idle time, capping connects at ~55/agent/day.\n \n ## Goals\n-—\n+- Move Connects per agent per day from 55 to 70\n \n ## Non-goals\n-—\n+- Changes outside the workflow described here\n \n ## Users and personas\n-—\n+- **Collection agent** (120): Types free-text notes after every call\n+- **Team lead** (12): Cannot see where agent time goes\n \n ## Current state and baseline\n-—\n+Agents lose about 30% of logged time to after-call work (typed dispositions) and 18% to dialler idle time, capping connects at ~55/agent/day.\n+\n+| Metric | Value | Source |\n+|---|---|---|\n+| Connects per agent per day | 55 | assumption: ops head to confirm |\n+| After-call work share | 30% | verified: agent_activity acw_secs |\n+\n+## Proposed solution\n+Disposition templates with one-tap outcomes and auto-drafted call notes the agent confirms; dialler pacing tuned per team.\n+\n+## Alternatives considered\n+### Auto-drafted AI call notes confirmed by the agent\n+- Pros: cuts typing\n+- Cons: review needed\n+\n+### Disposition templates (no AI)\n+- Pros: cheap; fast\n+- Cons: less flexible\n+\n+### Dialler pacing per team\n+- Pros: cuts idle\n+- Cons: tuning effort\n+\n+### Fully automatic AI notes without agent review\n+- Pros: —\n+- Cons: —\n+- Why not: Compliance needs the agent to confirm what was promised\n+\n+### Hire more agents\n+- Pros: —\n+- Cons: —\n+- Why not: Does not fix wasted time\n \n \n-## Proposed solution\n-—\n-\n-## Alternatives considered\n-—\n-\n ## User stories\n-—\n+- **US-1** As a , I want , so that .\n+- **US-2** As a , I want , so that .\n \n ## Functional requirements\n-—\n+- **FR-1** Disposition templates per outcome (PTP, RTP, wrong number, callback)\n+- **FR-2** Auto-drafted notes from the template, editable before save\n+- **FR-3** Daily ACW/idle report per agent\n \n ## Non-functional requirements\n-—\n+- **NFR-1** [] Every change is audited\n \n ## Edge cases\n-—\n+- Call drops mid-wrap-up\n+- Agent edits a promised amount in the draft\n+- Template missing for a new outcome\n+- Respect BR-COMP-007\n \n ## Open questions\n-—\n+- [open] Who owns the rollout communication?\n \n ## Dependencies\n-—\n+- CollectPro release train\n \n ## Risks\n-—\n+- Adoption: users keep the old workaround\n \n ## Acceptance criteria\n-—\n+- **AC-1** (US-1): **Given** a user in the story “As an agent I pick a disposition template so I finish wrap-up in under 30 seconds” **When** they complete the flow **Then** the outcome is saved and audited\n+- **AC-2** (US-2): **Given** a user in the story “As a team lead I see ACW and idle time per agent daily” **When** they complete the flow **Then** the outcome is saved and audited\n \n ## Success metrics\n-—\n+| Metric | Baseline | Target | Method | Timeframe |\n+|---|---|---|---|---|\n+| Connects per agent per day | 55 | 70 | agent_activity.connects average | 8 weeks after rollout |\n \n ## Rollout plan\n-—\n+Pilot with one team for two weeks, then all teams.\n \n ## Decision log\n —\n \n ## Assumptions\n-—\n+- [unverified] Connects per agent per day: assumption: ops head to confirm\n",
     "approver_names": [],
     "changed_sections": [
      "problem",
@@ -121,6 +121,15 @@
  ],
  "tool_calls": [
   {
+   "tool_name": "record_assumption",
+   "status": "ok",
+   "input": {
+    "statement": "Connects per agent per day is ~55 (ops head estimate)"
+   },
+   "output_summary": "{\"assumption_id\": \"de47b5e2-d136-4655-b518-b288c1ca2893\", \"status\": \"unverified\"}",
+   "created_at": "2026-12-13 14:24:27.669176+00:00"
+  },
+  {
    "tool_name": "classify",
    "status": "ok",
    "input": {
@@ -137,8 +146,8 @@
     "evidence_ids": [],
     "requester_explanation": null
    },
-   "output_summary": "{\"version\": 1, \"label\": \"feature\", \"changed\": true, \"message_id\": \"c9d11a5c-a5cb-4f16-a284-136d6a96e10f\"}",
-   "created_at": "2026-12-13 14:10:08.146183+00:00"
+   "output_summary": "{\"version\": 1, \"label\": \"feature\", \"changed\": true, \"message_id\": \"c1988a32-22c2-48b7-bb06-c7168d665445\"}",
+   "created_at": "2026-12-13 14:24:27.670190+00:00"
   },
   {
    "tool_name": "record_assumption",
@@ -146,17 +155,8 @@
    "input": {
     "statement": "AI is the right lever for agent productivity (requester's wording)"
    },
-   "output_summary": "{\"assumption_id\": \"6f9c9a28-7cf1-4ab0-af38-6e183bf9f75d\", \"status\": \"unverified\"}",
-   "created_at": "2026-12-13 14:10:08.147561+00:00"
-  },
-  {
-   "tool_name": "record_assumption",
-   "status": "ok",
-   "input": {
-    "statement": "Connects per agent per day is ~55 (ops head estimate)"
-   },
-   "output_summary": "{\"assumption_id\": \"bb456d6f-a844-41de-ac37-deb869f5a7bf\", \"status\": \"unverified\"}",
-   "created_at": "2026-12-13 14:10:08.148441+00:00"
+   "output_summary": "{\"assumption_id\": \"9144b81e-9987-4b97-85ae-8c16d633f3bc\", \"status\": \"unverified\"}",
+   "created_at": "2026-12-13 14:24:27.670325+00:00"
   },
   {
    "tool_name": "query_metrics_for_discovery",
@@ -164,8 +164,8 @@
    "input": {
     "sql": "SELECT avg(acw_secs::float / nullif(talk_secs + acw_secs + idle_secs, 0)) AS acw_share, avg(idle_secs::float / nullif(talk_secs + acw_secs + idle_secs, 0)) AS idle_share FROM agent_activity"
    },
-   "output_summary": "{\"columns\": [\"acw_share\", \"idle_share\"], \"rows\": [[0.3273926567532206, 0.1964420205984971]], \"truncated\": false, \"evidence_id\": \"56e36eb9-6a4f-4860-926d-0aedf462cd0b\"}",
-   "created_at": "2026-12-13 14:10:08.150908+00:00"
+   "output_summary": "{\"columns\": [\"acw_share\", \"idle_share\"], \"rows\": [[0.3273926567532206, 0.1964420205984971]], \"truncated\": false, \"evidence_id\": \"326ffaa0-2f5d-4ec3-82c7-c5ba01341314\"}",
+   "created_at": "2026-12-13 14:24:27.676401+00:00"
   },
   {
    "tool_name": "post_message",
@@ -173,8 +173,8 @@
    "input": {
     "text": "Before we commit to \"AI\": the data says ~30% of logged time is after-call work and ~18% dialler idle. The problem to solve is that time; AI notes are one option among others."
    },
-   "output_summary": "{\"message_id\": \"2e3ac4f4-d88c-441a-ae23-4c48463d8f12\"}",
-   "created_at": "2026-12-13 14:10:08.170308+00:00"
+   "output_summary": "{\"message_id\": \"4c9ee5c4-1359-4c9e-acb1-9151ed53a88f\"}",
+   "created_at": "2026-12-13 14:24:27.691946+00:00"
   },
   {
    "tool_name": "start_prd",
@@ -182,8 +182,8 @@
    "input": {
     "title": "Reduce after-call work and idle time for collection agents"
    },
-   "output_summary": "{\"prd_id\": \"2acfe769-4b6d-4d7e-90b0-1624062b5e80\", \"version\": 1, \"status\": \"draft\", \"case_status\": \"gathering\", \"sections\": [\"problem\", \"goals\", \"non_goals\", \"personas\", \"current_state\", \"proposed_solution\", \"alternatives\", \"user_stories\", \"functional_requirements\", \"non_functional_requirements\", \"edge_cases\", \"open_questions\", \"dependencies\", \"risks\", \"acceptance_criteria\", \"success_metrics\", \"rollout\", \"assumptions\"]}",
-   "created_at": "2026-12-13 14:10:08.198455+00:00"
+   "output_summary": "{\"prd_id\": \"ffedda5e-8a94-4461-8a67-a5085911a589\", \"version\": 1, \"status\": \"draft\", \"case_status\": \"gathering\", \"sections\": [\"problem\", \"goals\", \"non_goals\", \"personas\", \"current_state\", \"proposed_solution\", \"alternatives\", \"user_stories\", \"functional_requirements\", \"non_functional_requirements\", \"edge_cases\", \"open_questions\", \"dependencies\", \"risks\", \"acceptance_criteria\", \"success_metrics\", \"rollout\", \"assumptions\"]}",
+   "created_at": "2026-12-13 14:24:27.714947+00:00"
   },
   {
    "tool_name": "record_discovery",
@@ -217,7 +217,7 @@
     ]
    },
    "output_summary": "this case has no PRD yet; call start_prd first",
-   "created_at": "2026-12-13 14:10:08.210282+00:00"
+   "created_at": "2026-12-13 14:24:27.725120+00:00"
   },
   {
    "tool_name": "add_alternative",
@@ -233,24 +233,8 @@
     "option": "Disposition templates (no AI)",
     "why_not": null
    },
-   "output_summary": "{\"prd_id\": \"2acfe769-4b6d-4d7e-90b0-1624062b5e80\", \"version\": 2, \"status\": \"draft\"}",
-   "created_at": "2026-12-13 14:10:08.251987+00:00"
-  },
-  {
-   "tool_name": "add_alternative",
-   "status": "ok",
-   "input": {
-    "cons": [
-     "review needed"
-    ],
-    "pros": [
-     "cuts typing"
-    ],
-    "option": "Auto-drafted AI call notes confirmed by the agent",
-    "why_not": null
-   },
-   "output_summary": "{\"prd_id\": \"2acfe769-4b6d-4d7e-90b0-1624062b5e80\", \"version\": 3, \"status\": \"draft\"}",
-   "created_at": "2026-12-13 14:10:08.253088+00:00"
+   "output_summary": "{\"prd_id\": \"ffedda5e-8a94-4461-8a67-a5085911a589\", \"version\": 3, \"status\": \"draft\"}",
+   "created_at": "2026-12-13 14:24:27.775346+00:00"
   },
   {
    "tool_name": "add_alternative",
@@ -265,8 +249,24 @@
     "option": "Dialler pacing per team",
     "why_not": null
    },
-   "output_summary": "{\"prd_id\": \"2acfe769-4b6d-4d7e-90b0-1624062b5e80\", \"version\": 4, \"status\": \"draft\"}",
-   "created_at": "2026-12-13 14:10:08.258807+00:00"
+   "output_summary": "{\"prd_id\": \"ffedda5e-8a94-4461-8a67-a5085911a589\", \"version\": 4, \"status\": \"draft\"}",
+   "created_at": "2026-12-13 14:24:27.776085+00:00"
+  },
+  {
+   "tool_name": "add_alternative",
+   "status": "ok",
+   "input": {
+    "cons": [
+     "review needed"
+    ],
+    "pros": [
+     "cuts typing"
+    ],
+    "option": "Auto-drafted AI call notes confirmed by the agent",
+    "why_not": null
+   },
+   "output_summary": "{\"prd_id\": \"ffedda5e-8a94-4461-8a67-a5085911a589\", \"version\": 2, \"status\": \"draft\"}",
+   "created_at": "2026-12-13 14:24:27.776405+00:00"
   },
   {
    "tool_name": "update_prd_sections",
@@ -275,8 +275,8 @@
     "patch_json": "{\"problem\": \"Agents lose about 30% of logged time to after-call work (typed dispositions) and 18% to dialler idle time, capping connects at ~55/agent/day.\", \"goals\": [\"Move Connects per agent per day from 55 to 70\"], \"non_goals\": [\"Changes outside the workflow described here\"], \"personas\": [{\"name\": \"Collection agent\", \"count\": 120, \"pain\": \"Types free-text notes after every call\"}, {\"name\": \"Team lead\", \"count\": 12, \"pain\": \"Cannot see where agent time goes\"}], \"current_state\": {\"description\": \"Agents lose about 30% of logged time to after-call work (typed dispositions) and 18% to dialler idle time, capping connects at ~55/agent/day.\", \"baseline_metrics\": [{\"name\": \"Connects per agent per day\", \"value\": \"55\", \"source\": \"assumption: ops head to confirm\"}, {\"name\": \"After-call work share\", \"value\": \"30%\", \"source\": \"verified: agent_activity acw_secs\"}]}, \"proposed_solution\": \"Disposition templates with one-tap outcomes and auto-drafted call notes the agent confirms; dialler pacing tuned per team.\", \"alternatives\": [{\"option\": \"Fully automatic AI notes without agent review\", \"pros\": [], \"cons\": [], \"why_not\": \"Compliance needs the agent to confirm what was promised\"}, {\"option\": \"Hire more agents\", \"pros\": [], \"cons\": [], \"why_not\": \"Does not fix wasted time\"}], \"user_stories\": [{\"text\": \"As an agent I pick a disposition template so I finish wrap-up in under 30 seconds\"}, {\"text\": \"As a team lead I see ACW and idle time per agent daily\"}], \"functional_requirements\": [{\"text\": \"Disposition templates per outcome (PTP, RTP, wrong number, callback)\", \"decision_codes\": []}, {\"text\": \"Auto-drafted notes from the template, editable before save\", \"decision_codes\": []}, {\"text\": \"Daily ACW/idle report per agent\", \"decision_codes\": []}], \"non_functional_requirements\": [{\"text\": \"Every change is audited\"}], \"edge_cases\": [\"Call drops mid-wrap-up\", \"Agent edits a promised amount in the draft\", \"Template missing for a new outcome\", \"Respect BR-COMP-007\"], \"open_questions\": [{\"q\": \"Who owns the rollout communication?\", \"owner\": \"ops_manager\"}], \"dependencies\": [\"CollectPro release train\"], \"risks\": [\"Adoption: users keep the old workaround\"], \"acceptance_criteria\": [{\"given\": \"a user in the story “As an agent I pick a disposition template so I finish wrap-up in under 30 seconds”\", \"when\": \"they complete the flow\", \"then\": \"the outcome is saved and audited\", \"story_id\": \"US-1\"}, {\"given\": \"a user in the story “As a team lead I see ACW and idle time per agent daily”\", \"when\": \"they complete the flow\", \"then\": \"the outcome is saved and audited\", \"story_id\": \"US-2\"}], \"success_metrics\": [{\"name\": \"Connects per agent per day\", \"baseline\": \"55\", \"target\": \"70\", \"method\": \"agent_activity.connects average\", \"timeframe\": \"8 weeks after rollout\"}], \"rollout\": \"Pilot with one team for two weeks, then all teams.\", \"assumptions\": [{\"text\": \"Connects per agent per day: assumption: ops head to confirm\"}]}",
     "change_reason": "First full draft from discovery"
    },
-   "output_summary": "{\"prd_id\": \"2acfe769-4b6d-4d7e-90b0-1624062b5e80\", \"version\": 5, \"status\": \"draft\"}",
-   "created_at": "2026-12-13 14:10:08.312374+00:00"
+   "output_summary": "{\"prd_id\": \"ffedda5e-8a94-4461-8a67-a5085911a589\", \"version\": 5, \"status\": \"draft\"}",
+   "created_at": "2026-12-13 14:24:27.835912+00:00"
   },
   {
    "tool_name": "generate_tickets",
@@ -285,7 +285,7 @@
     "requester_update": "Tickets are on the board."
    },
    "output_summary": "the PRD has no approved version; call request_prd_approval first",
-   "created_at": "2026-12-13 14:10:08.339648+00:00"
+   "created_at": "2026-12-13 14:24:27.864419+00:00"
   },
   {
    "tool_name": "request_prd_approval",
@@ -297,8 +297,8 @@
     "requester_update": "PRD ready for approval.",
     "approver_user_ids": []
    },
-   "output_summary": "{\"status\": \"approval_requested\", \"group_id\": \"93b88b23-bb8d-4164-a0ad-26bc5582b6e4\", \"version\": 5, \"approver_roles\": [\"product_manager\", \"ops_manager\"], \"case_status\": \"gathering\"}",
-   "created_at": "2026-12-13 14:10:08.351624+00:00"
+   "output_summary": "{\"status\": \"approval_requested\", \"group_id\": \"faed7aeb-4312-455b-ae77-35af65fa268f\", \"version\": 5, \"approver_roles\": [\"product_manager\", \"ops_manager\"], \"case_status\": \"gathering\"}",
+   "created_at": "2026-12-13 14:24:27.877062+00:00"
   },
   {
    "tool_name": "generate_tickets",
@@ -306,8 +306,8 @@
    "input": {
     "requester_update": "Tickets are on the board."
    },
-   "output_summary": "{\"prd_version\": 5, \"epic\": \"RES-36\", \"tickets\": [{\"key\": \"RES-36\", \"kind\": \"epic\", \"title\": \"Reduce after-call work and idle time for collection agents\"}, {\"key\": \"RES-37\", \"kind\": \"story\", \"title\": \"As an agent I pick a disposition template so I finish wrap-up in under 30 second\", \"role\": \"(scripted suggested_assignee_role)\"}, {\"key\": \"RES-38\", \"kind\": \"story\", \"title\": \"As a team lead I see ACW and idle time per agent daily\", \"role\": \"(scripted suggested_assignee_role)\"}], \"links\": [], \"case_s",
-   "created_at": "2026-12-13 14:10:08.715521+00:00"
+   "output_summary": "{\"prd_version\": 5, \"epic\": \"RES-50\", \"tickets\": [{\"key\": \"RES-50\", \"kind\": \"epic\", \"title\": \"Reduce after-call work and idle time for collection agents\"}, {\"key\": \"RES-51\", \"kind\": \"story\", \"title\": \"As an agent I pick a disposition template so I finish wrap-up in under 30 second\", \"role\": \"(scripted suggested_assignee_role)\"}, {\"key\": \"RES-52\", \"kind\": \"story\", \"title\": \"As a team lead I see ACW and idle time per agent daily\", \"role\": \"(scripted suggested_assignee_role)\"}], \"links\": [], \"case_s",
+   "created_at": "2026-12-13 14:24:28.233797+00:00"
   }
  ],
  "messages": [
@@ -336,7 +336,7 @@
    "body": "PRD ready for approval.",
    "meta": {
     "kind": "approval_requested",
-    "approval_group_id": "93b88b23-bb8d-4164-a0ad-26bc5582b6e4"
+    "approval_group_id": "faed7aeb-4312-455b-ae77-35af65fa268f"
    }
   },
   {
@@ -355,24 +355,24 @@
    "author_type": "agent",
    "body": "Delivery has started.",
    "meta": {
-    "job_id": "bb05ee93-4f8a-4943-bcd1-46790872b574",
+    "job_id": "6266c88c-dd84-42a8-b83f-dff716a83acc",
     "stop_reason": "end_turn"
    }
   }
  ],
  "tickets": [
   {
-   "key": "RES-36",
+   "key": "RES-50",
    "kind": "epic",
    "title": "Reduce after-call work and idle time for collection agents"
   },
   {
-   "key": "RES-37",
+   "key": "RES-51",
    "kind": "story",
    "title": "As an agent I pick a disposition template so I finish wrap-up in under 30 second"
   },
   {
-   "key": "RES-38",
+   "key": "RES-52",
    "kind": "story",
    "title": "As a team lead I see ACW and idle time per agent daily"
   }
@@ -380,7 +380,7 @@
  "llm": [],
  "prd": [
   {
-   "id": "2acfe769-4b6d-4d7e-90b0-1624062b5e80",
+   "id": "ffedda5e-8a94-4461-8a67-a5085911a589",
    "current_version": 5,
    "status": "approved",
    "content": {
@@ -421,6 +421,16 @@
     "alternatives": [
      {
       "cons": [
+       "review needed"
+      ],
+      "pros": [
+       "cuts typing"
+      ],
+      "option": "Auto-drafted AI call notes confirmed by the agent",
+      "why_not": ""
+     },
+     {
+      "cons": [
        "less flexible"
       ],
       "pros": [
@@ -428,16 +438,6 @@
        "fast"
       ],
       "option": "Disposition templates (no AI)",
-      "why_not": ""
-     },
-     {
-      "cons": [
-       "review needed"
-      ],
-      "pros": [
-       "cuts typing"
-      ],
-      "option": "Auto-drafted AI call notes confirmed by the agent",
       "why_not": ""
      },
      {

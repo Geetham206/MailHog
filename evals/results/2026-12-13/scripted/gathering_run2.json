@@ -2,7 +2,7 @@
  "results": [
   {
    "persona": "dash_collected_today",
-   "case": 100349,
+   "case": 328,
    "status": "gathering",
    "rounds": 2,
    "timed_out": false,
@@ -31,7 +31,7 @@
   },
   {
    "persona": "wa_not_received",
-   "case": 100350,
+   "case": 329,
    "status": "gathering",
    "rounds": 2,
    "timed_out": false,
@@ -60,7 +60,7 @@
   },
   {
    "persona": "dialer_slow",
-   "case": 100351,
+   "case": 330,
    "status": "gathering",
    "rounds": 2,
    "timed_out": false,
@@ -89,7 +89,7 @@
   },
   {
    "persona": "download_reports",
-   "case": 100352,
+   "case": 331,
    "status": "gathering",
    "rounds": 2,
    "timed_out": false,
@@ -118,7 +118,7 @@
   },
   {
    "persona": "numbers_mismatch",
-   "case": 100353,
+   "case": 332,
    "status": "gathering",
    "rounds": 2,
    "timed_out": false,
@@ -136,7 +136,7 @@
     "Could you tell me higher — for direction?"
    ],
    "cost_usd": 0.0,
-   "seconds": 0.7,
+   "seconds": 0.6,
    "questions": 4,
    "redundant": [],
    "off_target": [],
@@ -147,7 +147,7 @@
   },
   {
    "persona": "agent_productivity",
-   "case": 100354,
+   "case": 333,
    "status": "gathering",
    "rounds": 2,
    "timed_out": false,
@@ -165,7 +165,7 @@
     "Could you tell me how many agents — for team size?"
    ],
    "cost_usd": 0.0,
-   "seconds": 0.7,
+   "seconds": 0.6,
    "questions": 4,
    "redundant": [],
    "off_target": [],
@@ -176,7 +176,7 @@
   },
   {
    "persona": "ptp_zero",
-   "case": 100355,
+   "case": 334,
    "status": "gathering",
    "rounds": 1,
    "timed_out": false,
@@ -203,7 +203,7 @@
   },
   {
    "persona": "reports_500",
-   "case": 100356,
+   "case": 335,
    "status": "gathering",
    "rounds": 1,
    "timed_out": false,
@@ -230,7 +230,7 @@
   },
   {
    "persona": "recovery_negative",
-   "case": 100357,
+   "case": 336,
    "status": "gathering",
    "rounds": 1,
    "timed_out": false,
@@ -244,7 +244,7 @@
     "Could you tell me reversal — for reversals today?"
    ],
    "cost_usd": 0.0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "questions": 2,
    "redundant": [],
    "off_target": [],
@@ -255,7 +255,7 @@
   },
   {
    "persona": "calls_after_7",
-   "case": 100358,
+   "case": 337,
    "status": "gathering",
    "rounds": 2,
    "timed_out": false,
@@ -284,7 +284,7 @@
   },
   {
    "persona": "export_slow",
-   "case": 100359,
+   "case": 338,
    "status": "gathering",
    "rounds": 1,
    "timed_out": false,
@@ -311,7 +311,7 @@
   },
   {
    "persona": "login_issue",
-   "case": 100360,
+   "case": 339,
    "status": "gathering",
    "rounds": 2,
    "timed_out": false,
@@ -340,7 +340,7 @@
   },
   {
    "persona": "duplicate_sms",
-   "case": 100361,
+   "case": 340,
    "status": "gathering",
    "rounds": 1,
    "timed_out": false,
@@ -352,8 +352,8 @@
    ],
    "asked": [
     "Could you tell me since when — for since when?",
-    "Could you tell me which sms — for which sms?",
-    "Could you tell me how many — for how many?"
+    "Could you tell me how many — for how many?",
+    "Could you tell me which sms — for which sms?"
    ],
    "cost_usd": 0.0,
    "seconds": 0.4,
@@ -367,7 +367,7 @@
   },
   {
    "persona": "allocation_wrong",
-   "case": 100362,
+   "case": 341,
    "status": "gathering",
    "rounds": 1,
    "timed_out": false,
@@ -394,7 +394,7 @@
   },
   {
    "persona": "settlement_letter",
-   "case": 100363,
+   "case": 342,
    "status": "gathering",
    "rounds": 1,
    "timed_out": false,

@@ -1,8 +1,8 @@
 {
  "case": {
-  "id": "a16af547-0e70-408b-a84d-e33676dea97c",
-  "number": 50,
-  "display_id": "CASE-50",
+  "id": "fc94cef8-c82d-4a5a-b890-5fb465dc2430",
+  "number": 66,
+  "display_id": "CASE-66",
   "title": "We are seeing duplicate collections for some accounts",
   "requester_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
   "owner_id": null,
@@ -15,25 +15,25 @@
   "duplicate_of_id": null,
   "tokens_used": 0,
   "cost_usd": "0.0000",
-  "created_at": "2026-12-13T14:10:06.171093Z",
-  "updated_at": "2026-12-13T14:10:06.350587Z",
+  "created_at": "2026-12-13T14:24:25.610135Z",
+  "updated_at": "2026-12-13T14:24:25.823085Z",
   "closed_at": null,
   "classification_label": "bug",
   "classification_confidence": 0.6
  },
  "messages": [
   {
-   "id": "91a0dcc8-2ea6-4b61-8d36-bfd5806931fd",
-   "case_id": "a16af547-0e70-408b-a84d-e33676dea97c",
+   "id": "e521f1e6-9051-4549-bfda-828d8d309b79",
+   "case_id": "fc94cef8-c82d-4a5a-b890-5fb465dc2430",
    "author_type": "user",
    "author_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
    "body": "We are seeing duplicate collections for some accounts",
    "meta": {},
-   "created_at": "2026-12-13T14:10:06.171093Z"
+   "created_at": "2026-12-13T14:24:25.610135Z"
   },
   {
-   "id": "bf6e4d21-6ed5-4cee-8b49-9a7f32b9b321",
-   "case_id": "a16af547-0e70-408b-a84d-e33676dea97c",
+   "id": "98c28527-5a69-4a54-a2e4-3188e871e452",
+   "case_id": "fc94cef8-c82d-4a5a-b890-5fb465dc2430",
    "author_type": "agent",
    "author_id": null,
    "body": "My current read: this looks like a defect (the system is not doing what it is supposed to do) (confidence 60%). Why: Duplicate payments recorded.",
@@ -41,24 +41,24 @@
     "kind": "classification",
     "version": 1
    },
-   "created_at": "2026-12-13T14:10:06.252107Z"
+   "created_at": "2026-12-13T14:24:25.697667Z"
   },
   {
-   "id": "f3807f5e-a32b-4acd-b3d7-edc0d550077b",
-   "case_id": "a16af547-0e70-408b-a84d-e33676dea97c",
+   "id": "56dd458d-b78c-4732-bb31-ee09516f922f",
+   "case_id": "fc94cef8-c82d-4a5a-b890-5fb465dc2430",
    "author_type": "agent",
    "author_id": null,
    "body": "This needs the payments team; I've escalated with the full investigation.",
    "meta": {
     "kind": "escalation",
-    "escalation_id": "01646a8b-aed0-4fb6-979b-15f2f3843523"
+    "escalation_id": "7e027c50-4fab-45e1-b88a-481e5ac53799"
    },
-   "created_at": "2026-12-13T14:10:06.310304Z"
+   "created_at": "2026-12-13T14:24:25.781708Z"
   }
  ],
  "audit_verify": {
   "ok": true,
   "first_bad_id": null,
-  "count": 1478
+  "count": 2051
  }
 }

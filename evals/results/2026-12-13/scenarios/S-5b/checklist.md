@@ -1,6 +1,6 @@
 # S-5b
 
-Case CASE-50 — final status `escalated`
+Case CASE-66 — final status `escalated`
 
 | Must observe | Result | Detail |
 |---|---|---|

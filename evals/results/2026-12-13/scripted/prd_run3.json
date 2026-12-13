@@ -2,7 +2,7 @@
  "results": [
   {
    "ask": "S-2-AGENT-PROD",
-   "case": 100464,
+   "case": 443,
    "status": "gathering",
    "prd_status": "approved",
    "prd_version": 2,
@@ -20,11 +20,11 @@
    "justification": "structural judge (scripted mode): scores reflect section completeness",
    "error": null,
    "cost_usd": 0.0,
-   "seconds": 1.2
+   "seconds": 1.0
   },
   {
    "ask": "REPORT-EXPORT",
-   "case": 100465,
+   "case": 444,
    "status": "gathering",
    "prd_status": "approved",
    "prd_version": 2,
@@ -42,11 +42,11 @@
    "justification": "structural judge (scripted mode): scores reflect section completeness",
    "error": null,
    "cost_usd": 0.0,
-   "seconds": 1.4
+   "seconds": 1.1
   },
   {
    "ask": "SETTLEMENT-LETTER",
-   "case": 100466,
+   "case": 445,
    "status": "gathering",
    "prd_status": "approved",
    "prd_version": 2,
@@ -64,11 +64,11 @@
    "justification": "structural judge (scripted mode): scores reflect section completeness",
    "error": null,
    "cost_usd": 0.0,
-   "seconds": 1.2
+   "seconds": 1.3
   },
   {
    "ask": "BULK-ALLOCATION",
-   "case": 100467,
+   "case": 446,
    "status": "gathering",
    "prd_status": "approved",
    "prd_version": 2,
@@ -86,11 +86,11 @@
    "justification": "structural judge (scripted mode): scores reflect section completeness",
    "error": null,
    "cost_usd": 0.0,
-   "seconds": 1.2
+   "seconds": 1.0
   },
   {
    "ask": "CALLBACK-REMINDERS",
-   "case": 100468,
+   "case": 447,
    "status": "gathering",
    "prd_status": "approved",
    "prd_version": 2,
@@ -108,7 +108,7 @@
    "justification": "structural judge (scripted mode): scores reflect section completeness",
    "error": null,
    "cost_usd": 0.0,
-   "seconds": 1.2
+   "seconds": 1.0
   }
  ],
  "metrics": {

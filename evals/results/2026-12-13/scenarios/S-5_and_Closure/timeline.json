@@ -1,8 +1,8 @@
 {
  "case": {
-  "id": "30fff90a-c813-466c-99d9-5cb2f985ce4b",
-  "number": 49,
-  "display_id": "CASE-49",
+  "id": "ad25c62d-bce6-4736-baf1-d9044965c662",
+  "number": 65,
+  "display_id": "CASE-65",
   "title": "The collection dashboard is showing incorrect numbers.",
   "requester_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
   "owner_id": null,
@@ -15,25 +15,25 @@
   "duplicate_of_id": null,
   "tokens_used": 0,
   "cost_usd": "0.0000",
-  "created_at": "2026-12-13T14:09:53.211289Z",
-  "updated_at": "2026-12-13T14:10:05.825531Z",
+  "created_at": "2026-12-13T14:24:13.561554Z",
+  "updated_at": "2026-12-13T14:24:25.249100Z",
   "closed_at": null,
   "classification_label": "bug",
   "classification_confidence": 0.55
  },
  "messages": [
   {
-   "id": "353f53b8-6f19-4c7a-9c84-96e938dec410",
-   "case_id": "30fff90a-c813-466c-99d9-5cb2f985ce4b",
+   "id": "a7a6fbc8-a4d8-437c-a401-6e948d490409",
+   "case_id": "ad25c62d-bce6-4736-baf1-d9044965c662",
    "author_type": "user",
    "author_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
    "body": "The collection dashboard is showing incorrect numbers.",
    "meta": {},
-   "created_at": "2026-12-13T14:09:53.211289Z"
+   "created_at": "2026-12-13T14:24:13.561554Z"
   },
   {
-   "id": "b2be7cf8-9e75-479d-be4f-868bd14ea8c4",
-   "case_id": "30fff90a-c813-466c-99d9-5cb2f985ce4b",
+   "id": "2ba50873-4485-4814-98e4-d2dad61f6cb8",
+   "case_id": "ad25c62d-bce6-4736-baf1-d9044965c662",
    "author_type": "agent",
    "author_id": null,
    "body": "My current read: this looks like a defect (the system is not doing what it is supposed to do) (confidence 55%). Why: Wrong numbers on a dashboard tile.",
@@ -41,11 +41,11 @@
     "kind": "classification",
     "version": 1
    },
-   "created_at": "2026-12-13T14:09:53.282771Z"
+   "created_at": "2026-12-13T14:24:13.634833Z"
   },
   {
-   "id": "009674cd-1d11-4f7c-9ba8-2b1a0ec3c7d6",
-   "case_id": "30fff90a-c813-466c-99d9-5cb2f985ce4b",
+   "id": "75390a9e-a0fc-4f17-be79-f926e0b9c4c9",
+   "case_id": "ad25c62d-bce6-4736-baf1-d9044965c662",
    "author_type": "agent",
    "author_id": null,
    "body": "1. Which number on the dashboard looks wrong?\n   _Why I'm asking: To find the metric._\n\n2. Can you give one example date, and what the dashboard shows for it?\n   _Why I'm asking: To reproduce._\n\n3. What did you expect it to be, and from which source?\n   _Why I'm asking: To compare._",
@@ -53,62 +53,62 @@
     "kind": "questions",
     "to_user_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
     "question_ids": [
-     "a186ac51-6f1a-45bf-aa52-725c0b3f2fc7",
-     "508b3653-60a0-4cfc-8424-7c43aedf0e8b",
-     "bd2af959-b998-4898-8827-85aaa5b5fea8"
+     "ba59da02-1f2a-4e24-9cc1-e39431fc2ac4",
+     "1b2e4687-02d1-4ddc-ad91-dcfe982a9a95",
+     "56afb895-e39c-4ed3-9f8f-2bee9cf36eae"
     ]
    },
-   "created_at": "2026-12-13T14:09:53.284011Z"
+   "created_at": "2026-12-13T14:24:13.636106Z"
   },
   {
-   "id": "4acdd78b-f7bd-4c53-8781-b9021f23a73b",
-   "case_id": "30fff90a-c813-466c-99d9-5cb2f985ce4b",
+   "id": "5914d637-aa8e-464d-9399-635b7337b013",
+   "case_id": "ad25c62d-bce6-4736-baf1-d9044965c662",
    "author_type": "user",
    "author_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
    "body": "\"Collected today\" on the collections dashboard. PTP count and recovery % look fine to me. \"Collected today\" for 30 Nov 2026 shows ₹14,42,300 (115 payments) but our bank settlement for 30 Nov shows ₹16,78,150 — about ₹2.36 lakh missing. The bank settlement report finance sends every morning — it matches our ledger export.",
    "meta": {},
-   "created_at": "2026-12-13T14:09:53.357917Z"
+   "created_at": "2026-12-13T14:24:13.718647Z"
   },
   {
-   "id": "8f8cba7e-07e1-456c-91b8-bacb3bf63162",
-   "case_id": "30fff90a-c813-466c-99d9-5cb2f985ce4b",
+   "id": "e827623b-0bba-43b8-a12b-ad14df22994e",
+   "case_id": "ad25c62d-bce6-4736-baf1-d9044965c662",
    "author_type": "agent",
    "author_id": null,
    "body": "I found two causes and opened a fix for review.",
    "meta": {
     "kind": "pull_request",
-    "pr_url": "http://gitea:3000/resolve-bot/collectpro/pulls/24",
-    "approval_group_id": "52adb0ed-d4ba-4c17-9742-6f7e5861657b"
+    "pr_url": "http://gitea:3000/resolve-bot/collectpro/pulls/27",
+    "approval_group_id": "44150636-eaeb-45f3-b56d-db339f839fab"
    },
-   "created_at": "2026-12-13T14:09:57.701380Z"
+   "created_at": "2026-12-13T14:24:18.218481Z"
   },
   {
-   "id": "03cb7910-5f5b-4590-b596-51e7b36d8efc",
-   "case_id": "30fff90a-c813-466c-99d9-5cb2f985ce4b",
+   "id": "e787ea96-6de9-4427-bd70-75a8e26cd5b4",
+   "case_id": "ad25c62d-bce6-4736-baf1-d9044965c662",
    "author_type": "agent",
    "author_id": null,
    "body": "The fix is up for engineer review.",
    "meta": {
-    "job_id": "0b4a66b5-71f5-44e3-a668-66e874f4063f",
+    "job_id": "7bb10aca-e912-4708-b008-2dcaeb211035",
     "stop_reason": "end_turn"
    },
-   "created_at": "2026-12-13T14:09:58.780740Z"
+   "created_at": "2026-12-13T14:24:19.497394Z"
   },
   {
-   "id": "9a2d3d2b-ece8-426f-80a2-c98523f32079",
-   "case_id": "30fff90a-c813-466c-99d9-5cb2f985ce4b",
+   "id": "5217c27e-75c6-4ad1-8e8c-3eaa9d7c0547",
+   "case_id": "ad25c62d-bce6-4736-baf1-d9044965c662",
    "author_type": "system",
    "author_id": null,
-   "body": "The fix (PR #24) has been merged by the team. I'm now re-running the original checks against the merged code.",
+   "body": "The fix (PR #27) has been merged by the team. I'm now re-running the original checks against the merged code.",
    "meta": {
     "kind": "progress",
     "milestone": "pr.merged"
    },
-   "created_at": "2026-12-13T14:10:01.268485Z"
+   "created_at": "2026-12-13T14:24:19.995249Z"
   },
   {
-   "id": "38fdae03-9be6-478e-94dc-d093a8227d27",
-   "case_id": "30fff90a-c813-466c-99d9-5cb2f985ce4b",
+   "id": "11e16138-c5de-4a94-9bcc-55d3cf6a7b8b",
+   "case_id": "ad25c62d-bce6-4736-baf1-d9044965c662",
    "author_type": "system",
    "author_id": null,
    "body": "Good news — the checks passed and I've marked this case resolved. If the problem is still there, tell me (or use “not resolved”) within 3 days and I'll reopen it; otherwise it closes automatically.",
@@ -116,11 +116,11 @@
     "kind": "progress",
     "milestone": "case.resolved"
    },
-   "created_at": "2026-12-13T14:10:03.521859Z"
+   "created_at": "2026-12-13T14:24:22.189948Z"
   },
   {
-   "id": "b256de70-7d91-4ad4-8b4f-b693f70be27a",
-   "case_id": "30fff90a-c813-466c-99d9-5cb2f985ce4b",
+   "id": "b253514d-ef78-40fb-bc48-a94706722e1c",
+   "case_id": "ad25c62d-bce6-4736-baf1-d9044965c662",
    "author_type": "system",
    "author_id": null,
    "body": "I've reopened this case: the check after delivery did not pass (requester reported the outcome is not correct: Still wrong for 2 Dec.). I'm looking at it again, starting from what we already learned.",
@@ -128,24 +128,24 @@
     "kind": "progress",
     "milestone": "case.reopened"
    },
-   "created_at": "2026-12-13T14:10:05.825531Z"
+   "created_at": "2026-12-13T14:24:25.249100Z"
   },
   {
-   "id": "60632699-182b-48fe-b5b7-74f04e8eb3c0",
-   "case_id": "30fff90a-c813-466c-99d9-5cb2f985ce4b",
+   "id": "f83842e7-ed76-499e-8b10-b2b88c8040ff",
+   "case_id": "ad25c62d-bce6-4736-baf1-d9044965c662",
    "author_type": "agent",
    "author_id": null,
    "body": "Scripted agent: nothing further to do for now.",
    "meta": {
-    "job_id": "2ad02551-5cf1-4631-af0b-32e6f4523446",
+    "job_id": "9f4ec049-85a4-4912-9b88-c0577400e2e7",
     "stop_reason": "end_turn"
    },
-   "created_at": "2026-12-13T14:10:05.910303Z"
+   "created_at": "2026-12-13T14:24:25.322245Z"
   }
  ],
  "audit_verify": {
   "ok": true,
   "first_bad_id": null,
-  "count": 1464
+  "count": 2037
  }
 }

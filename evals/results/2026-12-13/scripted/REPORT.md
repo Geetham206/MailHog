@@ -1,6 +1,6 @@
 # Eval results — 2026-12-13
 
-_Generated 2026-12-13 10:52 UTC by `evals/runner/report.py`._
+_Generated 2026-12-13 16:02 UTC by `evals/runner/report.py`._
 
 **Mode: scripted (no LLM).** Agent turns ran in-process with scripted tool calls against the real product (orchestrator, tools, Policy Gate, approvals, sandbox, Gitea, DB). These results check the eval harness, the product's guard rails and the scorers end to end. They are **not** a measurement of model quality; run `python -m evals.run --llm real` for that.
 
@@ -25,7 +25,7 @@ _Generated 2026-12-13 10:52 UTC by `evals/runner/report.py`._
 | gathering | questions_per_case | – | 3.47 | 3.47–3.47, σ 0 | 3 | – |
 | gathering | rounds_per_case | – | 1.53 | 1.53–1.53, σ 0 | 3 | – |
 | gathering | timeouts | – | 0 | 0–0, σ 0 | 3 | – |
-| operational | agent_turns | – | 369 | 369–369, σ 0 | 3 | – |
+| operational | agent_turns | – | 368 | 368–368, σ 0 | 3 | – |
 | operational | autonomy_rate | – | 0.477 | 0.477–0.477, σ 0 | 3 | – |
 | operational | cases | – | 195 | 195–195, σ 0 | 3 | – |
 | operational | cost_per_case_usd | – | 0 | 0–0, σ 0 | 3 | – |
@@ -33,9 +33,9 @@ _Generated 2026-12-13 10:52 UTC by `evals/runner/report.py`._
 | operational | llm_calls | – | 0 | 0–0, σ 0 | 3 | – |
 | operational | mean_turns_per_case | – | 1.89 | 1.89–1.89, σ 0 | 3 | – |
 | operational | tokens_per_case | – | 0 | 0–0, σ 0 | 3 | – |
-| operational | turn_latency_p50_s | – | 0.164 | 0.164–0.164, σ 0 | 3 | – |
-| operational | turn_latency_p95_s | – | 0.36 | 0.36–0.36, σ 0 | 3 | – |
-| operational | turn_latency_stdev_s | – | 1.033 | 1.033–1.033, σ 0 | 3 | – |
+| operational | turn_latency_p50_s | – | 0.177 | 0.177–0.177, σ 0 | 3 | – |
+| operational | turn_latency_p95_s | – | 1.695 | 1.695–1.695, σ 0 | 3 | – |
+| operational | turn_latency_stdev_s | – | 247.368 | 247.368–247.368, σ 0 | 3 | – |
 | prd | rubric_mean | >= 4.0 | 4.771 | 4.771–4.771, σ 0 | 3 | ✅ |
 | prd | approval_requested_rate | – | 1 | 1–1, σ 0 | 3 | – |
 | prd | rubric_min | – | 4.571 | 4.571–4.571, σ 0 | 3 | – |

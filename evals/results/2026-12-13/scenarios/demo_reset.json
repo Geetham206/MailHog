@@ -1,9 +1,23 @@
 {
- "epoch": 11,
+ "epoch": 15,
  "closed_cases": [],
  "approvals_cancelled": 0,
  "follow_ups_cancelled": 0,
  "jobs_cancelled": 0,
+ "knowledge_removed": [
+  "resolution:CASE-56",
+  "resolution:CASE-61",
+  "resolution:CASE-60",
+  "resolution:CASE-33",
+  "resolution:CASE-32",
+  "resolution:CASE-58",
+  "resolution:CASE-57",
+  "resolution:CASE-50",
+  "resolution:CASE-48",
+  "resolution:CASE-52",
+  "resolution:CASE-49",
+  "resolution:CASE-14"
+ ],
  "config": [
   {
    "key": "calling_policy.window_end",

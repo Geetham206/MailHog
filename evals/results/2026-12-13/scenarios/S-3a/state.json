@@ -1,6 +1,6 @@
 {
  "case": {
-  "number": 51,
+  "number": 67,
   "status": "gathering",
   "type": "enhancement",
   "cost_usd": "0.0000",
@@ -38,6 +38,10 @@
  "hypotheses": [],
  "evidence": [
   {
+   "kind": "api",
+   "summary": "Config calling_policy.window_end [team:North] on staging = \"19:00\""
+  },
+  {
    "kind": "logs",
    "summary": "Logs “dialer.call_blocked”: 5 records (2026-12-12T15:14:48Z … 2026-12-12T15:07:10Z); top events dialer.call_blocked×5"
   },
@@ -48,10 +52,6 @@
   {
    "kind": "knowledge",
    "summary": "Intended behaviour per BR-COMP-007 v1: Collection agents may place recovery calls to a customer only between 08:00 and 19:00 in the customer's local time. Calls outside this window must be blocked by the dialer and logged. The window is modelled on regulator guidance for recovery calls and applies to every team; a team may configure a narrower window only with written Compliance sign-off."
-  },
-  {
-   "kind": "api",
-   "summary": "Config calling_policy.window_end [team:North] on staging = \"19:00\""
   }
  ],
  "fix_attempts": [],
@@ -59,18 +59,14 @@
  "approvals": [],
  "tool_calls": [
   {
-   "tool_name": "classify",
+   "tool_name": "read_config",
    "status": "ok",
    "input": {
-    "label": "bug",
-    "rationale": "Calls refused after 7 PM.",
-    "confidence": 0.5,
-    "alternatives": [],
-    "evidence_ids": [],
-    "requester_explanation": null
+    "key": "calling_policy.window_end",
+    "scope": "team:North"
    },
-   "output_summary": "{\"version\": 1, \"label\": \"bug\", \"changed\": true, \"message_id\": \"3124b3de-85dc-4c18-851d-e6c65f5b312c\"}",
-   "created_at": "2026-12-13 14:10:06.597339+00:00"
+   "output_summary": "{\"key\": \"calling_policy.window_end\", \"scope\": \"team:North\", \"env\": \"staging\", \"value\": \"19:00\", \"found\": true, \"evidence_id\": \"8e594ee7-8fbc-4b0f-bbca-e13efe1a19e1\"}",
+   "created_at": "2026-12-13 14:24:26.118512+00:00"
   },
   {
    "tool_name": "search_logs",
@@ -84,17 +80,21 @@
     "service": null
    },
    "output_summary": "{\"count\": 5, \"by_event\": {\"dialer.call_blocked\": 5}, \"records\": [{\"ts\": \"2026-12-12T15:14:48Z\", \"level\": \"INFO\", \"service\": \"dialer\", \"event\": \"dialer.call_blocked\", \"msg\": \"call blocked by calling policy\", \"fields\": {\"request_id\": \"req-8cdc017417c4\", \"agent_id\": 15, \"customer_id\": 584, \"team\": \"West-2\", \"reason\": \"outside_window\", \"window_start\": \"08:00\", \"window_end\": \"18:00\", \"customer_local_time\": \"20:44\", \"customer_timezone\": \"Asia/Kolkata\"}}, {\"ts\": \"2026-12-12T15:14:40Z\", \"level\": \"INFO\",",
-   "created_at": "2026-12-13 14:10:06.597961+00:00"
+   "created_at": "2026-12-13 14:24:26.120652+00:00"
   },
   {
-   "tool_name": "read_config",
+   "tool_name": "classify",
    "status": "ok",
    "input": {
-    "key": "calling_policy.window_end",
-    "scope": "team:North"
+    "label": "bug",
+    "rationale": "Calls refused after 7 PM.",
+    "confidence": 0.5,
+    "alternatives": [],
+    "evidence_ids": [],
+    "requester_explanation": null
    },
-   "output_summary": "{\"key\": \"calling_policy.window_end\", \"scope\": \"team:North\", \"env\": \"staging\", \"value\": \"19:00\", \"found\": true, \"evidence_id\": \"b0fb9c4d-c4dc-4a52-ba5f-22f61a071ab7\"}",
-   "created_at": "2026-12-13 14:10:06.601522+00:00"
+   "output_summary": "{\"version\": 1, \"label\": \"bug\", \"changed\": true, \"message_id\": \"978f38ba-0c41-4c8d-8b89-9e31136522be\"}",
+   "created_at": "2026-12-13 14:24:26.121633+00:00"
   },
   {
    "tool_name": "classify",
@@ -113,8 +113,18 @@
     "evidence_ids": [],
     "requester_explanation": null
    },
-   "output_summary": "{\"version\": 2, \"label\": \"enhancement\", \"changed\": true, \"message_id\": \"1b9d338d-d17f-496d-92e9-990aaa4f3c90\"}",
-   "created_at": "2026-12-13 14:10:06.638112+00:00"
+   "output_summary": "{\"version\": 2, \"label\": \"enhancement\", \"changed\": true, \"message_id\": \"8d6a9998-d3ff-4778-8e0d-166eaa3901bf\"}",
+   "created_at": "2026-12-13 14:24:26.161406+00:00"
+  },
+  {
+   "tool_name": "read_config",
+   "status": "ok",
+   "input": {
+    "key": "calling_policy.window_end",
+    "scope": "team:North"
+   },
+   "output_summary": "{\"key\": \"calling_policy.window_end\", \"scope\": \"team:North\", \"env\": \"staging\", \"value\": \"19:00\", \"found\": true, \"evidence_id\": \"9e005593-2b9a-4009-b8e3-a779a8aafa3c\"}",
+   "created_at": "2026-12-13 14:24:26.181397+00:00"
   },
   {
    "tool_name": "explain_intended_behaviour",
@@ -124,18 +134,8 @@
     "explanation": "Calls are allowed 08:00–19:00 customer local time under BR-COMP-007; North is configured correctly, so this is intended.",
     "exception_process": "Compliance owns the rule; raise an exception request with them."
    },
-   "output_summary": "{\"evidence_id\": \"fb681321-5dcf-454c-adfa-db5029d5c0f6\", \"message_id\": \"2ea04a69-09ab-45d8-a1cd-cd61d97147fc\", \"next\": \"re-classify if needed and move the case on (resolved is allowed with this knowledge evidence)\"}",
-   "created_at": "2026-12-13 14:10:06.661608+00:00"
-  },
-  {
-   "tool_name": "read_config",
-   "status": "ok",
-   "input": {
-    "key": "calling_policy.window_end",
-    "scope": "team:North"
-   },
-   "output_summary": "{\"key\": \"calling_policy.window_end\", \"scope\": \"team:North\", \"env\": \"staging\", \"value\": \"19:00\", \"found\": true, \"evidence_id\": \"56790205-2091-48ea-9d93-a6c1cb5e0e19\"}",
-   "created_at": "2026-12-13 14:10:06.662212+00:00"
+   "output_summary": "{\"evidence_id\": \"d9493919-e958-480c-bf2e-ef53e0d8e3ec\", \"message_id\": \"74945197-57bb-4ea2-b3d4-65a7786728bc\", \"next\": \"re-classify if needed and move the case on (resolved is allowed with this knowledge evidence)\"}",
+   "created_at": "2026-12-13 14:24:26.182386+00:00"
   }
  ],
  "messages": [
@@ -166,14 +166,14 @@
    "meta": {
     "kind": "intended_behaviour",
     "rule_code": "BR-COMP-007",
-    "evidence_id": "fb681321-5dcf-454c-adfa-db5029d5c0f6"
+    "evidence_id": "d9493919-e958-480c-bf2e-ef53e0d8e3ec"
    }
   },
   {
    "author_type": "agent",
    "body": "Explained; no change needed.",
    "meta": {
-    "job_id": "b1791df0-c707-457e-9671-8987c2856aff",
+    "job_id": "ac811031-f806-4efa-a478-33f7f9100011",
     "stop_reason": "end_turn"
    }
   }

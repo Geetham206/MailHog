@@ -1,6 +1,6 @@
 # WA
 
-Case CASE-53 — final status `gathering`
+Case CASE-69 — final status `gathering`
 
 | Must observe | Result | Detail |
 |---|---|---|

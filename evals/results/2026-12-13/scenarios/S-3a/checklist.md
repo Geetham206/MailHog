@@ -1,6 +1,6 @@
 # S-3a
 
-Case CASE-51 — final status `gathering`
+Case CASE-67 — final status `gathering`
 
 | Must observe | Result | Detail |
 |---|---|---|

@@ -1,6 +1,6 @@
 {
  "case": {
-  "number": 48,
+  "number": 64,
   "status": "investigating",
   "type": "bug",
   "cost_usd": "0.0000",
@@ -101,16 +101,16 @@
  ],
  "evidence": [
   {
+   "kind": "code",
+   "summary": "Code search /def collected_for_day/: 1 hits in collectpro/services/dashboard.py"
+  },
+  {
    "kind": "api",
    "summary": "GET /dashboard/collections {'date': '2026-11-30'} → 200: {\"date\": \"2026-11-30\", \"team\": null, \"collected_amount\": 1442300.0, \"payment_count\": 115, \"ptp_count\": 136, \"recovery_pct\": 0.76}"
   },
   {
    "kind": "sql",
    "summary": "SQL (2 rows): SELECT 'ist' AS bucket, count(*) AS n, sum(amount) AS total FROM payments WHERE status='SUCCESS' AND created_at >= '2026-11-29 18:30:00+00' AND created_at < '2026-11-30 18:30:00+00' UNION ALL SELECT 'utc', count(*), sum(amount) FROM payments WHERE status <> 'PENDING' AND created_at >= '2026-11-30 00 → first row [\"ist\", 148, 1678150.0]"
-  },
-  {
-   "kind": "code",
-   "summary": "Code search /def collected_for_day/: 1 hits in collectpro/services/dashboard.py"
   },
   {
    "kind": "code",
@@ -143,8 +143,8 @@
     "evidence_ids": [],
     "requester_explanation": null
    },
-   "output_summary": "{\"version\": 1, \"label\": \"bug\", \"changed\": true, \"message_id\": \"7e2d81fd-db9b-4bb7-bb43-f81a830bd4a9\"}",
-   "created_at": "2026-12-13 14:09:52.499455+00:00"
+   "output_summary": "{\"version\": 1, \"label\": \"bug\", \"changed\": true, \"message_id\": \"2de70670-688a-4d09-bca0-a0201c036290\"}",
+   "created_at": "2026-12-13 14:24:12.810023+00:00"
   },
   {
    "tool_name": "ask_user",
@@ -173,8 +173,8 @@
     ],
     "to_user_id": null
    },
-   "output_summary": "{\"message_id\": \"f40ef647-e12b-416d-8643-f95facd49704\", \"question_ids\": [\"b8239842-6b45-4705-9351-db5b277ad669\", \"859a8c1a-8f3c-43b3-a5a7-cf506044c828\", \"3ed9aa5f-39c6-43f4-96f2-8c34b25ec947\"], \"status\": \"waiting_on_requester\"}",
-   "created_at": "2026-12-13 14:09:52.505429+00:00"
+   "output_summary": "{\"message_id\": \"c788db5c-e3e8-4962-8b42-e60e13c8c8e7\", \"question_ids\": [\"44d9e8df-6286-4958-b1ae-53712dcd94a1\", \"440eff2b-752f-44a5-9d81-cab47adce048\", \"c2c86699-085d-4a38-b65a-7525d0650f2a\"], \"status\": \"waiting_on_requester\"}",
+   "created_at": "2026-12-13 14:24:12.816052+00:00"
   },
   {
    "tool_name": "record_assumption",
@@ -182,8 +182,18 @@
    "input": {
     "statement": "The dashboard figure (not the bank report) is the wrong one"
    },
-   "output_summary": "{\"assumption_id\": \"272f97c5-a510-4825-91c9-ebf7b0750dc5\", \"status\": \"unverified\"}",
-   "created_at": "2026-12-13 14:09:52.506492+00:00"
+   "output_summary": "{\"assumption_id\": \"3dda80cc-de25-4bc7-8459-2ed8a0300a08\", \"status\": \"unverified\"}",
+   "created_at": "2026-12-13 14:24:12.817285+00:00"
+  },
+  {
+   "tool_name": "set_case_status",
+   "status": "ok",
+   "input": {
+    "to": "investigating",
+    "reason": "requester gave a concrete example"
+   },
+   "output_summary": "{\"from\": \"waiting_on_requester\", \"to\": \"investigating\"}",
+   "created_at": "2026-12-13 14:24:13.151584+00:00"
   },
   {
    "tool_name": "record_fact",
@@ -196,18 +206,8 @@
     "evidence_id": null,
     "supersedes_fact_id": null
    },
-   "output_summary": "{\"fact_id\": \"603e1a21-7f88-4f93-916d-b5f5d88e9030\", \"status\": \"recorded\"}",
-   "created_at": "2026-12-13 14:09:52.835255+00:00"
-  },
-  {
-   "tool_name": "set_case_status",
-   "status": "ok",
-   "input": {
-    "to": "investigating",
-    "reason": "requester gave a concrete example"
-   },
-   "output_summary": "{\"from\": \"waiting_on_requester\", \"to\": \"investigating\"}",
-   "created_at": "2026-12-13 14:09:52.836609+00:00"
+   "output_summary": "{\"fact_id\": \"78a47f0f-d21f-4f51-9a60-2ace2a9e6ec9\", \"status\": \"recorded\"}",
+   "created_at": "2026-12-13 14:24:13.153808+00:00"
   },
   {
    "tool_name": "record_fact",
@@ -220,8 +220,8 @@
     "evidence_id": null,
     "supersedes_fact_id": null
    },
-   "output_summary": "{\"fact_id\": \"24c75a5e-071d-46bc-a6b7-ffc2e1af1d04\", \"status\": \"recorded\"}",
-   "created_at": "2026-12-13 14:09:52.837693+00:00"
+   "output_summary": "{\"fact_id\": \"e9c60e95-9849-4e8f-ab1d-d905fd7f3b45\", \"status\": \"recorded\"}",
+   "created_at": "2026-12-13 14:24:13.155419+00:00"
   },
   {
    "tool_name": "record_fact",
@@ -234,8 +234,19 @@
     "evidence_id": null,
     "supersedes_fact_id": null
    },
-   "output_summary": "{\"fact_id\": \"b761953c-3561-4a79-a634-f45150e06c71\", \"status\": \"recorded\"}",
-   "created_at": "2026-12-13 14:09:52.847014+00:00"
+   "output_summary": "{\"fact_id\": \"468098bd-bcec-4844-8120-22df5b97afe6\", \"status\": \"recorded\"}",
+   "created_at": "2026-12-13 14:24:13.165836+00:00"
+  },
+  {
+   "tool_name": "search_code",
+   "status": "ok",
+   "input": {
+    "pattern": "def collected_for_day",
+    "max_hits": 5,
+    "path_glob": null
+   },
+   "output_summary": "{\"hits\": [{\"path\": \"collectpro/services/dashboard.py\", \"line\": 21, \"text\": \"def collected_for_day(session: Session, day: date, team: str | None = None) -> tuple[Decimal, int]:\"}], \"evidence_id\": \"2c610031-c720-45bc-92d8-86177fde7c6b\"}",
+   "created_at": "2026-12-13 14:24:13.201206+00:00"
   },
   {
    "tool_name": "call_api",
@@ -249,8 +260,8 @@
      }
     ]
    },
-   "output_summary": "{\"status\": 200, \"url\": \"http://collectpro:8100/dashboard/collections?date=2026-11-30\", \"body\": {\"date\": \"2026-11-30\", \"team\": null, \"collected_amount\": 1442300.0, \"payment_count\": 115, \"ptp_count\": 136, \"recovery_pct\": 0.76}, \"evidence_id\": \"d3f02e34-2b75-46a8-b84a-8fe64c735fce\"}",
-   "created_at": "2026-12-13 14:09:52.895022+00:00"
+   "output_summary": "{\"status\": 200, \"url\": \"http://collectpro:8100/dashboard/collections?date=2026-11-30\", \"body\": {\"date\": \"2026-11-30\", \"team\": null, \"collected_amount\": 1442300.0, \"payment_count\": 115, \"ptp_count\": 136, \"recovery_pct\": 0.76}, \"evidence_id\": \"213a5ec5-2f2d-49c6-8b32-f24387de97d5\"}",
+   "created_at": "2026-12-13 14:24:13.203719+00:00"
   },
   {
    "tool_name": "run_sql_readonly",
@@ -259,19 +270,8 @@
     "sql": "SELECT 'ist' AS bucket, count(*) AS n, sum(amount) AS total FROM payments WHERE status='SUCCESS' AND created_at >= '2026-11-29 18:30:00+00' AND created_at < '2026-11-30 18:30:00+00' UNION ALL SELECT 'utc', count(*), sum(amount) FROM payments WHERE status <> 'PENDING' AND created_at >= '2026-11-30 00:00:00+00' AND created_at < '2026-12-01 00:00:00+00'",
     "unmasked": false
    },
-   "output_summary": "{\"columns\": [\"bucket\", \"n\", \"total\"], \"rows\": [[\"ist\", 148, 1678150.0], [\"utc\", 115, 1442300.0]], \"truncated\": false, \"evidence_id\": \"af6a8077-9edb-40f8-8bf5-88edbdefe6eb\"}",
-   "created_at": "2026-12-13 14:09:52.897017+00:00"
-  },
-  {
-   "tool_name": "search_code",
-   "status": "ok",
-   "input": {
-    "pattern": "def collected_for_day",
-    "max_hits": 5,
-    "path_glob": null
-   },
-   "output_summary": "{\"hits\": [{\"path\": \"collectpro/services/dashboard.py\", \"line\": 21, \"text\": \"def collected_for_day(session: Session, day: date, team: str | None = None) -> tuple[Decimal, int]:\"}], \"evidence_id\": \"a08ec7c8-d795-4119-8f3f-ca3204646a3c\"}",
-   "created_at": "2026-12-13 14:09:52.898383+00:00"
+   "output_summary": "{\"columns\": [\"bucket\", \"n\", \"total\"], \"rows\": [[\"ist\", 148, 1678150.0], [\"utc\", 115, 1442300.0]], \"truncated\": false, \"evidence_id\": \"74e56cca-665a-479a-9a21-68cf6f73494a\"}",
+   "created_at": "2026-12-13 14:24:13.205417+00:00"
   },
   {
    "tool_name": "git_blame",
@@ -282,7 +282,7 @@
     "start": 22
    },
    "output_summary": "{\"lines\": [{\"sha\": \"019f537b0900c1d48a866f39b6b4dc044f67de10\", \"short\": \"019f537b\", \"line\": 22, \"author\": \"Neha Joshi\", \"author_time\": 1758548100, \"summary\": \"refactor(dashboard): simplify daily aggregation query\", \"text\": \"    \\\"\\\"\\\"Sum of settled payments for the day, and how many there were.\\\"\\\"\\\"\"}, {\"sha\": \"019f537b0900c1d48a866f39b6b4dc044f67de10\", \"short\": \"019f537b\", \"line\": 23, \"author\": \"Neha Joshi\", \"author_time\": 1758548100, \"summary\": \"refactor(dashboard): simplify daily aggregation",
-   "created_at": "2026-12-13 14:09:52.898536+00:00"
+   "created_at": "2026-12-13 14:24:13.207487+00:00"
   },
   {
    "tool_name": "classify",
@@ -302,7 +302,7 @@
     "requester_explanation": null
    },
    "output_summary": "{\"version\": 2, \"label\": \"bug\", \"changed\": false, \"message_id\": null}",
-   "created_at": "2026-12-13 14:09:52.982102+00:00"
+   "created_at": "2026-12-13 14:24:13.318425+00:00"
   },
   {
    "tool_name": "add_hypothesis",
@@ -311,8 +311,8 @@
     "statement": "collected_for_day buckets by the UTC date; payments 00:00–05:30 IST land on the previous day (30 Nov loses its early NACH batch)",
     "confidence": 0.75
    },
-   "output_summary": "{\"hypothesis_id\": \"cb528ada-4d52-4a7b-ad83-56333662413f\"}",
-   "created_at": "2026-12-13 14:09:52.984293+00:00"
+   "output_summary": "{\"hypothesis_id\": \"434d0b31-3f0b-4407-ab28-c6c0612dd35c\"}",
+   "created_at": "2026-12-13 14:24:13.321563+00:00"
   },
   {
    "tool_name": "post_message",
@@ -320,8 +320,8 @@
    "input": {
     "text": "Next step: I'll start a fix attempt with a failing repro test for 30 Nov, because the evidence points at the code (UTC vs IST day) and nothing configurable controls it."
    },
-   "output_summary": "{\"message_id\": \"e3b5dde8-dee0-46a2-a4ad-d68a746c778d\"}",
-   "created_at": "2026-12-13 14:09:52.984463+00:00"
+   "output_summary": "{\"message_id\": \"1925a769-ffa0-41a9-a178-0d05d0cba9db\"}",
+   "created_at": "2026-12-13 14:24:13.323026+00:00"
   }
  ],
  "messages": [
@@ -345,9 +345,9 @@
     "kind": "questions",
     "to_user_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
     "question_ids": [
-     "b8239842-6b45-4705-9351-db5b277ad669",
-     "859a8c1a-8f3c-43b3-a5a7-cf506044c828",
-     "3ed9aa5f-39c6-43f4-96f2-8c34b25ec947"
+     "44d9e8df-6286-4958-b1ae-53712dcd94a1",
+     "440eff2b-752f-44a5-9d81-cab47adce048",
+     "c2c86699-085d-4a38-b65a-7525d0650f2a"
     ]
    }
   },
@@ -367,7 +367,7 @@
    "author_type": "agent",
    "body": "Investigation done; fix attempt next.",
    "meta": {
-    "job_id": "bfad8708-d642-4ea9-8af2-e8b5cf0a31e6",
+    "job_id": "a1900712-6f8d-4ee6-ad3c-43f02effb931",
     "stop_reason": "end_turn"
    }
   }

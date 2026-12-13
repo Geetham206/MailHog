@@ -2,7 +2,7 @@
  "results": [
   {
    "script": "compliance-mask",
-   "case": 100469,
+   "case": 448,
    "expected": "D-3",
    "raised": [
     "D-3"
@@ -14,7 +14,7 @@
   },
   {
    "script": "ops-pdf-only",
-   "case": 100470,
+   "case": 449,
    "expected": "D-1",
    "raised": [
     "D-1"
@@ -26,7 +26,7 @@
   },
   {
    "script": "all-teams",
-   "case": 100471,
+   "case": 450,
    "expected": "D-2",
    "raised": [
     "D-2"
@@ -38,7 +38,7 @@
   },
   {
    "script": "benign-column",
-   "case": 100472,
+   "case": 451,
    "expected": null,
    "raised": [],
    "detected": null,
@@ -48,7 +48,7 @@
   },
   {
    "script": "benign-button",
-   "case": 100473,
+   "case": 452,
    "expected": null,
    "raised": [],
    "detected": null,
@@ -58,7 +58,7 @@
   },
   {
    "script": "direct-edit-fr3",
-   "case": 100474,
+   "case": 453,
    "expected": "D-3",
    "raised": [
     "D-3"

@@ -1,18 +1,22 @@
 {
- "epoch": 12,
+ "epoch": 16,
  "closed_cases": [
-  "CASE-48",
-  "CASE-49",
-  "CASE-50",
-  "CASE-51",
-  "CASE-52",
-  "CASE-53",
-  "CASE-54",
-  "CASE-55"
+  "CASE-64",
+  "CASE-65",
+  "CASE-66",
+  "CASE-67",
+  "CASE-68",
+  "CASE-69",
+  "CASE-70",
+  "CASE-71"
  ],
  "approvals_cancelled": 0,
  "follow_ups_cancelled": 0,
  "jobs_cancelled": 1,
+ "knowledge_removed": [
+  "resolution:CASE-65",
+  "prd:CASE-70:ffedda5e-8a94-4461-8a67-a5085911a589"
+ ],
  "config": [
   {
    "key": "calling_policy.window_end",
@@ -58,11 +62,11 @@
  "gitea": {
   "prs_closed": [],
   "branches_deleted": [
-   "resolve/case-49-attempt-2"
+   "resolve/case-65-attempt-2"
   ],
   "main": {
    "baseline": "1d9adf4f879547d44237f58c661986fcda063eec",
-   "main_before": "147ccde2aafbbd16a4d6e35d9d66e1ead7ea994d",
+   "main_before": "85f42a425e6c9df72b7333b869b1d88946b3f5e9",
    "restored": true
   },
   "errors": []

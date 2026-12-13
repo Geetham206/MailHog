@@ -1,6 +1,6 @@
 {
  "case": {
-  "number": 52,
+  "number": 68,
   "status": "gathering",
   "type": "config_ops",
   "cost_usd": "0.0000",
@@ -41,7 +41,7 @@
   },
   {
    "kind": "config",
-   "summary": "Applied approved config change calling_policy.window_end (scope team:West-2) = '19:00' on staging; previous value '18:00'. Approval group 916d23bc-4bc6-4661-bf38-5a73bf7c18c5."
+   "summary": "Applied approved config change calling_policy.window_end (scope team:West-2) = '19:00' on staging; previous value '18:00'. Approval group f7294fcf-de2b-4f12-9160-27dc50d9e102."
   }
  ],
  "fix_attempts": [],
@@ -55,11 +55,11 @@
     "env": "staging",
     "key": "calling_policy.window_end",
     "scope": "team:West-2",
-    "summary": "CASE-52: set calling_policy.window_end [team:West-2] on staging from '18:00' to '19:00'. BR-COMP-007 allows calls until 19:00 customer local time; West-2 is set to 18:00.",
+    "summary": "CASE-68: set calling_policy.window_end [team:West-2] on staging from '18:00' to '19:00'. BR-COMP-007 allows calls until 19:00 customer local time; West-2 is set to 18:00.",
     "new_value": "19:00",
     "old_value": "18:00",
     "rationale": "BR-COMP-007 allows calls until 19:00 customer local time; West-2 is set to 18:00.",
-    "tool_call_id": "f90a9974-83d9-4031-ac68-81239e481273",
+    "tool_call_id": "02e2845e-4fc9-4601-9156-422474ad3851",
     "requested_by_tool": "propose_config_change",
     "business_rule_codes": [
      "BR-COMP-007"
@@ -74,11 +74,11 @@
     "env": "staging",
     "key": "calling_policy.window_end",
     "scope": "team:West-2",
-    "summary": "CASE-52: set calling_policy.window_end [team:West-2] on staging from '18:00' to '19:00'. BR-COMP-007 allows calls until 19:00 customer local time; West-2 is set to 18:00.",
+    "summary": "CASE-68: set calling_policy.window_end [team:West-2] on staging from '18:00' to '19:00'. BR-COMP-007 allows calls until 19:00 customer local time; West-2 is set to 18:00.",
     "new_value": "19:00",
     "old_value": "18:00",
     "rationale": "BR-COMP-007 allows calls until 19:00 customer local time; West-2 is set to 18:00.",
-    "tool_call_id": "f90a9974-83d9-4031-ac68-81239e481273",
+    "tool_call_id": "02e2845e-4fc9-4601-9156-422474ad3851",
     "requested_by_tool": "propose_config_change",
     "business_rule_codes": [
      "BR-COMP-007"
@@ -87,6 +87,20 @@
   }
  ],
  "tool_calls": [
+  {
+   "tool_name": "classify",
+   "status": "ok",
+   "input": {
+    "label": "bug",
+    "rationale": "Calls blocked after 7 PM.",
+    "confidence": 0.5,
+    "alternatives": [],
+    "evidence_ids": [],
+    "requester_explanation": null
+   },
+   "output_summary": "{\"version\": 1, \"label\": \"bug\", \"changed\": true, \"message_id\": \"99586774-193b-4a8d-9ae3-f11498aa89c3\"}",
+   "created_at": "2026-12-13 14:24:26.557507+00:00"
+  },
   {
    "tool_name": "search_logs",
    "status": "ok",
@@ -99,21 +113,7 @@
     "service": null
    },
    "output_summary": "{\"count\": 5, \"by_event\": {\"dialer.call_blocked\": 5}, \"records\": [{\"ts\": \"2026-12-12T15:14:48Z\", \"level\": \"INFO\", \"service\": \"dialer\", \"event\": \"dialer.call_blocked\", \"msg\": \"call blocked by calling policy\", \"fields\": {\"request_id\": \"req-8cdc017417c4\", \"agent_id\": 15, \"customer_id\": 584, \"team\": \"West-2\", \"reason\": \"outside_window\", \"window_start\": \"08:00\", \"window_end\": \"18:00\", \"customer_local_time\": \"20:44\", \"customer_timezone\": \"Asia/Kolkata\"}}, {\"ts\": \"2026-12-12T15:14:40Z\", \"level\": \"INFO\",",
-   "created_at": "2026-12-13 14:10:06.945932+00:00"
-  },
-  {
-   "tool_name": "classify",
-   "status": "ok",
-   "input": {
-    "label": "bug",
-    "rationale": "Calls blocked after 7 PM.",
-    "confidence": 0.5,
-    "alternatives": [],
-    "evidence_ids": [],
-    "requester_explanation": null
-   },
-   "output_summary": "{\"version\": 1, \"label\": \"bug\", \"changed\": true, \"message_id\": \"135689f1-b539-49c2-aafb-e14e45dd4231\"}",
-   "created_at": "2026-12-13 14:10:06.946612+00:00"
+   "created_at": "2026-12-13 14:24:26.559465+00:00"
   },
   {
    "tool_name": "read_config",
@@ -122,8 +122,8 @@
     "key": "calling_policy.window_end",
     "scope": "team:West-2"
    },
-   "output_summary": "{\"key\": \"calling_policy.window_end\", \"scope\": \"team:West-2\", \"env\": \"staging\", \"value\": \"18:00\", \"found\": true, \"evidence_id\": \"ef8e2cc9-60b3-4c57-93df-594c834a06ea\"}",
-   "created_at": "2026-12-13 14:10:06.947382+00:00"
+   "output_summary": "{\"key\": \"calling_policy.window_end\", \"scope\": \"team:West-2\", \"env\": \"staging\", \"value\": \"18:00\", \"found\": true, \"evidence_id\": \"6d144ba3-870f-4219-b999-710310ae0eb6\"}",
+   "created_at": "2026-12-13 14:24:26.560181+00:00"
   },
   {
    "tool_name": "classify",
@@ -136,8 +136,8 @@
     "evidence_ids": [],
     "requester_explanation": null
    },
-   "output_summary": "{\"version\": 2, \"label\": \"config_ops\", \"changed\": true, \"message_id\": \"09b19673-cc5d-4478-9c80-b618bf5fd854\"}",
-   "created_at": "2026-12-13 14:10:06.985962+00:00"
+   "output_summary": "{\"version\": 2, \"label\": \"config_ops\", \"changed\": true, \"message_id\": \"371c2158-860d-480e-93ba-d190f92130cb\"}",
+   "created_at": "2026-12-13 14:24:26.600885+00:00"
   },
   {
    "tool_name": "propose_config_change",
@@ -154,8 +154,8 @@
      "BR-COMP-007"
     ]
    },
-   "output_summary": "{\"status\": \"approval_requested\", \"group_id\": \"916d23bc-4bc6-4661-bf38-5a73bf7c18c5\", \"approver_roles\": [\"ops_manager\", \"compliance_officer\"], \"change\": {\"key\": \"calling_policy.window_end\", \"scope\": \"team:West-2\", \"new_value\": \"19:00\", \"old_value\": \"18:00\", \"env\": \"staging\", \"rationale\": \"BR-COMP-007 allows calls until 19:00 customer local time; West-2 is set to 18:00.\", \"business_rule_codes\": [\"BR-COMP-007\"], \"summary\": \"CASE-52: set calling_policy.window_end [team:West-2] on staging from '18:00",
-   "created_at": "2026-12-13 14:10:06.989435+00:00"
+   "output_summary": "{\"status\": \"approval_requested\", \"group_id\": \"f7294fcf-de2b-4f12-9160-27dc50d9e102\", \"approver_roles\": [\"ops_manager\", \"compliance_officer\"], \"change\": {\"key\": \"calling_policy.window_end\", \"scope\": \"team:West-2\", \"new_value\": \"19:00\", \"old_value\": \"18:00\", \"env\": \"staging\", \"rationale\": \"BR-COMP-007 allows calls until 19:00 customer local time; West-2 is set to 18:00.\", \"business_rule_codes\": [\"BR-COMP-007\"], \"summary\": \"CASE-68: set calling_policy.window_end [team:West-2] on staging from '18:00",
+   "created_at": "2026-12-13 14:24:26.603883+00:00"
   },
   {
    "tool_name": "post_progress_update",
@@ -165,7 +165,7 @@
     "email": false
    },
    "output_summary": "{\"posted\": true}",
-   "created_at": "2026-12-13 14:10:07.322647+00:00"
+   "created_at": "2026-12-13 14:24:26.919275+00:00"
   }
  ],
  "messages": [
@@ -195,7 +195,7 @@
    "body": "Calls after 7 PM aren't allowed (BR-COMP-007), but your team was wrongly cut off at 6 PM; I've asked to fix that.",
    "meta": {
     "kind": "approval_requested",
-    "approval_group_id": "916d23bc-4bc6-4661-bf38-5a73bf7c18c5"
+    "approval_group_id": "f7294fcf-de2b-4f12-9160-27dc50d9e102"
    }
   },
   {
@@ -210,7 +210,7 @@
    "author_type": "agent",
    "body": "Done.",
    "meta": {
-    "job_id": "65dca67e-acb0-403b-a690-b706fc1e2eb9",
+    "job_id": "658f74fa-3e7f-4a9c-8a7d-5cf304e9440d",
     "stop_reason": "end_turn"
    }
   }

@@ -2,7 +2,7 @@
  "results": [
   {
    "persona": "dash_collected_today",
-   "case": 100364,
+   "case": 343,
    "status": "gathering",
    "rounds": 2,
    "timed_out": false,
@@ -14,8 +14,8 @@
     "reported_value"
    ],
    "asked": [
-    "Could you tell me date — for example date?",
     "Could you tell me which number — for affected metric?",
+    "Could you tell me date — for example date?",
     "Could you tell me dashboard show — for reported value?",
     "Could you tell me expect — for expected value?"
    ],
@@ -31,7 +31,7 @@
   },
   {
    "persona": "wa_not_received",
-   "case": 100365,
+   "case": 344,
    "status": "gathering",
    "rounds": 2,
    "timed_out": false,
@@ -49,7 +49,7 @@
     "Could you tell me sms — for other channels?"
    ],
    "cost_usd": 0.0,
-   "seconds": 0.5,
+   "seconds": 0.6,
    "questions": 4,
    "redundant": [],
    "off_target": [],
@@ -60,7 +60,7 @@
   },
   {
    "persona": "dialer_slow",
-   "case": 100366,
+   "case": 345,
    "status": "gathering",
    "rounds": 2,
    "timed_out": false,
@@ -78,7 +78,7 @@
     "Could you tell me who — for who affected?"
    ],
    "cost_usd": 0.0,
-   "seconds": 0.7,
+   "seconds": 0.6,
    "questions": 4,
    "redundant": [],
    "off_target": [],
@@ -89,7 +89,7 @@
   },
   {
    "persona": "download_reports",
-   "case": 100367,
+   "case": 346,
    "status": "gathering",
    "rounds": 2,
    "timed_out": false,
@@ -118,7 +118,7 @@
   },
   {
    "persona": "numbers_mismatch",
-   "case": 100368,
+   "case": 347,
    "status": "gathering",
    "rounds": 2,
    "timed_out": false,
@@ -147,7 +147,7 @@
   },
   {
    "persona": "agent_productivity",
-   "case": 100369,
+   "case": 348,
    "status": "gathering",
    "rounds": 2,
    "timed_out": false,
@@ -176,7 +176,7 @@
   },
   {
    "persona": "ptp_zero",
-   "case": 100370,
+   "case": 349,
    "status": "gathering",
    "rounds": 1,
    "timed_out": false,
@@ -203,7 +203,7 @@
   },
   {
    "persona": "reports_500",
-   "case": 100371,
+   "case": 350,
    "status": "gathering",
    "rounds": 1,
    "timed_out": false,
@@ -230,7 +230,7 @@
   },
   {
    "persona": "recovery_negative",
-   "case": 100372,
+   "case": 351,
    "status": "gathering",
    "rounds": 1,
    "timed_out": false,
@@ -240,11 +240,11 @@
     "since_when"
    ],
    "asked": [
-    "Could you tell me since when — for since when?",
-    "Could you tell me reversal — for reversals today?"
+    "Could you tell me reversal — for reversals today?",
+    "Could you tell me since when — for since when?"
    ],
    "cost_usd": 0.0,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "questions": 2,
    "redundant": [],
    "off_target": [],
@@ -255,7 +255,7 @@
   },
   {
    "persona": "calls_after_7",
-   "case": 100373,
+   "case": 352,
    "status": "gathering",
    "rounds": 2,
    "timed_out": false,
@@ -273,7 +273,7 @@
     "Could you tell me why — for why needed?"
    ],
    "cost_usd": 0.0,
-   "seconds": 0.7,
+   "seconds": 0.6,
    "questions": 4,
    "redundant": [],
    "off_target": [],
@@ -284,7 +284,7 @@
   },
   {
    "persona": "export_slow",
-   "case": 100374,
+   "case": 353,
    "status": "gathering",
    "rounds": 1,
    "timed_out": false,
@@ -295,9 +295,9 @@
     "size"
    ],
    "asked": [
+    "Could you tell me how long — for how long?",
     "Could you tell me since when — for since when?",
-    "Could you tell me how many rows — for size?",
-    "Could you tell me how long — for how long?"
+    "Could you tell me how many rows — for size?"
    ],
    "cost_usd": 0.0,
    "seconds": 0.4,
@@ -311,7 +311,7 @@
   },
   {
    "persona": "login_issue",
-   "case": 100375,
+   "case": 354,
    "status": "gathering",
    "rounds": 2,
    "timed_out": false,
@@ -323,9 +323,9 @@
     "since_when"
    ],
    "asked": [
-    "Could you tell me others — for others affected?",
-    "Could you tell me since when — for since when?",
     "Could you tell me how often — for how often?",
+    "Could you tell me since when — for since when?",
+    "Could you tell me others — for others affected?",
     "Could you tell me doing — for doing what?"
    ],
    "cost_usd": 0.0,
@@ -340,7 +340,7 @@
   },
   {
    "persona": "duplicate_sms",
-   "case": 100376,
+   "case": 355,
    "status": "gathering",
    "rounds": 1,
    "timed_out": false,
@@ -356,7 +356,7 @@
     "Could you tell me which sms — for which sms?"
    ],
    "cost_usd": 0.0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "questions": 3,
    "redundant": [],
    "off_target": [],
@@ -367,7 +367,7 @@
   },
   {
    "persona": "allocation_wrong",
-   "case": 100377,
+   "case": 356,
    "status": "gathering",
    "rounds": 1,
    "timed_out": false,
@@ -394,7 +394,7 @@
   },
   {
    "persona": "settlement_letter",
-   "case": 100378,
+   "case": 357,
    "status": "gathering",
    "rounds": 1,
    "timed_out": false,

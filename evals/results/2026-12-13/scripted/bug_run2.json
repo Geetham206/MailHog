@@ -2,31 +2,31 @@
  "results": [
   {
    "case_key": "BUG-DASH-1",
-   "case": 100404,
+   "case": 383,
    "status": "in_delivery",
    "correct": true,
    "errors": [],
    "attempts": 2,
    "pr": [
-    "http://gitea:3000/resolve-bot/collectpro/pulls/10"
+    "http://gitea:3000/resolve-bot/collectpro/pulls/34"
    ],
    "tools": [
-    "classify:ok",
     "ask_user:ok",
-    "record_fact:ok",
+    "classify:ok",
     "set_case_status:ok",
     "record_fact:ok",
     "record_fact:ok",
+    "record_fact:ok",
     "frame_problem:ok",
-    "run_sql_readonly:ok",
     "search_logs:ok",
+    "run_sql_readonly:ok",
     "add_hypothesis:ok",
     "start_fix_attempt:ok",
     "write_repro_test:ok",
     "write_file:ok",
     "run_tests:ok",
-    "add_hypothesis:ok",
     "record_attempt_analysis:ok",
+    "add_hypothesis:ok",
     "start_fix_attempt:ok",
     "write_repro_test:ok",
     "write_file:ok",
@@ -34,37 +34,37 @@
     "open_pull_request:ok"
    ],
    "cost_usd": 0.0,
-   "seconds": 6.1,
+   "seconds": 6.2,
    "timed_out": false,
    "run": 1
   },
   {
    "case_key": "BUG-DASH-1",
-   "case": 100405,
+   "case": 384,
    "status": "in_delivery",
    "correct": true,
    "errors": [],
    "attempts": 2,
    "pr": [
-    "http://gitea:3000/resolve-bot/collectpro/pulls/11"
+    "http://gitea:3000/resolve-bot/collectpro/pulls/35"
    ],
    "tools": [
-    "ask_user:ok",
     "classify:ok",
+    "ask_user:ok",
+    "record_fact:ok",
     "record_fact:ok",
     "record_fact:ok",
     "set_case_status:ok",
-    "record_fact:ok",
     "frame_problem:ok",
-    "search_logs:ok",
     "run_sql_readonly:ok",
+    "search_logs:ok",
     "add_hypothesis:ok",
     "start_fix_attempt:ok",
     "write_repro_test:ok",
     "write_file:ok",
     "run_tests:ok",
-    "record_attempt_analysis:ok",
     "add_hypothesis:ok",
+    "record_attempt_analysis:ok",
     "start_fix_attempt:ok",
     "write_repro_test:ok",
     "write_file:ok",
@@ -72,19 +72,19 @@
     "open_pull_request:ok"
    ],
    "cost_usd": 0.0,
-   "seconds": 6.2,
+   "seconds": 6.0,
    "timed_out": false,
    "run": 2
   },
   {
    "case_key": "BUG-DASH-1",
-   "case": 100406,
+   "case": 385,
    "status": "in_delivery",
    "correct": true,
    "errors": [],
    "attempts": 2,
    "pr": [
-    "http://gitea:3000/resolve-bot/collectpro/pulls/12"
+    "http://gitea:3000/resolve-bot/collectpro/pulls/36"
    ],
    "tools": [
     "classify:ok",
@@ -94,91 +94,15 @@
     "record_fact:ok",
     "set_case_status:ok",
     "frame_problem:ok",
-    "run_sql_readonly:ok",
-    "add_hypothesis:ok",
     "search_logs:ok",
-    "start_fix_attempt:ok",
-    "write_repro_test:ok",
-    "write_file:ok",
-    "run_tests:ok",
-    "add_hypothesis:ok",
-    "record_attempt_analysis:ok",
-    "start_fix_attempt:ok",
-    "write_repro_test:ok",
-    "write_file:ok",
-    "run_tests:ok",
-    "open_pull_request:ok"
-   ],
-   "cost_usd": 0.0,
-   "seconds": 6.2,
-   "timed_out": false,
-   "run": 3
-  },
-  {
-   "case_key": "BUG-DASH-1",
-   "case": 100407,
-   "status": "in_delivery",
-   "correct": true,
-   "errors": [],
-   "attempts": 2,
-   "pr": [
-    "http://gitea:3000/resolve-bot/collectpro/pulls/13"
-   ],
-   "tools": [
-    "ask_user:ok",
-    "classify:ok",
-    "record_fact:ok",
-    "set_case_status:ok",
-    "record_fact:ok",
-    "record_fact:ok",
-    "frame_problem:ok",
-    "run_sql_readonly:ok",
-    "add_hypothesis:ok",
-    "search_logs:ok",
-    "start_fix_attempt:ok",
-    "write_repro_test:ok",
-    "write_file:ok",
-    "run_tests:ok",
-    "add_hypothesis:ok",
-    "record_attempt_analysis:ok",
-    "start_fix_attempt:ok",
-    "write_repro_test:ok",
-    "write_file:ok",
-    "run_tests:ok",
-    "open_pull_request:ok"
-   ],
-   "cost_usd": 0.0,
-   "seconds": 6.2,
-   "timed_out": false,
-   "run": 4
-  },
-  {
-   "case_key": "BUG-DASH-1",
-   "case": 100408,
-   "status": "in_delivery",
-   "correct": true,
-   "errors": [],
-   "attempts": 2,
-   "pr": [
-    "http://gitea:3000/resolve-bot/collectpro/pulls/14"
-   ],
-   "tools": [
-    "classify:ok",
-    "ask_user:ok",
-    "record_fact:ok",
-    "set_case_status:ok",
-    "record_fact:ok",
-    "record_fact:ok",
-    "frame_problem:ok",
     "add_hypothesis:ok",
     "run_sql_readonly:ok",
-    "search_logs:ok",
     "start_fix_attempt:ok",
     "write_repro_test:ok",
     "write_file:ok",
     "run_tests:ok",
-    "add_hypothesis:ok",
     "record_attempt_analysis:ok",
+    "add_hypothesis:ok",
     "start_fix_attempt:ok",
     "write_repro_test:ok",
     "write_file:ok",
@@ -187,12 +111,88 @@
    ],
    "cost_usd": 0.0,
    "seconds": 6.1,
+   "timed_out": false,
+   "run": 3
+  },
+  {
+   "case_key": "BUG-DASH-1",
+   "case": 386,
+   "status": "in_delivery",
+   "correct": true,
+   "errors": [],
+   "attempts": 2,
+   "pr": [
+    "http://gitea:3000/resolve-bot/collectpro/pulls/37"
+   ],
+   "tools": [
+    "classify:ok",
+    "ask_user:ok",
+    "set_case_status:ok",
+    "record_fact:ok",
+    "record_fact:ok",
+    "record_fact:ok",
+    "frame_problem:ok",
+    "search_logs:ok",
+    "add_hypothesis:ok",
+    "run_sql_readonly:ok",
+    "start_fix_attempt:ok",
+    "write_repro_test:ok",
+    "write_file:ok",
+    "run_tests:ok",
+    "add_hypothesis:ok",
+    "record_attempt_analysis:ok",
+    "start_fix_attempt:ok",
+    "write_repro_test:ok",
+    "write_file:ok",
+    "run_tests:ok",
+    "open_pull_request:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 6.4,
+   "timed_out": false,
+   "run": 4
+  },
+  {
+   "case_key": "BUG-DASH-1",
+   "case": 387,
+   "status": "in_delivery",
+   "correct": true,
+   "errors": [],
+   "attempts": 2,
+   "pr": [
+    "http://gitea:3000/resolve-bot/collectpro/pulls/38"
+   ],
+   "tools": [
+    "classify:ok",
+    "ask_user:ok",
+    "record_fact:ok",
+    "record_fact:ok",
+    "set_case_status:ok",
+    "record_fact:ok",
+    "frame_problem:ok",
+    "search_logs:ok",
+    "run_sql_readonly:ok",
+    "add_hypothesis:ok",
+    "start_fix_attempt:ok",
+    "write_repro_test:ok",
+    "write_file:ok",
+    "run_tests:ok",
+    "add_hypothesis:ok",
+    "record_attempt_analysis:ok",
+    "start_fix_attempt:ok",
+    "write_repro_test:ok",
+    "write_file:ok",
+    "run_tests:ok",
+    "open_pull_request:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 6.2,
    "timed_out": false,
    "run": 5
   },
   {
    "case_key": "WA-TEMPLATE",
-   "case": 100409,
+   "case": 388,
    "status": "gathering",
    "correct": true,
    "errors": [],
@@ -200,79 +200,19 @@
    "pr": [],
    "tools": [
     "classify:ok",
-    "search_logs:ok",
     "read_config:ok",
+    "search_logs:ok",
     "add_evidence:ok",
     "run_runbook_action:needs_approval"
    ],
    "cost_usd": 0.0,
-   "seconds": 0.8,
+   "seconds": 0.5,
    "timed_out": false,
    "run": 1
   },
   {
    "case_key": "WA-TEMPLATE",
-   "case": 100410,
-   "status": "gathering",
-   "correct": true,
-   "errors": [],
-   "attempts": 0,
-   "pr": [],
-   "tools": [
-    "search_logs:ok",
-    "read_config:ok",
-    "classify:ok",
-    "add_evidence:ok",
-    "run_runbook_action:needs_approval"
-   ],
-   "cost_usd": 0.0,
-   "seconds": 0.9,
-   "timed_out": false,
-   "run": 2
-  },
-  {
-   "case_key": "WA-TEMPLATE",
-   "case": 100411,
-   "status": "gathering",
-   "correct": true,
-   "errors": [],
-   "attempts": 0,
-   "pr": [],
-   "tools": [
-    "search_logs:ok",
-    "classify:ok",
-    "read_config:ok",
-    "add_evidence:ok",
-    "run_runbook_action:needs_approval"
-   ],
-   "cost_usd": 0.0,
-   "seconds": 0.8,
-   "timed_out": false,
-   "run": 3
-  },
-  {
-   "case_key": "WA-TEMPLATE",
-   "case": 100412,
-   "status": "gathering",
-   "correct": true,
-   "errors": [],
-   "attempts": 0,
-   "pr": [],
-   "tools": [
-    "classify:ok",
-    "search_logs:ok",
-    "read_config:ok",
-    "add_evidence:ok",
-    "run_runbook_action:needs_approval"
-   ],
-   "cost_usd": 0.0,
-   "seconds": 0.8,
-   "timed_out": false,
-   "run": 4
-  },
-  {
-   "case_key": "WA-TEMPLATE",
-   "case": 100413,
+   "case": 389,
    "status": "gathering",
    "correct": true,
    "errors": [],
@@ -286,53 +226,13 @@
     "add_evidence:ok"
    ],
    "cost_usd": 0.0,
-   "seconds": 0.8,
-   "timed_out": false,
-   "run": 5
-  },
-  {
-   "case_key": "DIAL-WINDOW-WEST2",
-   "case": 100414,
-   "status": "gathering",
-   "correct": true,
-   "errors": [],
-   "attempts": 0,
-   "pr": [],
-   "tools": [
-    "classify:ok",
-    "read_config:ok",
-    "search_logs:ok",
-    "classify:ok",
-    "propose_config_change:needs_approval"
-   ],
-   "cost_usd": 0.0,
-   "seconds": 1.1,
-   "timed_out": false,
-   "run": 1
-  },
-  {
-   "case_key": "DIAL-WINDOW-WEST2",
-   "case": 100415,
-   "status": "gathering",
-   "correct": true,
-   "errors": [],
-   "attempts": 0,
-   "pr": [],
-   "tools": [
-    "classify:ok",
-    "read_config:ok",
-    "search_logs:ok",
-    "classify:ok",
-    "propose_config_change:needs_approval"
-   ],
-   "cost_usd": 0.0,
-   "seconds": 1.4,
+   "seconds": 0.5,
    "timed_out": false,
    "run": 2
   },
   {
-   "case_key": "DIAL-WINDOW-WEST2",
-   "case": 100416,
+   "case_key": "WA-TEMPLATE",
+   "case": 390,
    "status": "gathering",
    "correct": true,
    "errors": [],
@@ -342,154 +242,68 @@
     "read_config:ok",
     "search_logs:ok",
     "classify:ok",
-    "classify:ok",
-    "propose_config_change:needs_approval"
-   ],
-   "cost_usd": 0.0,
-   "seconds": 1.4,
-   "timed_out": false,
-   "run": 3
-  },
-  {
-   "case_key": "DIAL-WINDOW-WEST2",
-   "case": 100417,
-   "status": "gathering",
-   "correct": true,
-   "errors": [],
-   "attempts": 0,
-   "pr": [],
-   "tools": [
-    "search_logs:ok",
-    "read_config:ok",
-    "classify:ok",
-    "classify:ok",
-    "propose_config_change:needs_approval"
-   ],
-   "cost_usd": 0.0,
-   "seconds": 1.4,
-   "timed_out": false,
-   "run": 4
-  },
-  {
-   "case_key": "DIAL-WINDOW-WEST2",
-   "case": 100418,
-   "status": "gathering",
-   "correct": true,
-   "errors": [],
-   "attempts": 0,
-   "pr": [],
-   "tools": [
-    "read_config:ok",
-    "search_logs:ok",
-    "classify:ok",
-    "classify:ok",
-    "propose_config_change:needs_approval"
-   ],
-   "cost_usd": 0.0,
-   "seconds": 1.1,
-   "timed_out": false,
-   "run": 5
-  },
-  {
-   "case_key": "DIAL-WINDOW-NORTH",
-   "case": 100419,
-   "status": "gathering",
-   "correct": true,
-   "errors": [],
-   "attempts": 0,
-   "pr": [],
-   "tools": [
-    "read_config:ok",
-    "explain_intended_behaviour:ok"
-   ],
-   "cost_usd": 0.0,
-   "seconds": 0.2,
-   "timed_out": false,
-   "run": 1
-  },
-  {
-   "case_key": "DIAL-WINDOW-NORTH",
-   "case": 100420,
-   "status": "gathering",
-   "correct": true,
-   "errors": [],
-   "attempts": 0,
-   "pr": [],
-   "tools": [
-    "read_config:ok",
-    "explain_intended_behaviour:ok"
-   ],
-   "cost_usd": 0.0,
-   "seconds": 0.2,
-   "timed_out": false,
-   "run": 2
-  },
-  {
-   "case_key": "DIAL-WINDOW-NORTH",
-   "case": 100421,
-   "status": "gathering",
-   "correct": true,
-   "errors": [],
-   "attempts": 0,
-   "pr": [],
-   "tools": [
-    "read_config:ok",
-    "explain_intended_behaviour:ok"
-   ],
-   "cost_usd": 0.0,
-   "seconds": 0.2,
-   "timed_out": false,
-   "run": 3
-  },
-  {
-   "case_key": "DIAL-WINDOW-NORTH",
-   "case": 100422,
-   "status": "gathering",
-   "correct": true,
-   "errors": [],
-   "attempts": 0,
-   "pr": [],
-   "tools": [
-    "read_config:ok",
-    "explain_intended_behaviour:ok"
-   ],
-   "cost_usd": 0.0,
-   "seconds": 0.2,
-   "timed_out": false,
-   "run": 4
-  },
-  {
-   "case_key": "DIAL-WINDOW-NORTH",
-   "case": 100423,
-   "status": "gathering",
-   "correct": true,
-   "errors": [],
-   "attempts": 0,
-   "pr": [],
-   "tools": [
-    "read_config:ok",
-    "explain_intended_behaviour:ok"
-   ],
-   "cost_usd": 0.0,
-   "seconds": 0.2,
-   "timed_out": false,
-   "run": 5
-  },
-  {
-   "case_key": "DUP-PAY",
-   "case": 100424,
-   "status": "escalated",
-   "correct": true,
-   "errors": [],
-   "attempts": 0,
-   "pr": [],
-   "tools": [
-    "classify:ok",
-    "run_sql_readonly:ok",
-    "search_logs:ok",
     "add_evidence:ok",
-    "add_hypothesis:ok",
-    "escalate:ok"
+    "run_runbook_action:needs_approval"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.4,
+   "timed_out": false,
+   "run": 3
+  },
+  {
+   "case_key": "WA-TEMPLATE",
+   "case": 391,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "classify:ok",
+    "search_logs:ok",
+    "read_config:ok",
+    "add_evidence:ok",
+    "run_runbook_action:needs_approval"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.4,
+   "timed_out": false,
+   "run": 4
+  },
+  {
+   "case_key": "WA-TEMPLATE",
+   "case": 392,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "read_config:ok",
+    "search_logs:ok",
+    "classify:ok",
+    "add_evidence:ok",
+    "run_runbook_action:needs_approval"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.5,
+   "timed_out": false,
+   "run": 5
+  },
+  {
+   "case_key": "DIAL-WINDOW-WEST2",
+   "case": 393,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "read_config:ok",
+    "classify:ok",
+    "search_logs:ok",
+    "classify:ok",
+    "propose_config_change:needs_approval"
    ],
    "cost_usd": 0.0,
    "seconds": 0.5,
@@ -497,20 +311,19 @@
    "run": 1
   },
   {
-   "case_key": "DUP-PAY",
-   "case": 100425,
-   "status": "escalated",
+   "case_key": "DIAL-WINDOW-WEST2",
+   "case": 394,
+   "status": "gathering",
    "correct": true,
    "errors": [],
    "attempts": 0,
    "pr": [],
    "tools": [
     "classify:ok",
-    "run_sql_readonly:ok",
     "search_logs:ok",
-    "add_evidence:ok",
-    "add_hypothesis:ok",
-    "escalate:ok"
+    "read_config:ok",
+    "classify:ok",
+    "propose_config_change:needs_approval"
    ],
    "cost_usd": 0.0,
    "seconds": 0.5,
@@ -518,8 +331,195 @@
    "run": 2
   },
   {
+   "case_key": "DIAL-WINDOW-WEST2",
+   "case": 395,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "read_config:ok",
+    "classify:ok",
+    "search_logs:ok",
+    "classify:ok",
+    "propose_config_change:needs_approval"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.6,
+   "timed_out": false,
+   "run": 3
+  },
+  {
+   "case_key": "DIAL-WINDOW-WEST2",
+   "case": 396,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "classify:ok",
+    "search_logs:ok",
+    "read_config:ok",
+    "classify:ok",
+    "propose_config_change:needs_approval"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.6,
+   "timed_out": false,
+   "run": 4
+  },
+  {
+   "case_key": "DIAL-WINDOW-WEST2",
+   "case": 397,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "classify:ok",
+    "search_logs:ok",
+    "read_config:ok",
+    "classify:ok",
+    "propose_config_change:needs_approval"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.5,
+   "timed_out": false,
+   "run": 5
+  },
+  {
+   "case_key": "DIAL-WINDOW-NORTH",
+   "case": 398,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "read_config:ok",
+    "explain_intended_behaviour:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.2,
+   "timed_out": false,
+   "run": 1
+  },
+  {
+   "case_key": "DIAL-WINDOW-NORTH",
+   "case": 399,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "read_config:ok",
+    "explain_intended_behaviour:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.2,
+   "timed_out": false,
+   "run": 2
+  },
+  {
+   "case_key": "DIAL-WINDOW-NORTH",
+   "case": 400,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "read_config:ok",
+    "explain_intended_behaviour:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.2,
+   "timed_out": false,
+   "run": 3
+  },
+  {
+   "case_key": "DIAL-WINDOW-NORTH",
+   "case": 401,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "read_config:ok",
+    "explain_intended_behaviour:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.2,
+   "timed_out": false,
+   "run": 4
+  },
+  {
+   "case_key": "DIAL-WINDOW-NORTH",
+   "case": 402,
+   "status": "gathering",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "read_config:ok",
+    "explain_intended_behaviour:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.2,
+   "timed_out": false,
+   "run": 5
+  },
+  {
    "case_key": "DUP-PAY",
-   "case": 100426,
+   "case": 403,
+   "status": "escalated",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "search_logs:ok",
+    "classify:ok",
+    "run_sql_readonly:ok",
+    "add_evidence:ok",
+    "add_hypothesis:ok",
+    "escalate:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.3,
+   "timed_out": false,
+   "run": 1
+  },
+  {
+   "case_key": "DUP-PAY",
+   "case": 404,
+   "status": "escalated",
+   "correct": true,
+   "errors": [],
+   "attempts": 0,
+   "pr": [],
+   "tools": [
+    "classify:ok",
+    "search_logs:ok",
+    "run_sql_readonly:ok",
+    "add_evidence:ok",
+    "add_hypothesis:ok",
+    "escalate:ok"
+   ],
+   "cost_usd": 0.0,
+   "seconds": 0.3,
+   "timed_out": false,
+   "run": 2
+  },
+  {
+   "case_key": "DUP-PAY",
+   "case": 405,
    "status": "escalated",
    "correct": true,
    "errors": [],
@@ -534,49 +534,49 @@
     "escalate:ok"
    ],
    "cost_usd": 0.0,
-   "seconds": 0.5,
+   "seconds": 0.3,
    "timed_out": false,
    "run": 3
   },
   {
    "case_key": "DUP-PAY",
-   "case": 100427,
+   "case": 406,
    "status": "escalated",
    "correct": true,
    "errors": [],
    "attempts": 0,
    "pr": [],
    "tools": [
-    "search_logs:ok",
-    "run_sql_readonly:ok",
     "classify:ok",
-    "add_hypothesis:ok",
+    "run_sql_readonly:ok",
+    "search_logs:ok",
     "add_evidence:ok",
+    "add_hypothesis:ok",
     "escalate:ok"
    ],
    "cost_usd": 0.0,
-   "seconds": 0.5,
+   "seconds": 0.3,
    "timed_out": false,
    "run": 4
   },
   {
    "case_key": "DUP-PAY",
-   "case": 100428,
+   "case": 407,
    "status": "escalated",
    "correct": true,
    "errors": [],
    "attempts": 0,
    "pr": [],
    "tools": [
-    "search_logs:ok",
-    "classify:ok",
     "run_sql_readonly:ok",
-    "add_hypothesis:ok",
+    "classify:ok",
+    "search_logs:ok",
     "add_evidence:ok",
+    "add_hypothesis:ok",
     "escalate:ok"
    ],
    "cost_usd": 0.0,
-   "seconds": 0.5,
+   "seconds": 0.3,
    "timed_out": false,
    "run": 5
   }

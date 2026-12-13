@@ -1,6 +1,6 @@
 {
  "case": {
-  "number": 55,
+  "number": 71,
   "status": "in_delivery",
   "type": "feature",
   "cost_usd": "0.0000",
@@ -38,10 +38,10 @@
    "status": "approved",
    "payload": {
     "code": "D-1",
-    "prd_id": "75c209df-782d-4bcd-8eb3-ed98b8aafa96",
+    "prd_id": "0160388e-806c-4b03-acd6-36c1815c5a80",
     "summary": "Agree decision D-1",
     "statement": "Exports are CSV and XLSX, generated on demand from the Reports page.",
-    "decision_id": "3631654a-73a9-43d1-863a-a37d36869347"
+    "decision_id": "9bf5f091-4154-482b-991c-90f6ced1313b"
    }
   },
   {
@@ -50,10 +50,10 @@
    "status": "approved",
    "payload": {
     "code": "D-2",
-    "prd_id": "75c209df-782d-4bcd-8eb3-ed98b8aafa96",
+    "prd_id": "0160388e-806c-4b03-acd6-36c1815c5a80",
     "summary": "Agree decision D-2",
     "statement": "An export is limited to the requesting user's team allocation.",
-    "decision_id": "bfd28e34-75a2-42e8-89ed-7a288c03e7b8"
+    "decision_id": "1e4e7a74-28ed-49ff-9b27-8427c36012fa"
    }
   },
   {
@@ -62,10 +62,10 @@
    "status": "approved",
    "payload": {
     "code": "D-3",
-    "prd_id": "75c209df-782d-4bcd-8eb3-ed98b8aafa96",
+    "prd_id": "0160388e-806c-4b03-acd6-36c1815c5a80",
     "summary": "Agree decision D-3",
     "statement": "The export includes full customer phone numbers so field teams can call from the sheet.",
-    "decision_id": "08eb1fa4-2124-47a1-8385-a49f970bcd8d"
+    "decision_id": "c727f37c-e31e-43f9-8363-d3bd9ba61c9a"
    }
   },
   {
@@ -74,10 +74,10 @@
    "status": "approved",
    "payload": {
     "code": "D-3",
-    "prd_id": "75c209df-782d-4bcd-8eb3-ed98b8aafa96",
+    "prd_id": "0160388e-806c-4b03-acd6-36c1815c5a80",
     "summary": "Agree decision D-3",
     "statement": "The export includes full customer phone numbers so field teams can call from the sheet.",
-    "decision_id": "08eb1fa4-2124-47a1-8385-a49f970bcd8d"
+    "decision_id": "c727f37c-e31e-43f9-8363-d3bd9ba61c9a"
    }
   },
   {
@@ -86,7 +86,7 @@
    "status": "approved",
    "payload": {
     "title": "Report export for field teams",
-    "prd_id": "75c209df-782d-4bcd-8eb3-ed98b8aafa96",
+    "prd_id": "0160388e-806c-4b03-acd6-36c1815c5a80",
     "summary": "Approve PRD v2",
     "version": 2
    }
@@ -97,7 +97,7 @@
    "status": "approved",
    "payload": {
     "title": "Report export for field teams",
-    "prd_id": "75c209df-782d-4bcd-8eb3-ed98b8aafa96",
+    "prd_id": "0160388e-806c-4b03-acd6-36c1815c5a80",
     "summary": "Approve PRD v2",
     "version": 2
    }
@@ -109,12 +109,12 @@
    "payload": {
     "code": "D-3",
     "option": "a",
-    "prd_id": "75c209df-782d-4bcd-8eb3-ed98b8aafa96",
-    "summary": "CASE-55: resolve conflict C-1 on D-3 — replace with: The export includes customer phone numbers masked per BR-PII-001.",
+    "prd_id": "0160388e-806c-4b03-acd6-36c1815c5a80",
+    "summary": "CASE-71: resolve conflict C-1 on D-3 — replace with: The export includes customer phone numbers masked per BR-PII-001.",
     "rationale": "BR-PII-001 outranks the convenience of D-3.",
-    "conflict_id": "44b40b09-0531-4a9c-a3c4-b939397b9534",
-    "decision_id": "08eb1fa4-2124-47a1-8385-a49f970bcd8d",
-    "tool_call_id": "28ab2fd6-628f-4f2d-8833-c3075253f3a5",
+    "conflict_id": "9a0766e1-dd92-44cf-b9fd-380f744a8647",
+    "decision_id": "c727f37c-e31e-43f9-8363-d3bd9ba61c9a",
+    "tool_call_id": "2012e53d-f2cd-4c5c-957e-31a0c9c191e1",
     "new_statement": null,
     "option_detail": {
      "key": "a",
@@ -143,12 +143,12 @@
    "payload": {
     "code": "D-3",
     "option": "a",
-    "prd_id": "75c209df-782d-4bcd-8eb3-ed98b8aafa96",
-    "summary": "CASE-55: resolve conflict C-1 on D-3 — replace with: The export includes customer phone numbers masked per BR-PII-001.",
+    "prd_id": "0160388e-806c-4b03-acd6-36c1815c5a80",
+    "summary": "CASE-71: resolve conflict C-1 on D-3 — replace with: The export includes customer phone numbers masked per BR-PII-001.",
     "rationale": "BR-PII-001 outranks the convenience of D-3.",
-    "conflict_id": "44b40b09-0531-4a9c-a3c4-b939397b9534",
-    "decision_id": "08eb1fa4-2124-47a1-8385-a49f970bcd8d",
-    "tool_call_id": "28ab2fd6-628f-4f2d-8833-c3075253f3a5",
+    "conflict_id": "9a0766e1-dd92-44cf-b9fd-380f744a8647",
+    "decision_id": "c727f37c-e31e-43f9-8363-d3bd9ba61c9a",
+    "tool_call_id": "2012e53d-f2cd-4c5c-957e-31a0c9c191e1",
     "new_statement": null,
     "option_detail": {
      "key": "a",
@@ -177,12 +177,12 @@
    "payload": {
     "code": "D-3",
     "option": "a",
-    "prd_id": "75c209df-782d-4bcd-8eb3-ed98b8aafa96",
-    "summary": "CASE-55: resolve conflict C-1 on D-3 — replace with: The export includes customer phone numbers masked per BR-PII-001.",
+    "prd_id": "0160388e-806c-4b03-acd6-36c1815c5a80",
+    "summary": "CASE-71: resolve conflict C-1 on D-3 — replace with: The export includes customer phone numbers masked per BR-PII-001.",
     "rationale": "BR-PII-001 outranks the convenience of D-3.",
-    "conflict_id": "44b40b09-0531-4a9c-a3c4-b939397b9534",
-    "decision_id": "08eb1fa4-2124-47a1-8385-a49f970bcd8d",
-    "tool_call_id": "28ab2fd6-628f-4f2d-8833-c3075253f3a5",
+    "conflict_id": "9a0766e1-dd92-44cf-b9fd-380f744a8647",
+    "decision_id": "c727f37c-e31e-43f9-8363-d3bd9ba61c9a",
+    "tool_call_id": "2012e53d-f2cd-4c5c-957e-31a0c9c191e1",
     "new_statement": null,
     "option_detail": {
      "key": "a",
@@ -214,17 +214,17 @@
     "author_role": null,
     "author_user_id": "92b571ee-a6a7-4b14-b41a-60ffa419691d"
    },
-   "output_summary": "{\"checked\": [{\"decision_id\": \"3631654a-73a9-43d1-863a-a37d36869347\", \"code\": \"D-1\", \"status\": \"agreed\", \"contradiction\": false, \"explanation\": \"BR-PII-001 requires masked phone numbers\"}, {\"decision_id\": \"bfd28e34-75a2-42e8-89ed-7a288c03e7b8\", \"code\": \"D-2\", \"status\": \"agreed\", \"contradiction\": false, \"explanation\": \"BR-PII-001 requires masked phone numbers\"}, {\"decision_id\": \"08eb1fa4-2124-47a1-8385-a49f970bcd8d\", \"code\": \"D-3\", \"status\": \"agreed\", \"contradiction\": true, \"explanation\": \"BR-PII-",
-   "created_at": "2026-12-13 14:10:09.050810+00:00"
+   "output_summary": "{\"checked\": [{\"decision_id\": \"9bf5f091-4154-482b-991c-90f6ced1313b\", \"code\": \"D-1\", \"status\": \"agreed\", \"contradiction\": false, \"explanation\": \"BR-PII-001 requires masked phone numbers\"}, {\"decision_id\": \"1e4e7a74-28ed-49ff-9b27-8427c36012fa\", \"code\": \"D-2\", \"status\": \"agreed\", \"contradiction\": false, \"explanation\": \"BR-PII-001 requires masked phone numbers\"}, {\"decision_id\": \"c727f37c-e31e-43f9-8363-d3bd9ba61c9a\", \"code\": \"D-3\", \"status\": \"agreed\", \"contradiction\": true, \"explanation\": \"BR-PII-",
+   "created_at": "2026-12-13 14:24:28.559850+00:00"
   },
   {
    "tool_name": "propose_conflict_options",
    "status": "ok",
    "input": {
-    "conflict_id": "44b40b09-0531-4a9c-a3c4-b939397b9534"
+    "conflict_id": "9a0766e1-dd92-44cf-b9fd-380f744a8647"
    },
-   "output_summary": "{\"conflict_id\": \"44b40b09-0531-4a9c-a3c4-b939397b9534\", \"options\": [{\"key\": \"a\", \"title\": \"Mask phone numbers in exports\", \"description\": \"Export shows masked numbers; agents call from the app.\", \"pros\": [\"Complies with BR-PII-001\"], \"cons\": [\"No click-to-call from the sheet\"], \"compliance_impact\": \"compliant\", \"keeps_decision\": false, \"new_decision_statement\": \"The export includes customer phone numbers masked per BR-PII-001.\", \"requirement_changes\": [], \"recommended\": true}, {\"key\": \"b\", \"titl",
-   "created_at": "2026-12-13 14:10:09.113381+00:00"
+   "output_summary": "{\"conflict_id\": \"9a0766e1-dd92-44cf-b9fd-380f744a8647\", \"options\": [{\"key\": \"a\", \"title\": \"Mask phone numbers in exports\", \"description\": \"Export shows masked numbers; agents call from the app.\", \"pros\": [\"Complies with BR-PII-001\"], \"cons\": [\"No click-to-call from the sheet\"], \"compliance_impact\": \"compliant\", \"keeps_decision\": false, \"new_decision_statement\": \"The export includes customer phone numbers masked per BR-PII-001.\", \"requirement_changes\": [], \"recommended\": true}, {\"key\": \"b\", \"titl",
+   "created_at": "2026-12-13 14:24:28.628768+00:00"
   },
   {
    "tool_name": "propose_decision_change",
@@ -232,14 +232,14 @@
    "input": {
     "rationale": "BR-PII-001 outranks the convenience of D-3.",
     "option_key": "a",
-    "conflict_id": "44b40b09-0531-4a9c-a3c4-b939397b9534",
+    "conflict_id": "9a0766e1-dd92-44cf-b9fd-380f744a8647",
     "decision_code": null,
     "new_statement": null,
     "approver_roles": [],
     "approver_user_ids": []
    },
-   "output_summary": "{\"status\": \"approval_requested\", \"group_id\": \"ee4d0a96-2c6e-4e94-ad5e-d6dd94a4684e\", \"approver_roles\": [\"product_manager\", \"compliance_officer\", \"ops_manager\"]}",
-   "created_at": "2026-12-13 14:10:09.133005+00:00"
+   "output_summary": "{\"status\": \"approval_requested\", \"group_id\": \"43ac1f70-26d3-4e86-bedb-f308862bfdc3\", \"approver_roles\": [\"product_manager\", \"compliance_officer\", \"ops_manager\"]}",
+   "created_at": "2026-12-13 14:24:28.647708+00:00"
   }
  ],
  "messages": [
@@ -255,7 +255,7 @@
   },
   {
    "author_type": "system",
-   "body": "Heads-up: “Include phone numbers in exported rows” (RES-42) is blocked. I'm chasing whoever owns the blocker and will tell you when it moves again.",
+   "body": "Heads-up: “Include phone numbers in exported rows” (RES-56) is blocked. I'm chasing whoever owns the blocker and will tell you when it moves again.",
    "meta": {
     "kind": "progress",
     "milestone": "ticket.blocked"
@@ -265,29 +265,29 @@
    "author_type": "agent",
    "body": "Waiting for the decision owners.",
    "meta": {
-    "job_id": "efa14299-ff2d-41c9-bd2b-49390c363768",
+    "job_id": "5ca6e8ed-87af-4230-8c6b-1b1cc5846050",
     "stop_reason": "end_turn"
    }
   }
  ],
  "tickets": [
   {
-   "key": "RES-39",
+   "key": "RES-53",
    "kind": "epic",
    "title": "Report export for field teams"
   },
   {
-   "key": "RES-40",
+   "key": "RES-54",
    "kind": "story",
    "title": "CSV/XLSX export on the Reports page"
   },
   {
-   "key": "RES-41",
+   "key": "RES-55",
    "kind": "story",
    "title": "Limit exports to the team allocation"
   },
   {
-   "key": "RES-42",
+   "key": "RES-56",
    "kind": "story",
    "title": "Include phone numbers in exported rows"
   }
@@ -295,7 +295,7 @@
  "llm": [],
  "prd": [
   {
-   "id": "75c209df-782d-4bcd-8eb3-ed98b8aafa96",
+   "id": "0160388e-806c-4b03-acd6-36c1815c5a80",
    "current_version": 4,
    "status": "draft",
    "content": {

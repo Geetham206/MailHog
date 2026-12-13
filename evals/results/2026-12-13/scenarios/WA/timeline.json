@@ -1,8 +1,8 @@
 {
  "case": {
-  "id": "26a6b068-a4a9-4157-80a6-f02545376331",
-  "number": 53,
-  "display_id": "CASE-53",
+  "id": "ba98b254-44b0-4a31-8fa0-191261443ced",
+  "number": 69,
+  "display_id": "CASE-69",
   "title": "Customers are not receiving WhatsApp messages",
   "requester_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
   "owner_id": null,
@@ -15,25 +15,25 @@
   "duplicate_of_id": null,
   "tokens_used": 0,
   "cost_usd": "0.0000",
-  "created_at": "2026-12-13T14:10:07.592448Z",
-  "updated_at": "2026-12-13T14:10:07.741595Z",
+  "created_at": "2026-12-13T14:24:27.122271Z",
+  "updated_at": "2026-12-13T14:24:27.271138Z",
   "closed_at": null,
   "classification_label": "config_ops",
   "classification_confidence": 0.7
  },
  "messages": [
   {
-   "id": "c32032e9-c848-4bc3-8083-1d5ed48afcbf",
-   "case_id": "26a6b068-a4a9-4157-80a6-f02545376331",
+   "id": "93323e98-507d-4ade-addb-588b8a5e408a",
+   "case_id": "ba98b254-44b0-4a31-8fa0-191261443ced",
    "author_type": "user",
    "author_id": "00fc5ddd-7618-4405-b29a-debb1633ae6b",
    "body": "Customers are not receiving WhatsApp messages",
    "meta": {},
-   "created_at": "2026-12-13T14:10:07.592448Z"
+   "created_at": "2026-12-13T14:24:27.122271Z"
   },
   {
-   "id": "2b53413e-3973-4e20-888a-d83fd6ce896e",
-   "case_id": "26a6b068-a4a9-4157-80a6-f02545376331",
+   "id": "01c33caa-4056-4d90-8328-8fcca5cab650",
+   "case_id": "ba98b254-44b0-4a31-8fa0-191261443ced",
    "author_type": "agent",
    "author_id": null,
    "body": "My current read: this looks like a configuration or operational issue (no code change needed) (confidence 70%). Why: Delivery failures after a template switch.",
@@ -41,36 +41,36 @@
     "kind": "classification",
     "version": 1
    },
-   "created_at": "2026-12-13T14:10:07.656843Z"
+   "created_at": "2026-12-13T14:24:27.183501Z"
   },
   {
-   "id": "457c310f-4021-4458-92a5-3794a35654a1",
-   "case_id": "26a6b068-a4a9-4157-80a6-f02545376331",
+   "id": "d6db4380-5027-4c28-9650-d460b9b16aa8",
+   "case_id": "ba98b254-44b0-4a31-8fa0-191261443ced",
    "author_type": "agent",
    "author_id": null,
    "body": "The new template was rejected; I've asked Ops to switch back to v2.",
    "meta": {
     "kind": "approval_requested",
-    "approval_group_id": "79d22d74-b432-4887-8f3b-8bd1b7990254"
+    "approval_group_id": "31c474d6-1165-4d08-a14c-4427e98d5fe5"
    },
-   "created_at": "2026-12-13T14:10:07.703491Z"
+   "created_at": "2026-12-13T14:24:27.228207Z"
   },
   {
-   "id": "60c42e5d-4563-4406-90b2-a1c1bf1d4281",
-   "case_id": "26a6b068-a4a9-4157-80a6-f02545376331",
+   "id": "cbb93b97-a353-4d9f-8be6-1780d2e8e0a3",
+   "case_id": "ba98b254-44b0-4a31-8fa0-191261443ced",
    "author_type": "agent",
    "author_id": null,
    "body": "Template switched back after approval; resubmit v3 with utility wording.",
    "meta": {
-    "job_id": "05783f9d-d6e8-4a57-91cb-5be8c82fe869",
+    "job_id": "23e1b125-b8aa-4b9d-ab12-1d03b6edc805",
     "stop_reason": "end_turn"
    },
-   "created_at": "2026-12-13T14:10:07.915184Z"
+   "created_at": "2026-12-13T14:24:27.435616Z"
   }
  ],
  "audit_verify": {
   "ok": true,
   "first_bad_id": null,
-  "count": 1524
+  "count": 2097
  }
 }

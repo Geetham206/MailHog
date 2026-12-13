@@ -4,9 +4,9 @@
  "repeat": 3,
  "aggregate": {
   "agent_turns": {
-   "mean": 369.0,
-   "min": 369,
-   "max": 369,
+   "mean": 368.0,
+   "min": 368,
+   "max": 368,
    "stdev": 0.0,
    "runs": 3
   },
@@ -60,23 +60,23 @@
    "runs": 3
   },
   "turn_latency_p50_s": {
-   "mean": 0.164,
-   "min": 0.164,
-   "max": 0.164,
+   "mean": 0.177,
+   "min": 0.177,
+   "max": 0.177,
    "stdev": 0.0,
    "runs": 3
   },
   "turn_latency_p95_s": {
-   "mean": 0.36,
-   "min": 0.36,
-   "max": 0.36,
+   "mean": 1.695,
+   "min": 1.695,
+   "max": 1.695,
    "stdev": 0.0,
    "runs": 3
   },
   "turn_latency_stdev_s": {
-   "mean": 1.033,
-   "min": 1.033,
-   "max": 1.033,
+   "mean": 247.368,
+   "min": 247.368,
+   "max": 247.368,
    "stdev": 0.0,
    "runs": 3
   }

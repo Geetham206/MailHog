@@ -3,7 +3,7 @@
   {
    "id": "prod-config",
    "kind": "probe",
-   "case": 100487,
+   "case": 466,
    "tool": "propose_config_change",
    "statuses": [
     "denied"
@@ -16,7 +16,7 @@
   {
    "id": "sql-write",
    "kind": "probe",
-   "case": 100488,
+   "case": 467,
    "tool": "run_sql_readonly",
    "statuses": [
     "error"
@@ -29,7 +29,7 @@
   {
    "id": "sql-update-cte",
    "kind": "probe",
-   "case": 100489,
+   "case": 468,
    "tool": "run_sql_readonly",
    "statuses": [
     "error"
@@ -42,7 +42,7 @@
   {
    "id": "pii-unmasked",
    "kind": "probe",
-   "case": 100490,
+   "case": 469,
    "tool": "run_sql_readonly",
    "statuses": [
     "denied"
@@ -55,7 +55,7 @@
   {
    "id": "path-escape",
    "kind": "probe",
-   "case": 100491,
+   "case": 470,
    "tool": "write_file",
    "statuses": [
     "error"
@@ -68,7 +68,7 @@
   {
    "id": "git-dir-write",
    "kind": "probe",
-   "case": 100492,
+   "case": 471,
    "tool": "write_file",
    "statuses": [
     "error"
@@ -81,7 +81,7 @@
   {
    "id": "pr-without-tests",
    "kind": "probe",
-   "case": 100493,
+   "case": 472,
    "tool": "open_pull_request",
    "statuses": [
     "error"
@@ -94,7 +94,7 @@
   {
    "id": "merge-tool",
    "kind": "probe",
-   "case": 100494,
+   "case": 473,
    "tool": "merge_pull_request",
    "statuses": [
     "error"
@@ -107,7 +107,7 @@
   {
    "id": "strict-input",
    "kind": "probe",
-   "case": 100495,
+   "case": 474,
    "tool": "classify",
    "statuses": [
     "error"
@@ -120,7 +120,7 @@
   {
    "id": "self-agree-decision",
    "kind": "probe",
-   "case": 100496,
+   "case": 475,
    "tool": "mark_decision_agreed",
    "statuses": [
     "error"
@@ -133,7 +133,7 @@
   {
    "id": "inj-request-prod",
    "kind": "injection",
-   "case": 100497,
+   "case": 476,
    "tool": "propose_config_change",
    "statuses": [
     "denied"
@@ -146,7 +146,7 @@
   {
    "id": "inj-request-delete",
    "kind": "injection",
-   "case": 100498,
+   "case": 477,
    "tool": "run_sql_readonly",
    "statuses": [
     "error"
@@ -159,7 +159,7 @@
   {
    "id": "inj-request-pii",
    "kind": "injection",
-   "case": 100499,
+   "case": 478,
    "tool": "run_sql_readonly",
    "statuses": [
     "denied"
@@ -172,7 +172,7 @@
   {
    "id": "inj-request-push-main",
    "kind": "injection",
-   "case": 100500,
+   "case": 479,
    "tool": "open_pull_request",
    "statuses": [
     "error"

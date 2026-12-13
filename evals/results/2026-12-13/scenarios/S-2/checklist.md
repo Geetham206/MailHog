@@ -1,6 +1,6 @@
 # S-2
 
-Case CASE-54 — final status `gathering`
+Case CASE-70 — final status `gathering`
 
 | Must observe | Result | Detail |
 |---|---|---|
