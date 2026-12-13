@@ -1,0 +1,160 @@
+"""`reset`: start a new demo epoch without deleting anything from the platform DB.
+
+1. Every open case (status not `closed`, except the standing "Knowledge maintenance" system case) is closed
+   with reason `demo_reset`: pending approvals → `cancelled`, scheduled follow-ups → `cancelled`, queued /
+   retrying jobs → `dead` with `last_error = "cancelled: demo_reset"` (the metrics endpoint ignores these).
+   Closing bypasses the lifecycle guards on purpose (an operator action, not an agent action) and is
+   audited as `case.status_changed` with `reason: demo_reset` plus one `demo.reset` event per case.
+2. CollectPro staging config is put back to the seeded values (West-2 window_end 18:00, North 19:00,
+   messaging.default_template = payment_reminder_v3) through CollectPro's admin API. This is the seed
+   state, not an agent change, so it does not go through the approval flow; it is audited as
+   `demo.config_reset`.
+3. In Gitea, open PRs from `resolve/case-*` branches are closed and those branches are deleted.
+4. Users, knowledge and the append-only audit log are untouched. Old cases stay visible (status closed).
+"""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime
+from urllib.parse import quote
+
+import httpx
+from sqlalchemy import func, select, update
+
+from resolve.core import audit, events
+from resolve.core.db import session_scope
+from resolve.core.enums import ApprovalStatus, AuthorType, CaseStatus, FollowUpStatus, JobStatus
+from resolve.core.logging import get_logger
+from resolve.core.models import Approval, AuditEvent, Case, FollowUp, Job
+from resolve.core.settings import get_settings
+
+log = get_logger("resolve.demo")
+
+MAINTENANCE_TITLE = "Knowledge maintenance (stale or conflicting items)"
+CANCELLED_ERROR = "cancelled: demo_reset"
+BRANCH_PREFIX = "resolve/case-"
+
+# Seeded CollectPro staging values (sandbox/collectpro/seed/seed_db.py).
+SEEDED_CONFIG = [
+    ("calling_policy.window_end", "team:West-2", "18:00"),
+    ("calling_policy.window_start", "team:West-2", "08:00"),
+    ("calling_policy.window_end", "team:North", "19:00"),
+    ("calling_policy.window_start", "team:North", "08:00"),
+    ("messaging.default_template", "global", "payment_reminder_v3"),
+]
+
+
+def _close_open_cases(epoch: int) -> dict:
+    now = datetime.now(UTC)
+    closed: list[str] = []
+    with session_scope() as db:
+        cases = db.execute(
+            select(Case).where(Case.status != CaseStatus.closed.value, Case.title != MAINTENANCE_TITLE)
+            .order_by(Case.number).with_for_update()
+        ).scalars().all()
+        ids = [c.id for c in cases]
+        n_appr = n_fu = n_jobs = 0
+        if ids:
+            n_appr = db.execute(
+                update(Approval).where(Approval.case_id.in_(ids), Approval.status == ApprovalStatus.pending.value)
+                .values(status=ApprovalStatus.cancelled.value, decided_at=now, comment="demo_reset")
+            ).rowcount
+            n_fu = db.execute(
+                update(FollowUp).where(FollowUp.case_id.in_(ids), FollowUp.status == FollowUpStatus.scheduled.value)
+                .values(status=FollowUpStatus.cancelled.value)
+            ).rowcount
+            n_jobs = db.execute(
+                update(Job).where(Job.case_id.in_(ids),
+                                  Job.status.in_([JobStatus.queued.value, JobStatus.failed.value]))
+                .values(status=JobStatus.dead.value, last_error=CANCELLED_ERROR, locked_by=None, locked_until=None)
+            ).rowcount
+        for c in cases:
+            frm = c.status
+            c.status = CaseStatus.closed.value
+            c.closed_at = now
+            payload = {"from": frm, "to": CaseStatus.closed.value, "reason": "demo_reset"}
+            audit.record(db, actor_type=AuthorType.system.value, actor_id=None, action="case.status_changed",
+                         case_id=c.id, payload=payload)
+            audit.record(db, actor_type=AuthorType.system.value, actor_id=None, action="demo.reset",
+                         case_id=c.id, payload={"epoch": epoch, "previous_status": frm})
+            events.publish(db, c.id, "status.changed", payload)
+            closed.append(c.display_id)
+    return {"closed_cases": closed, "approvals_cancelled": n_appr, "follow_ups_cancelled": n_fu,
+            "jobs_cancelled": n_jobs}
+
+
+def _reset_config() -> list[dict]:
+    s = get_settings()
+    out = []
+    with httpx.Client(base_url=s.collectpro_base_url, timeout=15.0) as client:
+        for key, scope, value in SEEDED_CONFIG:
+            try:
+                r = client.put(f"/admin/config/{key}", json={"scope": scope, "value": value, "env": "staging"},
+                               headers={"X-Admin-Token": s.collectpro_admin_token})
+                ok = r.status_code < 400
+                out.append({"key": key, "scope": scope, "value": value, "ok": ok,
+                            "old_value": r.json().get("old_value") if ok else None,
+                            "error": None if ok else f"{r.status_code} {r.text[:200]}"})
+            except httpx.HTTPError as exc:
+                out.append({"key": key, "scope": scope, "value": value, "ok": False, "error": str(exc)})
+    return out
+
+
+def _reset_gitea() -> dict:
+    from resolve.integrations.gitutil import read_token
+
+    s = get_settings()
+    owner, repo = s.gitea_repo.split("/", 1)
+    base = s.gitea_url.rstrip("/") + f"/api/v1/repos/{owner}/{repo}"
+    closed_prs: list[int] = []
+    deleted: list[str] = []
+    errors: list[str] = []
+    with httpx.Client(base_url=base, timeout=20.0,
+                      headers={"Authorization": f"token {read_token()}", "Accept": "application/json"}) as client:
+        for page in range(1, 50):
+            r = client.get("/pulls", params={"state": "open", "page": page, "limit": 50})
+            r.raise_for_status()
+            items = r.json() or []
+            for pr in items:
+                head = (pr.get("head") or {}).get("ref") or ""
+                if head.startswith(BRANCH_PREFIX):
+                    rr = client.patch(f"/pulls/{pr['number']}", json={"state": "closed"})
+                    (closed_prs.append(pr["number"]) if rr.status_code < 400
+                     else errors.append(f"PR #{pr['number']}: {rr.status_code}"))
+            if len(items) < 50:
+                break
+        names: list[str] = []
+        for page in range(1, 50):
+            r = client.get("/branches", params={"page": page, "limit": 50})
+            r.raise_for_status()
+            items = r.json() or []
+            names += [b["name"] for b in items if str(b.get("name", "")).startswith(BRANCH_PREFIX)]
+            if len(items) < 50:
+                break
+        for name in names:
+            rr = client.delete(f"/branches/{quote(name, safe='/')}")
+            (deleted.append(name) if rr.status_code < 400 else errors.append(f"branch {name}: {rr.status_code}"))
+    return {"prs_closed": closed_prs, "branches_deleted": deleted, "errors": errors}
+
+
+def reset(*, skip_gitea: bool = False, skip_config: bool = False) -> dict:
+    with session_scope() as db:
+        epoch = (db.execute(select(func.count()).select_from(AuditEvent)
+                            .where(AuditEvent.action == "demo.epoch_started")).scalar() or 0) + 1
+    result: dict = {"epoch": epoch, **_close_open_cases(epoch)}
+    if not skip_config:
+        result["config"] = _reset_config()
+    if not skip_gitea:
+        try:
+            result["gitea"] = _reset_gitea()
+        except Exception as exc:  # noqa: BLE001 - report and continue: the DB epoch is already started
+            log.exception("gitea reset failed")
+            result["gitea"] = {"error": str(exc)}
+    with session_scope() as db:
+        if result.get("config"):
+            audit.record(db, actor_type=AuthorType.system.value, actor_id=None, action="demo.config_reset",
+                         payload={"epoch": epoch, "config": result["config"]})
+        audit.record(db, actor_type=AuthorType.system.value, actor_id=None, action="demo.epoch_started",
+                     payload={k: v for k, v in result.items() if k != "config"})
+    log.info("demo epoch started", extra={"epoch": epoch, "closed": len(result["closed_cases"])})
+    return result

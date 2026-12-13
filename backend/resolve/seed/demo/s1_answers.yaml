@@ -1,0 +1,22 @@
+# Presenter crib sheet for S-1 / S-5 (BUG-DASH-1). NOT read by the agent — the agent never sees this file.
+# Answer only what the agent actually asks; the point of the demo is that it asks the right things.
+# Figures: the dashboard value the requester sees is whatever /dashboard/collections returns for the date;
+# the "bank settlement" value is the IST-day ledger total (see sandbox/GROUND_TRUTH.md for exact numbers).
+requester: requester@resolve.local   # Priya, West-2
+answers:
+  which_number: >-
+    "Collected today" on the collections dashboard. PTP count and recovery % look fine to me.
+  concrete_example: >-
+    "Collected today" for 30 Nov 2026 shows ₹X but our bank settlement for 30 Nov shows ₹Y
+    (replace X/Y with the dashboard and ledger figures from GROUND_TRUTH.md).
+  expected_source: >-
+    The bank settlement report finance sends every morning — it matches our ledger export.
+  direction: >-
+    The dashboard is off for some days; early-morning payments seem to land on the wrong day.
+  since_when: >-
+    Started a couple of weeks ago, I think after an update.
+  scope: >-
+    Our whole team (West-2) uses that number for the daily stand-up; finance escalated it.
+  impact: >-
+    We report daily collections to the regional head from this number, so the reports are wrong.
+# If asked about reversals: "I don't know — finance would. Some payments do get reversed."

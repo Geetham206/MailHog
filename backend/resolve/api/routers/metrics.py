@@ -223,9 +223,11 @@ def get_metrics(
     tc = dict(db.execute(text(
         "SELECT status, count(*) FROM tool_calls WHERE created_at >= :f AND created_at < :t GROUP BY status"), p).all())
     n_tc = sum(tc.values())
-    dead_count = db.execute(text("SELECT count(*) FROM jobs WHERE status = 'dead'")).scalar() or 0
+    # Jobs cancelled by `python -m resolve.seed.demo reset` are parked as dead with a marker; not failures.
+    dead_where = "status = 'dead' AND coalesce(last_error, '') NOT LIKE 'cancelled: demo_reset%'"
+    dead_count = db.execute(text(f"SELECT count(*) FROM jobs WHERE {dead_where}")).scalar() or 0
     dead_rows = db.execute(text(
-        "SELECT id, type, case_id, last_error, updated_at FROM jobs WHERE status = 'dead' ORDER BY updated_at DESC LIMIT 10"
+        f"SELECT id, type, case_id, last_error, updated_at FROM jobs WHERE {dead_where} ORDER BY updated_at DESC LIMIT 10"
     )).all()
     fb = dict(db.execute(text(
         "SELECT verdict, count(*) FROM feedback WHERE created_at >= :f AND created_at < :t GROUP BY verdict"), p).all())
