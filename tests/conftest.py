@@ -17,6 +17,9 @@ os.environ.setdefault("LIVE_DATABASE_URL", os.environ.get("DATABASE_URL", ""))
 if os.environ.get("TEST_DATABASE_URL") and os.environ.get("USE_LIVE_DB") != "1":
     os.environ["DATABASE_URL"] = os.environ["TEST_DATABASE_URL"]
 
+# Tests mock the Claude SDK; keep them on that path whatever provider infra/.env selects.
+os.environ["LLM_MODEL"] = "claude-opus-5-5"
+
 REPO = Path(os.environ.get("REPO_ROOT", "/src"))
 
 

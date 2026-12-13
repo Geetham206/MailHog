@@ -13,6 +13,7 @@ class Settings(BaseSettings):
 
     # --- CONTRACTS §2.1 ---
     anthropic_api_key: str = ""
+    gemini_api_key: str = ""  # used when llm_model starts with "gemini"
     llm_model: str = "claude-opus-5-5"
     jwt_secret: str = "dev-only-change-me"
     seed_user_password: str = "resolve-dev-pass"

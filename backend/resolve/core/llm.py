@@ -1,4 +1,7 @@
-"""Claude client wrapper + cost accounting (CONTRACTS §5, Session 2).
+"""LLM client wrapper + cost accounting (CONTRACTS §5, Session 2).
+
+Claude is the default. When LLM_MODEL starts with "gemini", `complete`/`parse` use `llm_gemini` instead;
+the notes below describe the Claude path.
 
 - Official `anthropic` SDK only; model from LLM_MODEL (default claude-opus-5-5).
 - Effort is always set explicitly per purpose (`EFFORT_ROUTES`); thinking is adaptive (the
@@ -28,6 +31,7 @@ import anthropic
 from pydantic import BaseModel
 from sqlalchemy import update
 
+from resolve.core import llm_gemini
 from resolve.core.db import session_scope
 from resolve.core.jobs import NonRetryableJobError
 from resolve.core.logging import get_logger
@@ -50,6 +54,11 @@ EFFORT_ROUTES = {
 MODEL_PRICES_PER_MTOK = {
     "claude-opus-5-5": {"in": 4.00, "out": 20.00, "cache_read": 0.20, "cache_write": 5.00},
     "claude-haiku-5-5": {"in": 0.10, "out": 0.50, "cache_read": 0.01, "cache_write": 0.125},
+    # Gemini paid-tier list prices (the free tier bills nothing; these keep the per-case budget meaningful).
+    "gemini-3.8-flash": {"in": 0.75, "out": 3.75, "cache_read": 0.075, "cache_write": 0.0},
+    "gemini-3.6-flash": {"in": 0.75, "out": 3.75, "cache_read": 0.075, "cache_write": 0.0},
+    "gemini-3.5-flash-lite": {"in": 0.30, "out": 2.50, "cache_read": 0.03, "cache_write": 0.0},
+    "gemini-3.1-flash-lite": {"in": 0.25, "out": 1.50, "cache_read": 0.025, "cache_write": 0.0},
 }
 VALID_EFFORTS = {"low", "medium", "high", "xhigh", "max"}
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
@@ -210,6 +219,36 @@ def _map_error(exc: Exception) -> LLMError:
 _CLIENT_CONFIG_ERRORS = (TypeError, anthropic.AnthropicError)
 
 
+def uses_gemini(model: str) -> bool:
+    return model.startswith("gemini")
+
+
+def _call_gemini(*, purpose: str, model: str, effort: str, body: dict, case_id: UUID | None,
+                 job_id: UUID | None) -> Any:
+    """One Gemini request with the same accounting and error mapping as the Claude path."""
+    tracer = get_tracer("resolve.llm")
+    with tracer.start_as_current_span("llm.call", attributes={"llm.model": model, "llm.effort": effort,
+                                                              "llm.purpose": purpose}) as span:
+        trace_id = current_trace_id()
+        started = time.monotonic()
+        try:
+            message = llm_gemini.generate(api_key=get_settings().gemini_api_key, model=model, body=body)
+        except llm_gemini.GeminiError as exc:
+            _record_call(case_id=case_id, job_id=job_id, purpose=purpose, model=model, effort=effort, usage=None,
+                         latency_ms=int((time.monotonic() - started) * 1000), stop_reason=None, status="error",
+                         error=str(exc), trace_id=trace_id)
+            span.set_attribute("llm.error", str(exc)[:200])
+            raise (LLMRetryableError if exc.retryable else LLMFatalError)(str(exc)) from exc
+        cost = _record_call(case_id=case_id, job_id=job_id, purpose=purpose, model=model, effort=effort,
+                            usage=message.usage, latency_ms=int((time.monotonic() - started) * 1000),
+                            stop_reason=message.stop_reason, status="ok", error=None, trace_id=trace_id)
+        span.set_attribute("llm.input_tokens", message.usage.input_tokens)
+        span.set_attribute("llm.output_tokens", message.usage.output_tokens)
+        span.set_attribute("llm.cost_usd", float(cost))
+        span.set_attribute("llm.stop_reason", message.stop_reason)
+        return message
+
+
 # ---------------------------------------------------------------- response helpers
 def is_refusal(message: Any) -> bool:
     return getattr(message, "stop_reason", None) == "refusal"
@@ -280,9 +319,13 @@ def complete(
     effort: str | None = None,
     max_tokens: int = 16000,
 ) -> Any:
-    """One streamed Claude turn. Returns the final (beta) Message; never raises on refusal."""
+    """One model turn. Returns the final (beta) Message or its Gemini equivalent; never raises on refusal."""
     eff = effort_for(purpose, effort)
     model = model_name()
+    if uses_gemini(model):
+        body = llm_gemini.build_request(system=system, messages=messages, tools=tools, effort=eff,
+                                        max_tokens=max_tokens)
+        return _call_gemini(purpose=purpose, model=model, effort=eff, body=body, case_id=case_id, job_id=job_id)
     params: dict[str, Any] = {
         "model": model,
         "max_tokens": max_tokens,
@@ -362,6 +405,16 @@ def parse[T: BaseModel](
     LLMRetryableError on refusal or unparseable output so callers can degrade gracefully."""
     eff = effort_for(purpose, effort)
     model = model_name()
+    if uses_gemini(model):
+        body = llm_gemini.build_request(system=system, messages=messages, tools=None, effort=eff,
+                                        max_tokens=max_tokens, response_schema=output_model.model_json_schema())
+        response = _call_gemini(purpose=purpose, model=model, effort=eff, body=body, case_id=case_id, job_id=job_id)
+        if is_refusal(response):
+            raise LLMRetryableError(f"refusal ({refusal_category(response)}) for purpose {purpose}")
+        try:
+            return output_model.model_validate_json(text_of(dump_blocks(response.content)))
+        except ValueError as exc:
+            raise LLMRetryableError(f"no structured output (stop_reason={response.stop_reason})") from exc
     tracer = get_tracer("resolve.llm")
     with tracer.start_as_current_span("llm.call", attributes={"llm.model": model, "llm.effort": eff,
                                                               "llm.purpose": purpose}) as span:
