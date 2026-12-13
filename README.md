@@ -109,6 +109,24 @@ the Metrics page; the per-case budget is `CASE_COST_BUDGET_USD`).
 | Live updates don't appear | The web container proxies SSE with buffering off; a corporate proxy in between may buffer. Reloading the case page reconnects. |
 | Login fails | Accounts are created once; if you changed `SEED_USER_PASSWORD` after the first boot the old password still applies (or `down -v`). |
 
+## Testing and evaluation
+Test results, eval scores and scenario evidence: **[evals/results/2026-12-13/REPORT.md](evals/results/2026-12-13/REPORT.md)**.
+Defects found while testing: [docs/TEST_FINDINGS.md](docs/TEST_FINDINGS.md). Requirement → test mapping: the
+Test/Eval evidence column of [docs/REQUIREMENTS_TRACEABILITY.md](docs/REQUIREMENTS_TRACEABILITY.md).
+
+With the stack up, run from the repo root (PowerShell; `make <target>` does the same from bash):
+```powershell
+scripts\test.ps1 test-unit           # Layer 1 sandbox ground truth + Layer 2 unit + eval scorer tests
+scripts\test.ps1 test-integration    # Layer 3 API (isolated test API + test DB) + Layer 4 failure injection
+scripts\test.ps1 test-e2e            # Layer 6 demo scenarios on the live stack (runs demo reset!)
+scripts\test.ps1 evals               # Layer 5 eval suites, scripted mode (no API calls, no cost)
+scripts\test.ps1 evals -Llm real     # Layer 5 with the Claude API (costs money; see evals/README.md)
+scripts\test.ps1 test-web            # web helper tests (node:test in node:22-alpine)
+```
+Tests run in a `resolve-tests` container on the compose network against an isolated `resolve_test` database
+(Layer 6 uses the live demo database). The testing phase ran without an API key: model-quality evals are not
+yet measured, see [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+
 ## Repository map
 ```
 backend/            Python 3.12 · FastAPI · SQLAlchemy · Alembic — one image for api, worker, bootstrap
@@ -131,8 +149,9 @@ web/                React + Vite + TypeScript + Tailwind + TanStack Query (serve
 sandbox/collectpro/ the demo app, its unit tests and Dockerfiles; collectpro_acceptance/ hidden acceptance suite
 knowledge/          seed business rules, docs, runbooks, historical PRDs, resolved bugs
 infra/              docker-compose.yml, observability override, policy.yaml, nginx conf, postgres init, .env.example
-docs/               architecture, design decisions, traceability, demo script, limitations, handoff notes
+docs/               architecture, design decisions, traceability, demo script, limitations, test findings, handoff notes
+tests/              sandbox/ unit/ integration/ resilience/ e2e/ evals/ (pytest; see Testing and evaluation)
+evals/              AI eval framework: runner/, cases/, personas/, judges/, results/<date>/
+scripts/test.ps1    test targets (Makefile for bash)
 sessions/           the build instructions and frozen contracts (read-only)
 ```
-Tests and the evaluation framework (`tests/`, `evals/`) are added in the testing phase
-(`sessions/TESTING_PHASE.md`).
