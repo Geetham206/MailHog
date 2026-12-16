@@ -26,3 +26,15 @@ infra/.env
 Thumbs.db
 .idea/
 .vscode/
+
+# Kept locally, not published (not needed to run the stack)
+/sessions/
+/IMPLEMENTATION_PLAN.md
+/ps.pdf
+/docs/
+/tests/
+/evals/
+/Makefile
+/pytest.ini
+/scripts/
+/demo-video/
